@@ -32,7 +32,7 @@ const INVITATION_CONFIG = {
 
   // Dán URL Google Apps Script (xem hướng dẫn trong /tao-link.html)
   // để thu thập toàn bộ xác nhận tham dự & lời chúc về Google Sheets.
-  rsvpWebhookUrl: "",
+  rsvpWebhookUrl: "https://script.google.com/macros/s/AKfycbytSIr1rtjAJXKIyjZx5QWE2BdC191fYKgVICJTxqoCXQG8nGgZ3zyCXFoN27XVBLOSdw/exec",
 
   music: {
     title: "Hampstead",
@@ -635,7 +635,7 @@ async function postToWebhook(payload) {
     await fetch(INVITATION_CONFIG.rsvpWebhookUrl, {
       method: "POST",
       mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload),
     });
   } catch { /* saved locally as fallback */ }
