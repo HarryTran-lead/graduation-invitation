@@ -214,20 +214,66 @@
           <li>Mở file <code>app.js</code> dán đường dẫn đó vào dòng <code>rsvpWebhookUrl: "..."</code> rồi push lên GitHub là xong! Từ đó cả 100 khách bấm xác nhận hay gửi lời chúc đều tự nhảy thẳng về Google Sheets của bạn.</li>
         </ol>
         <pre id="appsScriptCode">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Thời gian", "Loại", "Tên khách", "Tham dự", "Số người", "Ghi chú / SĐT", "Lời chúc"]);
-  }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
   var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    new Date(),
-    data.type || "attendance",
-    data.name || "",
-    data.attendance === "yes" ? "Có tham dự" : (data.attendance === "no" ? "Không đến được" : ""),
-    data.count || "",
-    data.note || "",
-    data.wish || ""
-  ]);
+
+  if (data.type === "wish_sealed") {
+    var board = ss.getSheetByName("Board") || ss.insertSheet("Board");
+    if (board.getLastRow() === 0) {
+      board.appendRow(["id", "name", "enc", "tint", "pin", "rot", "submittedAt"]);
+    }
+    board.appendRow([
+      data.id || "",
+      data.name || "",
+      data.enc || "",
+      data.tint || "tint-ivory",
+      data.pin || "pin-brass",
+      data.rot || 0,
+      data.submittedAt || new Date().toISOString()
+    ]);
+  } else {
+    var sheet = ss.getSheetByName("RSVP") || ss.getActiveSheet();
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["Thời gian", "Loại", "Tên khách", "Tham dự", "Số người", "Ghi chú / SĐT", "Lời chúc"]);
+    }
+    sheet.appendRow([
+      new Date(),
+      data.type || "attendance",
+      data.name || "",
+      data.attendance === "yes" ? "Có tham dự" : (data.attendance === "no" ? "Không đến được" : ""),
+      data.count || "",
+      data.note || "",
+      data.wish || ""
+    ]);
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var action = e &amp;&amp; e.parameter ? e.parameter.action : "";
+  if (action === "board") {
+    var board = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Board");
+    var items = [];
+    if (board &amp;&amp; board.getLastRow() &gt; 1) {
+      var rows = board.getRange(2, 1, board.getLastRow() - 1, 7).getValues();
+      for (var i = rows.length - 1; i &gt;= 0; i--) {
+        if (!rows[i][0] || !rows[i][2]) continue;
+        items.push({
+          id: String(rows[i][0]),
+          name: String(rows[i][1]),
+          enc: String(rows[i][2]),
+          tint: String(rows[i][3] || "tint-ivory"),
+          pin: String(rows[i][4] || "pin-brass"),
+          rot: Number(rows[i][5] || 0),
+          submittedAt: String(rows[i][6] || "")
+        });
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ items: items }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
   return ContentService.createTextOutput(JSON.stringify({ ok: true }))
     .setMimeType(ContentService.MimeType.JSON);
 }</pre>

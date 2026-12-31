@@ -58,7 +58,20 @@ const GALLERY_PHOTOS = [
 ];
 
 const CONFIRM_STORAGE_KEY = "graduation_attendance_v2";
-const WISHES_STORAGE_KEY = "graduation_wishes_v2";
+const BOARD_STORAGE_KEY = "graduation_sealed_board_v1";
+const WAX_SEAL_ICON = "./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png";
+const OWNER_PUBLIC_JWK = {
+  kty: "RSA",
+  n: "yqVv2YxAuaRPL9ZgFgT820dBgnajA6bg4asPr0cRVKVtshWon78WKi1Wa7f5H-67MPOtM4j5D6x-lLpldAGtbMchjy3AWlHl7z1Dj2cYmziQtuufV_PcHy3CKDkb8jx82l2TI_x3HQVCzEpHhwhRhsuS1xJ-q7ccLrkEJ6zxFy2CRDP7YNGlNcG9qo2nyjs2kNhJ0lBFy-L2IE1cSusDsp_6z8aE_s25Qx4qwepF4nhnihFYX-zUyrSzauFVuaAvIIDFC18mxxQqQS35Nmva7q8tul54PSois4BfoDNJHII2t4cPhkjLxiydt1JvgHZ6h54jizOBAu3GldiGf2P_7Q",
+  e: "AQAB",
+  alg: "RSA-OAEP-256",
+  ext: true,
+};
+const OWNER_WRAPPED_PRIV = {
+  salt: "/CB7ojOZNkb4BhdlgWRVog==",
+  iv: "te39vsjh5aNFT+JO",
+  data: "CgnVhd0A2LrypVnZv9BJc7YdpyQ8ma1cE+AkhfmSzQ2TUMXYahUyH4Y78HSoWm+AL+UrL/2XoJawIG2oS063mntfyJe6VmHbhM7hpMf9PZSUIOUeiydixM2y2nAoO6cMaXqIjSxAeknrlpshh5qPDNbVxW+g+Y/M1Nl/tk5BpztgyMdFLO8ucDwG2Qhj8M5dwGhxpjC4hLB9+Ibo72orbRux/FpkmyBmhrn5XA4AvFvG8tmQnGGVDUphCg6aKvc5uZqBVSW94fPwmWP7itClN9pQTYbSJXnuJ4V63qbqbAqmKaJw6cq9nPsufYTnEuqIObFXOoBhgv1FNOLOPMEwO1yfy9A6W4JId5cC/9WdqZDFHCRNaQnXqB6szMHiXFNQcUH9KqcEFoAC9nrbmm6WLqpPVVaDIZ5WikZDSSIfKU7u2sfBHXNG4FdFsWQKTggTsrkTAUr4YwvyPiKKwasMqsOLmoLSjeKPNgxmIAHPuLgGn14S1YpFbPFJt/+vgs+JVQly4RZc1ia04oTIcZ446AoCAL5yKfUgQXSXt/m6tzdLLzR63a0qtv5CCgxQf5x4p070oEgJbGDdBo9cAvTTK8jEv0wDf4apNbGiuYsl0lKXpvbaCWbZVaBBtgoHFxlsMje8ls4/D/Tc8SKb4fLHcl/IN2KuItGZjYZntG7F5N2lyk1b3sbTWZ50579ZLxU3KXkl0AafDEO0LP/jUKAwm/hP/b868wLryLDwUMsJh6bscCJNPI5B3hwxn3W5gB+h6XOEuDEv6DzBv4svEqQV0u2POS3n45hEsE5p/zfZBPGWoNbx1x0CtZd00tQkFze02NVZ4AAMq6sdYMZ/sGWcPFnRvBF0cgiFjwJjhHncrmv1heai9llvUhJYkUvxU/QEs6SgZUIp9XyC8Bt/gYPpe8jvcpbHRXMUzaOnCFiz0nKSwsWhoEIImUJP6XgMfqBitfP0jYqtPAOfR9/YXIZITvHvoDpLK7sz4wQSghJyc9GcHW522jqsATsjb9J60zzH5QBAMdn6wKvOW5/qmjYdgDln9+2hFZV+C5JLm8Yp/Wec1fGnUuYAgVNiqLbZGyx7NVuVfOVSiQ6F0HUccJWKC8XKD7i99c9/8RQez8IgwCYWyWjf2kHUJ9CZ0snEKP8Usi8EH2Jwdj03cHvcN7NWPmktQbL3OVXzy+FF2dhsPu2sKbyoO4U1XwBUrd1G9jz88R/M3noeIyJsqaw3yWOA1uO65t08fC9amDreLeZY47DR+zf+FIHj/4UxaBZ0eClp8lV2jk9kZyt1tHjTwqx+6e8WKQdCXSlLxPwkeDozKJW3kNKBtkUHX6R00gpz4CF6MHLETXz3GtIMfBdtp8Es7v9e54VP4muiF2/E0WV4gjzjBjTqZYOidEFYF7hmuNGYWzDpcpgBJK/FyWWpBHvtKw+6i3zpu5Vwp8lY2dyGNsCkm1AdNuFgVxQNLz4UkSRx/H7XNa4wY7Ws6k6dvPu4naiTyFkLCse+EYiStvlDOc6oGNqPoAGwaVLUWK8aMG7ngxdtdNHikpEh4h/BULdb1NEfCj1baLMi2oJK0W6s4XIx/W13YAE7CMcbUOJvrx3EBl3uAvQnsujZvVOAqRJAhnb+Gnk0TZcpKpuJjvSxBgt3Ow==",
+};
 const MUSIC_ON_ICON = "./assets/04_icons_svg_and_png/svg/icon_music_on.svg";
 const MUSIC_OFF_ICON = "./assets/04_icons_svg_and_png/svg/icon_music_off.svg";
 const PREFERS_REDUCED_MOTION =
@@ -702,42 +715,430 @@ function initConfirmPage() {
 }
 
 /* ---------------------------------------------------------------------
-   10. Page 6: Wishes Guestbook Form + Pinned Wishing Notes Wall
+   10. Page 6 → Page 7: End-to-End Encrypted Wish Letters & Pinboard
    --------------------------------------------------------------------- */
-function initWishesPage() {
+function bytesToB64(bytes) {
+  const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < arr.length; i += chunk) {
+    bin += String.fromCharCode(...arr.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) {
+    out[i] = bin.charCodeAt(i);
+  }
+  return out;
+}
+
+async function encryptWishForOwner(plainText) {
+  if (!window.crypto?.subtle) {
+    throw new Error("Trình duyệt không hỗ trợ mã hóa bảo mật Web Crypto.");
+  }
+  const enc = new TextEncoder();
+  const pubKey = await window.crypto.subtle.importKey(
+    "jwk",
+    OWNER_PUBLIC_JWK,
+    { name: "RSA-OAEP", hash: "SHA-256" },
+    false,
+    ["encrypt"]
+  );
+  const aesKey = await window.crypto.subtle.generateKey(
+    { name: "AES-GCM", length: 256 },
+    true,
+    ["encrypt", "decrypt"]
+  );
+  const rawAes = await window.crypto.subtle.exportKey("raw", aesKey);
+  const wrappedKey = await window.crypto.subtle.encrypt({ name: "RSA-OAEP" }, pubKey, rawAes);
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+  const ct = await window.crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, enc.encode(plainText));
+  return JSON.stringify({
+    v: 1,
+    k: bytesToB64(wrappedKey),
+    iv: bytesToB64(iv),
+    ct: bytesToB64(ct),
+  });
+}
+
+async function unlockOwnerPrivateKey(passcode) {
+  if (!window.crypto?.subtle) {
+    throw new Error("Web Crypto unavailable");
+  }
+  const enc = new TextEncoder();
+  const baseKey = await window.crypto.subtle.importKey("raw", enc.encode(passcode), "PBKDF2", false, ["deriveKey"]);
+  const wrapKey = await window.crypto.subtle.deriveKey(
+    {
+      name: "PBKDF2",
+      salt: b64ToBytes(OWNER_WRAPPED_PRIV.salt),
+      iterations: 120000,
+      hash: "SHA-256",
+    },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+  const rawPkcs8 = await window.crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: b64ToBytes(OWNER_WRAPPED_PRIV.iv) },
+    wrapKey,
+    b64ToBytes(OWNER_WRAPPED_PRIV.data)
+  );
+  return window.crypto.subtle.importKey(
+    "pkcs8",
+    rawPkcs8,
+    { name: "RSA-OAEP", hash: "SHA-256" },
+    false,
+    ["decrypt"]
+  );
+}
+
+async function decryptWishWithKey(encString, privateKey) {
+  const payload = JSON.parse(encString);
+  if (!payload || payload.v !== 1 || !payload.k || !payload.iv || !payload.ct) {
+    throw new Error("Dữ liệu phong thư không hợp lệ.");
+  }
+  const rawAes = await window.crypto.subtle.decrypt(
+    { name: "RSA-OAEP" },
+    privateKey,
+    b64ToBytes(payload.k)
+  );
+  const aesKey = await window.crypto.subtle.importKey(
+    "raw",
+    rawAes,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+  const plainBuf = await window.crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: b64ToBytes(payload.iv) },
+    aesKey,
+    b64ToBytes(payload.ct)
+  );
+  return new TextDecoder().decode(plainBuf);
+}
+
+function initWishesAndPinboard() {
   const form = document.getElementById("wishForm");
   const nameInput = document.getElementById("wishSenderName");
   const msgInput = document.getElementById("wishMessage");
   const errorEl = document.getElementById("wishError");
   const submitBtn = document.getElementById("wishSubmitBtn");
-  const wallWrap = document.getElementById("wishesWallWrap");
-  const wall = document.getElementById("wishesWall");
 
-  if (!form || !wall) return;
+  const foldStage = document.getElementById("letterFoldStage");
+  const foldingEnv = document.getElementById("foldingEnvelope");
+  const foldSenderName = document.getElementById("foldSenderName");
+  const foldCaption = document.getElementById("foldStatusCaption");
+  const flyingLayer = document.getElementById("flyingLetterLayer");
 
-  function loadWishes() {
-    try { return JSON.parse(localStorage.getItem(WISHES_STORAGE_KEY) || "[]"); }
-    catch { return []; }
+  const boardPage = document.getElementById("page7-board");
+  const pinboardFrame = document.getElementById("memoryPinboardFrame");
+  const pinboardGrid = document.getElementById("pinboardGrid");
+  const pinboardEmpty = document.getElementById("pinboardEmpty");
+  const boardCountPill = document.getElementById("boardCountPill");
+  const boardLockBadge = document.getElementById("boardLockBadge");
+  const ownerUnlockBtn = document.getElementById("ownerUnlockBtn");
+
+  const ownerAuthModal = document.getElementById("ownerAuthModal");
+  const ownerAuthCloseBtn = document.getElementById("ownerAuthCloseBtn");
+  const ownerAuthForm = document.getElementById("ownerAuthForm");
+  const ownerPassInput = document.getElementById("ownerPassInput");
+  const ownerAuthError = document.getElementById("ownerAuthError");
+  const ownerAuthSubmitBtn = document.getElementById("ownerAuthSubmitBtn");
+
+  const letterReadModal = document.getElementById("letterReadModal");
+  const letterReadCloseBtn = document.getElementById("letterReadCloseBtn");
+  const letterReadSender = document.getElementById("letterReadSender");
+  const letterReadDate = document.getElementById("letterReadDate");
+  const letterReadBody = document.getElementById("letterReadBody");
+  const letterPrevBtn = document.getElementById("letterPrevBtn");
+  const letterNextBtn = document.getElementById("letterNextBtn");
+  const letterReadCounter = document.getElementById("letterReadCounter");
+
+  if (!form || !pinboardGrid) return;
+
+  const TINTS = ["tint-ivory", "tint-blush", "tint-sage"];
+  const PINS = ["pin-brass", "pin-tape-blush", "pin-pearl", "pin-tape-sage"];
+  const WAIT = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  let ownerPrivateKey = null;
+  let isAnimatingFlight = false;
+  let activeLetterIndex = 0;
+
+  function loadBoardItems() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(BOARD_STORAGE_KEY) || "[]");
+      return Array.isArray(raw) ? raw.filter((item) => item && item.id && item.enc) : [];
+    } catch {
+      return [];
+    }
   }
 
-  function renderWishes() {
-    const items = loadWishes();
-    if (!items.length) return;
-    wallWrap.hidden = false;
-    wall.innerHTML = "";
-    items.slice(0, 12).forEach((item, idx) => {
-      const card = document.createElement("article");
-      card.className = "wish-note-card";
-      card.style.setProperty("--note-rot", `${idx % 2 === 0 ? "-0.8deg" : "0.9deg"}`);
-      const p = document.createElement("p");
-      p.className = "wish-note-msg";
-      p.textContent = `“${item.wish}”`;
-      const meta = document.createElement("p");
-      meta.className = "wish-note-meta";
-      meta.textContent = `♥ ${item.name}`;
-      card.append(p, meta);
-      wall.appendChild(card);
+  function saveBoardItems(items) {
+    try {
+      localStorage.setItem(BOARD_STORAGE_KEY, JSON.stringify(items.slice(0, 120)));
+    } catch { /* ignore quota errors */ }
+  }
+
+  function mergeBoardItems(localItems, remoteItems) {
+    const map = new Map();
+    [...localItems, ...remoteItems].forEach((item) => {
+      if (item && item.id && item.enc && !map.has(item.id)) {
+        map.set(item.id, item);
+      }
     });
+    return Array.from(map.values()).sort((a, b) => {
+      return (Date.parse(b.submittedAt || "") || 0) - (Date.parse(a.submittedAt || "") || 0);
+    });
+  }
+
+  function formatDateVi(iso) {
+    try {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleString("vi-VN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    } catch {
+      return "";
+    }
+  }
+
+  function buildPinNode(pinType) {
+    const el = document.createElement("span");
+    el.setAttribute("aria-hidden", "true");
+    if (pinType === "pin-tape-blush" || pinType === "pin-tape-sage") {
+      el.className = `pin-tape ${pinType}`;
+    } else {
+      el.className = `pin-tack ${pinType === "pin-pearl" ? "pin-pearl" : "pin-brass"}`;
+    }
+    return el;
+  }
+
+  function emitFlightSparkle(x, y) {
+    if (!flyingLayer) return;
+    const sp = document.createElement("span");
+    sp.className = "flight-sparkle";
+    const glyphs = ["✦", "✧", "♥"];
+    sp.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    sp.style.left = `${(x + (Math.random() - 0.5) * 20).toFixed(1)}px`;
+    sp.style.top = `${(y + (Math.random() - 0.5) * 14).toFixed(1)}px`;
+    sp.style.fontSize = `${(10 + Math.random() * 6).toFixed(0)}px`;
+    flyingLayer.appendChild(sp);
+    setTimeout(() => sp.remove(), 700);
+  }
+
+  function renderPinboard({ hideId = null } = {}) {
+    const items = loadBoardItems();
+    const unlocked = Boolean(ownerPrivateKey);
+
+    if (boardCountPill) boardCountPill.textContent = `${items.length} lá thư đã ghim`;
+    if (boardLockBadge) {
+      boardLockBadge.textContent = unlocked
+        ? "🔓 Chế độ chủ thiệp (đã mở niêm phong)"
+        : "🔒 Đã niêm phong riêng tư";
+    }
+    if (ownerUnlockBtn) {
+      ownerUnlockBtn.textContent = unlocked ? "🔒 Khóa lại bảng thư" : "🔑 Chủ thiệp đọc thư";
+    }
+    pinboardFrame?.classList.toggle("is-unlocked", unlocked);
+    if (pinboardEmpty) pinboardEmpty.hidden = items.length > 0;
+
+    pinboardGrid.innerHTML = "";
+    items.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `pinned-env-card ${TINTS.includes(item.tint) ? item.tint : "tint-ivory"}`;
+      btn.setAttribute("data-letter-id", item.id);
+      btn.style.setProperty("--pin-rot", `${Number(item.rot || 0).toFixed(1)}deg`);
+      btn.setAttribute(
+        "aria-label",
+        unlocked ? `Đọc thư từ ${item.name}` : `Phong thư đã niêm phong từ ${item.name}`
+      );
+      if (item.id === hideId) btn.classList.add("is-landing-target");
+
+      const pinEl = buildPinNode(item.pin);
+      const sealImg = document.createElement("img");
+      sealImg.src = WAX_SEAL_ICON;
+      sealImg.alt = "";
+      sealImg.className = "pinned-env-seal";
+      sealImg.setAttribute("aria-hidden", "true");
+
+      const senderEl = document.createElement("span");
+      senderEl.className = "pinned-env-sender";
+      senderEl.textContent = item.name || "Khách mời";
+
+      const statusEl = document.createElement("span");
+      statusEl.className = "pinned-env-status";
+      statusEl.textContent = unlocked ? "💌 Chạm để đọc" : "🔒 Đã niêm phong";
+
+      btn.append(pinEl, sealImg, senderEl, statusEl);
+      btn.addEventListener("click", () => handleCardTap(item.id, btn));
+      pinboardGrid.appendChild(btn);
+    });
+  }
+
+  async function openLetterAt(index) {
+    const items = loadBoardItems();
+    if (!ownerPrivateKey || !items.length || !letterReadModal) return;
+    activeLetterIndex = (index + items.length) % items.length;
+    const item = items[activeLetterIndex];
+    if (letterReadSender) letterReadSender.textContent = item.name || "Khách mời";
+    if (letterReadDate) letterReadDate.textContent = formatDateVi(item.submittedAt);
+    if (letterReadCounter) letterReadCounter.textContent = `${activeLetterIndex + 1} / ${items.length}`;
+    if (letterReadBody) letterReadBody.textContent = "Đang mở niêm phong...";
+    if (letterPrevBtn) letterPrevBtn.disabled = items.length <= 1;
+    if (letterNextBtn) letterNextBtn.disabled = items.length <= 1;
+    letterReadModal.hidden = false;
+
+    try {
+      const text = await decryptWishWithKey(item.enc, ownerPrivateKey);
+      if (letterReadBody) letterReadBody.textContent = text;
+    } catch {
+      if (letterReadBody) letterReadBody.textContent = "Không thể giải mã lá thư này.";
+    }
+  }
+
+  function handleCardTap(letterId, btnEl) {
+    if (!ownerPrivateKey) {
+      btnEl.classList.remove("locked-wiggle");
+      void btnEl.offsetWidth;
+      btnEl.classList.add("locked-wiggle");
+      setTimeout(() => btnEl.classList.remove("locked-wiggle"), 460);
+      showToast("🔒 Chỉ Quỳnh Hương mở đọc được ♥");
+      return;
+    }
+    const items = loadBoardItems();
+    const idx = items.findIndex((x) => x.id === letterId);
+    if (idx >= 0) openLetterAt(idx);
+  }
+
+  async function runFoldAndFlySequence(newItem) {
+    if (PREFERS_REDUCED_MOTION || !foldStage || !foldingEnv || !flyingLayer || !boardPage) {
+      form.hidden = false;
+      msgInput.value = "";
+      renderPinboard();
+      boardPage?.scrollIntoView({ behavior: "smooth" });
+      showToast("Đã niêm phong & ghim thư lên bảng lưu bút ♥");
+      return;
+    }
+
+    isAnimatingFlight = true;
+    try {
+      // Act 1: 3D Fold & Wax-Seal Stamp (0–820ms)
+      form.hidden = true;
+      foldStage.hidden = false;
+      foldingEnv.className = `folding-envelope ${newItem.tint}`;
+      if (foldSenderName) foldSenderName.textContent = newItem.name;
+      if (foldCaption) foldCaption.textContent = "Đang gấp gọn lá thư...";
+      void foldingEnv.offsetWidth;
+
+      await WAIT(30);
+      foldingEnv.classList.add("phase-tuck");
+      await WAIT(270);
+      if (foldCaption) foldCaption.textContent = "Đang gập nắp phong bì...";
+      foldingEnv.classList.add("phase-close");
+      await WAIT(260);
+      if (foldCaption) foldCaption.textContent = "Đóng dấu sáp niêm phong riêng tư...";
+      foldingEnv.classList.add("phase-seal");
+      await WAIT(290);
+
+      // Prepare target slot hidden so we can fly directly into its live viewport coordinates
+      renderPinboard({ hideId: newItem.id });
+      const targetCard = pinboardGrid.querySelector(`[data-letter-id="${CSS.escape(newItem.id)}"]`);
+      const startRect = foldingEnv.getBoundingClientRect();
+
+      // Create flying clone styled identically to pinned card
+      const flyer = document.createElement("div");
+      flyer.className = `flying-mini-env ${newItem.tint}`;
+      const flyerSeal = document.createElement("img");
+      flyerSeal.src = WAX_SEAL_ICON;
+      flyerSeal.alt = "";
+      const flyerSender = document.createElement("span");
+      flyerSender.textContent = newItem.name;
+      flyer.append(flyerSeal, flyerSender);
+      flyer.style.width = `${startRect.width.toFixed(1)}px`;
+      flyer.style.height = `${startRect.height.toFixed(1)}px`;
+      flyer.style.transform = `translate3d(${startRect.left.toFixed(1)}px, ${startRect.top.toFixed(1)}px, 0) rotate(-1.5deg)`;
+      flyingLayer.appendChild(flyer);
+
+      // Restore Page 6 form behind the flying envelope
+      foldStage.hidden = true;
+      foldingEnv.className = "folding-envelope tint-ivory";
+      form.hidden = false;
+      msgInput.value = "";
+
+      // Compute target scroll so Page 7 pinboard is comfortably framed
+      const startScrollY = window.scrollY;
+      const frameRectBefore = (pinboardFrame || boardPage).getBoundingClientRect();
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const desiredFrameTop = Math.max(68, (window.innerHeight - Math.min(frameRectBefore.height, 420)) * 0.42);
+      const targetScrollY = Math.max(
+        0,
+        Math.min(maxScroll, startScrollY + frameRectBefore.top - desiredFrameTop)
+      );
+
+      // Act 2: Live-tracked curved Bézier flight synced with smooth instant-step scrolling (1050ms)
+      const duration = 1050;
+      const t0 = performance.now();
+      let lastSparkle = 0;
+
+      await new Promise((resolve) => {
+        const step = (now) => {
+          const rawT = Math.min(1, (now - t0) / duration);
+          const e = easeInOutCubic(rawT);
+
+          // Use behavior: "instant" so html { scroll-behavior: smooth } never fights per-frame tracking
+          window.scrollTo({ top: lerp(startScrollY, targetScrollY, e), behavior: "instant" });
+
+          const endRect = targetCard ? targetCard.getBoundingClientRect() : startRect;
+          const arcX = Math.sin(rawT * Math.PI) * 34;
+          const arcY = -Math.sin(rawT * Math.PI) * 18;
+          const curX = lerp(startRect.left, endRect.left, e) + arcX;
+          const curY = lerp(startRect.top, endRect.top, e) + arcY;
+          const curW = lerp(startRect.width, endRect.width, e);
+          const curH = lerp(startRect.height, endRect.height, e);
+          const rot = lerp(-1.5, Number(newItem.rot || 0), e) + Math.sin(rawT * Math.PI) * 10;
+
+          flyer.style.width = `${curW.toFixed(1)}px`;
+          flyer.style.height = `${curH.toFixed(1)}px`;
+          flyer.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+
+          if (now - lastSparkle > 95 && rawT < 0.92) {
+            emitFlightSparkle(curX + curW * 0.5, curY + curH * 0.48);
+            lastSparkle = now;
+          }
+
+          if (rawT < 1) {
+            requestAnimationFrame(step);
+          } else {
+            resolve();
+          }
+        };
+        requestAnimationFrame(step);
+      });
+
+      // Act 3: Seamless pin-snap handoff & wobble
+      flyer.remove();
+      if (targetCard) {
+        targetCard.classList.remove("is-landing-target");
+        targetCard.classList.add("just-landed");
+        setTimeout(() => targetCard.classList.remove("just-landed"), 820);
+      }
+      showToast("Đã ghim thư niêm phong ♥");
+    } finally {
+      isAnimatingFlight = false;
+    }
   }
 
   document.querySelectorAll(".wish-chip").forEach((chip) => {
@@ -749,6 +1150,7 @@ function initWishesPage() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (isAnimatingFlight) return;
     const name = nameInput.value.trim();
     const wish = msgInput.value.trim();
     if (!name) {
@@ -763,33 +1165,133 @@ function initWishesPage() {
     }
     errorEl.textContent = "";
 
-    const payload = {
-      type: "wish",
-      name,
-      wish,
-      submittedAt: new Date().toISOString(),
-    };
-
     submitBtn.disabled = true;
-    submitBtn.textContent = "Đang gửi lời chúc...";
-    await postToWebhook(payload);
+    submitBtn.textContent = "Đang niêm phong riêng tư...";
+    try {
+      const encPayload = await encryptWishForOwner(wish);
+      const items = loadBoardItems();
+      const idx = items.length;
+      const newItem = {
+        id: `w_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        name,
+        enc: encPayload,
+        tint: TINTS[idx % TINTS.length],
+        pin: PINS[idx % PINS.length],
+        rot: Number(((idx % 2 === 0 ? -1 : 1) * (1.2 + (idx % 3) * 0.9)).toFixed(1)),
+        submittedAt: new Date().toISOString(),
+      };
 
-    const items = loadWishes();
-    items.unshift(payload);
-    try { localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(items.slice(0, 30))); } catch { /* ignore */ }
+      const updated = [newItem, ...items];
+      saveBoardItems(updated);
 
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Gửi lời chúc yêu thương ♥";
-    msgInput.value = "";
-    renderWishes();
-    showToast("Đã gửi lời chúc yêu thương ♥");
+      // Send strictly encrypted ciphertext to Google Apps Script (if configured)
+      postToWebhook({ type: "wish_sealed", ...newItem });
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Niêm phong & Ghim lời chúc ♥";
+      await runFoldAndFlySequence(newItem);
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Niêm phong & Ghim lời chúc ♥";
+      errorEl.textContent = err?.message || "Chưa thể niêm phong lời chúc, bạn thử lại nhé!";
+    }
   });
 
-  renderWishes();
+  // Owner auth modal controls
+  ownerUnlockBtn?.addEventListener("click", () => {
+    if (ownerPrivateKey) {
+      ownerPrivateKey = null;
+      if (letterReadModal) letterReadModal.hidden = true;
+      renderPinboard();
+      showToast("Đã khóa lại bảng thư riêng tư");
+      return;
+    }
+    if (!ownerAuthModal) return;
+    if (ownerPassInput) ownerPassInput.value = "";
+    if (ownerAuthError) ownerAuthError.textContent = "";
+    ownerAuthModal.hidden = false;
+    setTimeout(() => ownerPassInput?.focus(), 60);
+  });
+
+  ownerAuthCloseBtn?.addEventListener("click", () => { if (ownerAuthModal) ownerAuthModal.hidden = true; });
+  ownerAuthModal?.addEventListener("click", (e) => {
+    if (e.target === ownerAuthModal) ownerAuthModal.hidden = true;
+  });
+
+  ownerAuthForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pass = (ownerPassInput?.value || "").trim();
+    if (!pass) {
+      if (ownerAuthError) ownerAuthError.textContent = "Bạn vui lòng nhập mật mã chủ thiệp nhé!";
+      ownerPassInput?.focus();
+      return;
+    }
+    if (ownerAuthError) ownerAuthError.textContent = "";
+    if (ownerAuthSubmitBtn) {
+      ownerAuthSubmitBtn.disabled = true;
+      ownerAuthSubmitBtn.textContent = "Đang kiểm tra mật mã...";
+    }
+    try {
+      ownerPrivateKey = await unlockOwnerPrivateKey(pass);
+      if (ownerAuthModal) ownerAuthModal.hidden = true;
+      if (ownerPassInput) ownerPassInput.value = "";
+      renderPinboard();
+      showToast("Đã mở niêm phong — Chạm vào từng phong thư để đọc ♥");
+    } catch {
+      if (ownerAuthError) {
+        ownerAuthError.textContent = "Mật mã chưa đúng — chỉ chủ thiệp mới mở đọc được nhé!";
+      }
+      ownerPassInput?.select();
+    } finally {
+      if (ownerAuthSubmitBtn) {
+        ownerAuthSubmitBtn.disabled = false;
+        ownerAuthSubmitBtn.textContent = "Mở niêm phong thư";
+      }
+    }
+  });
+
+  // Letter reader modal controls
+  letterReadCloseBtn?.addEventListener("click", () => { if (letterReadModal) letterReadModal.hidden = true; });
+  letterReadModal?.addEventListener("click", (e) => {
+    if (e.target === letterReadModal) letterReadModal.hidden = true;
+  });
+  letterPrevBtn?.addEventListener("click", () => openLetterAt(activeLetterIndex - 1));
+  letterNextBtn?.addEventListener("click", () => openLetterAt(activeLetterIndex + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (ownerAuthModal && !ownerAuthModal.hidden && e.key === "Escape") {
+      ownerAuthModal.hidden = true;
+      return;
+    }
+    if (letterReadModal && !letterReadModal.hidden) {
+      if (e.key === "Escape") letterReadModal.hidden = true;
+      if (e.key === "ArrowLeft") openLetterAt(activeLetterIndex - 1);
+      if (e.key === "ArrowRight") openLetterAt(activeLetterIndex + 1);
+    }
+  });
+
+  // Optional cross-device board sync via Google Apps Script GET endpoint
+  async function syncRemoteBoard() {
+    if (!INVITATION_CONFIG.rsvpWebhookUrl) return;
+    try {
+      const sep = INVITATION_CONFIG.rsvpWebhookUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${INVITATION_CONFIG.rsvpWebhookUrl}${sep}action=board`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data?.items) && data.items.length) {
+        const merged = mergeBoardItems(loadBoardItems(), data.items);
+        saveBoardItems(merged);
+        if (!isAnimatingFlight) renderPinboard();
+      }
+    } catch { /* stay on local cache */ }
+  }
+
+  renderPinboard();
+  syncRemoteBoard();
 }
 
 /* ---------------------------------------------------------------------
-   11. Page 7: 11-Photo Lightbox & Page 8: Sky Stars + Scroll Top
+   11. Page 8: 11-Photo Lightbox & Page 9: Sky Stars + Scroll Top
    --------------------------------------------------------------------- */
 function initLightbox() {
   const modal = document.getElementById("lightboxModal");
@@ -840,12 +1342,12 @@ function initLightbox() {
 }
 
 function initThankYouPage() {
-  const page8 = document.getElementById("page8-thankyou");
+  const page9 = document.getElementById("page9-thankyou");
   const layer = document.getElementById("wishStarsLayer");
 
-  page8?.addEventListener("click", (e) => {
+  page9?.addEventListener("click", (e) => {
     if (e.target.closest("button, a") || !layer) return;
-    const rect = page8.getBoundingClientRect();
+    const rect = page9.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     const glyphs = ["✦", "✧", "♥", "⋆"];
@@ -881,7 +1383,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCalendarDownload();
   initScrollParallax();
   initConfirmPage();
-  initWishesPage();
+  initWishesAndPinboard();
   initLightbox();
   initThankYouPage();
 });

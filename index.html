@@ -37,6 +37,9 @@
     <div class="sunlight-gobo" aria-hidden="true"></div>
     <canvas class="golden-dust-canvas" id="goldenDustCanvas" aria-hidden="true"></canvas>
 
+    <!-- Fixed flying-envelope overlay layer for wish fold-and-fly choreography -->
+    <div class="flying-letter-layer" id="flyingLetterLayer" aria-hidden="true"></div>
+
     <!-- Floating background music toggle (Hampstead — Ariana Grande) -->
     <button
       type="button"
@@ -507,7 +510,7 @@
           <p class="form-eyebrow" data-fx="words">GRADUATION GUESTBOOK</p>
           <h2 class="form-script-title" data-fx="ink">Gửi lời chúc</h2>
           <p class="form-poetic-intro" data-fx="words">
-            Mỗi lời chúc là một mảnh ký ức thật đẹp Hương mang theo sang chặng đường mới.
+            Mỗi lời chúc sẽ được gấp gọn, niêm phong riêng tư và ghim xuống bảng lưu bút bên dưới dành riêng cho Hương.
           </p>
 
           <form id="wishForm" novalidate>
@@ -541,21 +544,91 @@
             <p class="form-error" id="wishError" role="alert"></p>
 
             <button type="submit" class="editorial-submit-btn wish-submit-btn" id="wishSubmitBtn">
-              Gửi lời chúc yêu thương ♥
+              Niêm phong &amp; Ghim lời chúc ♥
             </button>
           </form>
 
-          <div class="wishes-wall-wrap" id="wishesWallWrap" hidden>
-            <p class="wishes-wall-title">Lưu bút đã gửi trên thiết bị này</p>
-            <div class="wishes-wall" id="wishesWall"></div>
+          <!-- 3D Letter Folding & Wax-Sealing Stage -->
+          <div class="letter-fold-stage" id="letterFoldStage" hidden aria-live="polite">
+            <div class="folding-envelope tint-ivory" id="foldingEnvelope">
+              <div class="fold-back-panel" aria-hidden="true"></div>
+              <div class="fold-sheet-preview" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="fold-body-front">
+                <span class="fold-sender-label">Từ:</span>
+                <span class="fold-sender-name" id="foldSenderName"></span>
+              </div>
+              <div class="fold-top-flap" aria-hidden="true"></div>
+              <img
+                src="./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png"
+                alt=""
+                class="fold-wax-seal"
+                aria-hidden="true"
+              />
+            </div>
+            <p class="fold-status-caption" id="foldStatusCaption">Đang gấp &amp; niêm phong lá thư...</p>
           </div>
         </div>
       </section>
 
       <!-- =========================================================
-           PAGE 7: EDITORIAL PHOTO DIARY (ZERO FLOWERS)
+           PAGE 7 (NEW): 2.5D SEALED MEMORY PINBOARD
            ========================================================= -->
-      <section class="page page-diary reveal-section" id="page7-diary" aria-label="Nhật ký ảnh tốt nghiệp">
+      <section class="page page-board reveal-section" id="page7-board" aria-label="Bảng lưu bút yêu thương">
+        <div class="board-header">
+          <p class="form-eyebrow" data-fx="words">MEMORY PINBOARD</p>
+          <h2 class="form-script-title" data-fx="ink">Bảng lưu bút yêu thương</h2>
+          <p class="form-poetic-intro board-subtitle" data-fx="words">
+            Mỗi phong thư được niêm phong riêng tư — chỉ mình Quỳnh Hương có thể mở đọc.
+          </p>
+          <div class="board-status-row">
+            <span class="board-count-pill" id="boardCountPill">0 lá thư đã ghim</span>
+            <span class="board-lock-badge" id="boardLockBadge">🔒 Đã niêm phong riêng tư</span>
+          </div>
+        </div>
+
+        <div class="memory-pinboard-frame" id="memoryPinboardFrame">
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/binder_clip_antique_bronze_25d.png"
+            alt=""
+            class="board-top-clip"
+            aria-hidden="true"
+          />
+
+          <svg class="board-twine-svg" viewBox="0 0 360 320" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M -8 52 Q 180 92 368 48" stroke="rgba(141, 115, 86, 0.34)" stroke-width="1.3" fill="none" />
+            <path d="M -8 164 Q 180 206 368 158" stroke="rgba(141, 115, 86, 0.3)" stroke-width="1.3" fill="none" />
+            <path d="M -8 274 Q 180 308 368 268" stroke="rgba(141, 115, 86, 0.24)" stroke-width="1.2" fill="none" />
+          </svg>
+
+          <div class="pinboard-empty" id="pinboardEmpty">
+            <div class="pinboard-empty-outline" aria-hidden="true"></div>
+            <p>Chưa có lá thư nào được ghim — hãy viết lời chúc ở trên để dán phong thư đầu tiên lên bảng nhé ♥</p>
+          </div>
+
+          <div class="pinboard-grid" id="pinboardGrid" aria-live="polite"></div>
+
+          <!-- STRICTLY 1 subtle mini lily at bottom-left corner -->
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_mini_25d.png"
+            alt=""
+            class="board-corner-lily parallax-lily"
+            data-parallax-speed="0.06"
+            aria-hidden="true"
+          />
+        </div>
+
+        <div class="board-actions">
+          <a href="#page6-wishes" class="ghost-pill-btn board-write-btn">✍️ Viết thêm thư</a>
+          <button type="button" class="owner-unlock-btn" id="ownerUnlockBtn">🔑 Chủ thiệp đọc thư</button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 8: EDITORIAL PHOTO DIARY (ZERO FLOWERS)
+           ========================================================= -->
+      <section class="page page-diary reveal-section" id="page8-diary" aria-label="Nhật ký ảnh tốt nghiệp">
         <div class="diary-top-frame">
           <button type="button" class="diary-photo-btn" data-lightbox-index="0" aria-label="Phóng to ảnh 1 trong bộ sưu tập">
             <img
@@ -601,9 +674,9 @@
       </section>
 
       <!-- =========================================================
-           PAGE 8: FULL-BLEED THANK YOU (ZERO FLOWERS)
+           PAGE 9: FULL-BLEED THANK YOU (ZERO FLOWERS)
            ========================================================= -->
-      <section class="page page-thankyou reveal-section" id="page8-thankyou" aria-label="Lời cảm ơn">
+      <section class="page page-thankyou reveal-section" id="page9-thankyou" aria-label="Lời cảm ơn">
         <div class="thankyou-media">
           <img
             src="./assets/05_graduation_photos/photo_10_golden_hour_portrait.jpg"
@@ -641,6 +714,67 @@
         </button>
       </section>
     </main>
+  </div>
+
+  <!-- =========================================================
+       OWNER PASSCODE MODAL (UNLOCK SEALED PINBOARD)
+       ========================================================= -->
+  <div class="editorial-modal-backdrop" id="ownerAuthModal" role="dialog" aria-modal="true" aria-labelledby="ownerAuthTitle" hidden>
+    <div class="editorial-modal-card">
+      <button type="button" class="editorial-modal-close" id="ownerAuthCloseBtn" aria-label="Đóng hộp thoại mật mã">
+        <img src="./assets/04_icons_svg_and_png/svg/icon_close.svg" alt="" width="16" height="16" />
+      </button>
+      <img
+        src="./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png"
+        alt=""
+        class="modal-wax-crest"
+        aria-hidden="true"
+      />
+      <p class="form-eyebrow">OWNER ACCESS ONLY</p>
+      <h3 class="modal-script-title" id="ownerAuthTitle">Góc riêng của Quỳnh Hương</h3>
+      <p class="modal-subtitle">Nhập mật mã chủ thiệp để mở niêm phong và đọc toàn bộ lời chúc.</p>
+      <form id="ownerAuthForm" novalidate>
+        <label class="field-label" for="ownerPassInput">Mật mã chủ thiệp</label>
+        <input
+          type="password"
+          id="ownerPassInput"
+          class="field-input"
+          placeholder="Nhập mật mã riêng..."
+          autocomplete="off"
+          required
+        />
+        <p class="form-error" id="ownerAuthError" role="alert"></p>
+        <button type="submit" class="editorial-submit-btn wish-submit-btn" id="ownerAuthSubmitBtn">Mở niêm phong thư</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SEALED LETTER READER MODAL (OWNER ONLY)
+       ========================================================= -->
+  <div class="editorial-modal-backdrop" id="letterReadModal" role="dialog" aria-modal="true" aria-labelledby="letterReadSender" hidden>
+    <div class="letter-reader-card">
+      <button type="button" class="editorial-modal-close" id="letterReadCloseBtn" aria-label="Đóng lá thư">
+        <img src="./assets/04_icons_svg_and_png/svg/icon_close.svg" alt="" width="16" height="16" />
+      </button>
+      <img
+        src="./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png"
+        alt=""
+        class="modal-wax-crest"
+        aria-hidden="true"
+      />
+      <p class="form-eyebrow">LỜI CHÚC TỐT NGHIỆP</p>
+      <h3 class="letter-read-heading">Từ: <span id="letterReadSender"></span></h3>
+      <p class="letter-read-date" id="letterReadDate"></p>
+      <div class="letter-read-paper">
+        <p class="letter-read-body" id="letterReadBody"></p>
+      </div>
+      <div class="letter-read-nav">
+        <button type="button" class="ghost-pill-btn letter-nav-btn" id="letterPrevBtn">‹ Trước</button>
+        <span class="letter-read-counter" id="letterReadCounter">1 / 1</span>
+        <button type="button" class="ghost-pill-btn letter-nav-btn" id="letterNextBtn">Tiếp ›</button>
+      </div>
+    </div>
   </div>
 
   <!-- =========================================================
