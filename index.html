@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Graduation Invitation — Hồ Quỳnh Hương</title>
-  <meta name="description" content="Thân mời bạn đến dự lễ tốt nghiệp của Hồ Quỳnh Hương tại Đại học Ngân hàng TP.HCM (HUB) — 18 July 2026 | 09:00 AM - 11:30 AM." />
+  <meta name="description" content="Thân mời bạn đến dự lễ tốt nghiệp của Hồ Quỳnh Hương tại Đại học Ngân hàng TP.HCM (HUB) — 9 January 2027 | 09:00 AM - 11:30 AM." />
   <meta name="theme-color" content="#FAF1F2" />
 
   <!-- Open Graph / Social Share Preview (Zalo, Messenger, Facebook) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://harrytran-lead.github.io/graduation-invitation/" />
   <meta property="og:title" content="Graduation Invitation — Hồ Quỳnh Hương" />
-  <meta property="og:description" content="Thân mời bạn đến chung vui trong ngày lễ tốt nghiệp của mình — 18 July 2026 tại Đại học Ngân hàng TP.HCM (HUB)." />
+  <meta property="og:description" content="Thân mời bạn đến chung vui trong ngày lễ tốt nghiệp của mình — 9 January 2027 tại Đại học Ngân hàng TP.HCM (HUB)." />
   <meta property="og:image" content="https://harrytran-lead.github.io/graduation-invitation/assets/02_covers_and_references/og_share_cover_1200x630.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Graduation Invitation — Hồ Quỳnh Hương" />
-  <meta name="twitter:description" content="18 July 2026 | 09:00 AM - 11:30 AM — ĐH Ngân hàng TP.HCM (HUB)" />
+  <meta name="twitter:description" content="9 January 2027 | 09:00 AM - 11:30 AM — ĐH Ngân hàng TP.HCM (HUB)" />
   <meta name="twitter:image" content="https://harrytran-lead.github.io/graduation-invitation/assets/02_covers_and_references/og_share_cover_1200x630.png" />
 
   <!-- Google Fonts (Full Vietnamese Support) -->
@@ -36,31 +36,6 @@
     <!-- Dappled golden-hour window sunlight & floating golden dust canvas -->
     <div class="sunlight-gobo" aria-hidden="true"></div>
     <canvas class="golden-dust-canvas" id="goldenDustCanvas" aria-hidden="true"></canvas>
-
-    <!-- Cinematic transition FX layer (camera shutter flash / golden sun flare) -->
-    <div class="scene-transition-fx" id="sceneTransitionFx" aria-hidden="true"></div>
-
-    <!-- Top-left discreet back button (hidden on Scene 0) -->
-    <button
-      type="button"
-      class="scene-back-btn"
-      id="prevSceneBtn"
-      aria-label="Quay lại trang trước"
-      hidden
-    >
-      <span aria-hidden="true">&#8249;</span>
-      <span>Trước</span>
-    </button>
-
-    <!-- Right-edge minimalist 6-dot chapter progress rail -->
-    <nav class="scene-dots" id="sceneDots" aria-label="Chuyển nhanh giữa 6 trang">
-      <button type="button" class="scene-dot is-current" data-target-scene="0" aria-label="Trang 1: Bìa phong bì"></button>
-      <button type="button" class="scene-dot" data-target-scene="1" aria-label="Trang 2: Thiệp mời chính"></button>
-      <button type="button" class="scene-dot" data-target-scene="2" aria-label="Trang 3: Hướng dẫn địa điểm"></button>
-      <button type="button" class="scene-dot" data-target-scene="3" aria-label="Trang 4: Liên hệ và RSVP"></button>
-      <button type="button" class="scene-dot" data-target-scene="4" aria-label="Trang 5: Nhật ký ảnh"></button>
-      <button type="button" class="scene-dot" data-target-scene="5" aria-label="Trang 6: Lời cảm ơn"></button>
-    </nav>
 
     <!-- Floating background music toggle (Hampstead — Ariana Grande) -->
     <button
@@ -89,11 +64,11 @@
     <!-- Soft editorial toast notification -->
     <div class="toast-pill" id="toastPill" role="status" aria-live="polite"></div>
 
-    <main class="scene-deck" id="sceneDeck">
+    <main id="invitationFlow">
       <!-- =========================================================
-           SCENE 0 / PAGE 1: UNSEAL & PULL CARD OUT OF ENVELOPE
+           PAGE 1: COVER + GUEST DEDICATION + INTERACTIVE 2.5D ENVELOPE
            ========================================================= -->
-      <section class="page page-cover is-active" id="page1-cover" data-scene="0" aria-label="Bìa thiệp mời tương tác">
+      <section class="page page-cover reveal-section in-view" id="page1-cover" aria-label="Bìa thiệp mời">
         <!-- ONLY 1 blurred dreamy lily silhouette behind upper-right of envelope -->
         <img
           src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_single_25d.png"
@@ -112,17 +87,22 @@
         <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="cover-bokeh b1" aria-hidden="true" />
         <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="cover-bokeh b2" aria-hidden="true" />
 
-        <header class="cover-header reveal-up visible">
-          <h1 class="cover-script">Graduation</h1>
-          <p class="cover-serif">INVITATIONS</p>
+        <header class="cover-header">
+          <h1 class="cover-script" data-fx="ink">Graduation</h1>
+          <p class="cover-serif" data-fx="words">INVITATIONS</p>
         </header>
+
+        <!-- Personalized Guest Banner between header and envelope -->
+        <div class="cover-guest-banner" id="coverGuestBanner">
+          <span class="cover-guest-label" data-fx="words">THÂN MỜI</span>
+          <p class="cover-guest-name" id="coverGuestName" data-fx="ink">Bạn thân mến</p>
+          <span class="cover-guest-rule" aria-hidden="true"></span>
+        </div>
 
         <!-- 2.5D Interactive Sage Envelope Stage -->
         <div class="envelope-stage" id="envelopeStage">
-          <!-- Dynamic cast shadow shifting opposite to tilt -->
           <div class="envelope-ground-shadow" aria-hidden="true"></div>
 
-          <!-- Back lower pocket body -->
           <img
             src="./assets/03_2.5d_elements_png_and_svg/envelope_sage_open_25d.png"
             alt=""
@@ -131,7 +111,6 @@
             draggable="false"
           />
 
-          <!-- Back opened upper triangle (revealed when flap flips open) -->
           <img
             src="./assets/03_2.5d_elements_png_and_svg/envelope_sage_open_25d.png"
             alt=""
@@ -140,9 +119,8 @@
             draggable="false"
           />
 
-          <!-- Pocket inserts viewport -->
           <div class="pocket-viewport" aria-hidden="true">
-            <!-- Left 2-slot Photobooth strip (tap to peek/focus) -->
+            <!-- Left 2-slot Photobooth strip -->
             <div class="photobooth-slide" id="photoboothCard" role="button" tabindex="0" aria-label="Chạm để nâng dải ảnh Photobooth lên xem">
               <div class="photobooth-slot">
                 <img
@@ -160,8 +138,8 @@
               </div>
             </div>
 
-            <!-- Right Scalloped Mini Card (drag upward or tap to pull out & unfold Scene 1) -->
-            <div class="mini-card-slide" id="miniInviteCard" role="button" tabindex="0" aria-label="Kéo lên hoặc chạm để rút thiệp mời ra">
+            <!-- Right Scalloped Mini Card (personalized with guest name) -->
+            <div class="mini-card-slide" id="miniInviteCard" role="button" tabindex="0" aria-label="Chạm để xem rõ tấm thiệp mời nhỏ">
               <img
                 src="./assets/03_2.5d_elements_png_and_svg/card_scalloped_mini_white.png"
                 alt=""
@@ -169,14 +147,12 @@
                 draggable="false"
               />
               <div class="mini-card-content">
-                <p class="mini-card-invite" data-config="miniCardInvite">Thân mời bạn đến<br />dự lễ tốt nghiệp</p>
+                <p class="mini-card-invite" id="miniCardInviteText">Thân mời bạn đến<br />dự lễ tốt nghiệp</p>
                 <p class="mini-card-name" data-config="graduateName">Hồ Quỳnh Hương</p>
-                <span class="mini-pull-cue" aria-hidden="true">↑ Kéo / chạm rút thiệp</span>
               </div>
             </div>
           </div>
 
-          <!-- Foreground V-pocket occlusion so cards emerge cleanly from inside -->
           <img
             src="./assets/03_2.5d_elements_png_and_svg/envelope_front_pocket_25d.png"
             alt=""
@@ -185,7 +161,6 @@
             draggable="false"
           />
 
-          <!-- 3D Flipping Top Flap -->
           <img
             src="./assets/03_2.5d_elements_png_and_svg/envelope_flap_top_25d.png"
             alt=""
@@ -194,10 +169,8 @@
             draggable="false"
           />
 
-          <!-- Golden micro-dust & champagne shockwave burst layer -->
           <div class="seal-particle-layer" id="sealParticleLayer" aria-hidden="true"></div>
 
-          <!-- Clickable Champagne Lily Wax Seal -->
           <button
             type="button"
             class="wax-seal-btn"
@@ -215,9 +188,9 @@
 
         <footer class="cover-footer">
           <button type="button" class="cover-cta" id="coverCtaBtn">
-            <span class="cover-cta-text" id="coverCtaText">CLICK THE SEAL TO OPEN</span>
+            <span class="cover-cta-text" id="coverCtaText">CHẠM DẤU SÁP HOẶC LƯỚT XUỐNG</span>
             <img
-              src="./assets/04_icons_svg_and_png/svg/icon_arrow_up.svg"
+              src="./assets/04_icons_svg_and_png/svg/icon_arrow_down.svg"
               alt=""
               class="cover-scroll-arrow"
               id="coverScrollArrow"
@@ -229,10 +202,10 @@
       </section>
 
       <!-- =========================================================
-           SCENE 1 / PAGE 2: PRESS-HOLD / TAP DATE STAMP -> IRIS PORTAL
+           PAGE 2: MAIN INVITATION CARD (9 JANUARY 2027)
            ========================================================= -->
-      <section class="page page-invitation" id="page2-invitation" data-scene="1" aria-label="Thiệp mời chính">
-        <article class="ivory-paper-card reveal-up" id="mainInvitationCard">
+      <section class="page page-invitation reveal-section" id="page2-invitation" aria-label="Thiệp mời chính">
+        <article class="ivory-paper-card" id="mainInvitationCard">
           <img
             src="./assets/03_2.5d_elements_png_and_svg/binder_clip_antique_bronze_25d.png"
             alt=""
@@ -241,27 +214,27 @@
             aria-hidden="true"
           />
 
-          <p class="inv-eyebrow">YOU ARE INVITED TO</p>
+          <p class="inv-eyebrow" data-fx="words">YOU ARE INVITED TO</p>
 
           <div class="inv-title-lockup">
             <h2 class="inv-display">GRADUATION</h2>
-            <p class="inv-script-name" data-config="graduateName">Hồ Quỳnh Hương</p>
+            <p class="inv-script-name" data-config="graduateName" data-fx="ink">Hồ Quỳnh Hương</p>
           </div>
 
-          <p class="inv-message" data-config="mainInviteBody">
+          <p class="inv-message" id="mainInviteMessage" data-fx="words">
             Thật hạnh phúc khi được mời bạn đến chung vui<br />
             trong ngày lễ tốt nghiệp của mình.<br />
             Sự hiện diện của bạn sẽ làm khoảnh khắc này<br />
             thêm trọn vẹn.
           </p>
 
-          <!-- Interactive Date Stamp Circle (Press-hold / Tap to open Iris Portal to Scene 2) -->
+          <!-- Clickable Date Circle (.ics calendar download) -->
           <button
             type="button"
             class="date-badge-btn"
             id="dateBadgeBtn"
-            title="Nhấn giữ hoặc chạm ngày hẹn để mở lộ trình"
-            aria-label="Nhấn giữ hoặc chạm ngày 18 July 2026 để mở bản đồ chỉ đường"
+            title="Nhấn để thêm lịch nhắc (.ics)"
+            aria-label="Thêm ngày lễ tốt nghiệp 9 January 2027 vào lịch"
           >
             <img
               src="./assets/03_2.5d_elements_png_and_svg/badge_date_circle_blush.svg"
@@ -269,14 +242,10 @@
               class="date-badge-bg"
               aria-hidden="true"
             />
-            <svg class="date-progress-ring" viewBox="0 0 150 150" aria-hidden="true">
-              <circle class="ring-track" cx="75" cy="75" r="70" />
-              <circle class="ring-fill" id="dateRingFill" cx="75" cy="75" r="70" />
-            </svg>
             <span class="date-badge-text">
-              <span class="date-day" data-config="dateDay">18</span>
-              <span class="date-month" data-config="dateMonth">July</span>
-              <span class="date-year" data-config="dateYear">2026</span>
+              <span class="date-day" data-config="dateDay">9</span>
+              <span class="date-month" data-config="dateMonth">January</span>
+              <span class="date-year" data-config="dateYear">2027</span>
             </span>
             <!-- STRICTLY 2 mini lilies at top-right and bottom-left of circle -->
             <img
@@ -292,42 +261,41 @@
               aria-hidden="true"
             />
           </button>
-          <p class="date-hint interactive-cue" id="dateActionCue">✦ Nhấn giữ hoặc chạm ngày hẹn để mở lộ trình</p>
+          <p class="date-hint">Chạm vào ngày để lưu lịch nhắc (.ics)</p>
 
           <div class="inv-venue-block">
-            <p class="inv-university" data-config="universityVi">ĐẠI HỌC NGÂN HÀNG TP.HCM (HUB)</p>
-            <p class="inv-address" data-config="addressShort">56 HOÀNG DIỆU 2, TP. THỦ ĐỨC</p>
-            <p class="inv-time" data-config="timeRange">09:00 AM - 11:30 AM</p>
-            <button type="button" class="ics-mini-btn" id="icsDownloadBtn">📅 Lưu lịch nhắc (.ics)</button>
+            <p class="inv-university" data-config="universityVi" data-fx="words">ĐẠI HỌC NGÂN HÀNG TP.HCM (HUB)</p>
+            <p class="inv-address" data-config="addressShort" data-fx="words">56 HOÀNG DIỆU 2, TP. THỦ ĐỨC</p>
+            <p class="inv-time" data-config="timeRange" data-fx="words">09:00 AM - 11:30 AM</p>
           </div>
         </article>
       </section>
 
       <!-- =========================================================
-           SCENE 2 / PAGE 3: DROP 3D RED PIN ON MAP -> BOOK-PAGE TURN
+           PAGE 3: I ❤️ HUB HERO + LOCATION GUIDE
            ========================================================= -->
-      <section class="page page-location" id="page3-location" data-scene="2" aria-label="Hướng dẫn địa điểm">
+      <section class="page page-location reveal-section" id="page3-location" aria-label="Hướng dẫn địa điểm">
         <div class="location-hero">
           <img
-            src="./assets/05_graduation_photos/photo_05_corridor_diploma_wide.jpg"
-            alt="Hồ Quỳnh Hương cầm bằng tốt nghiệp tại hành lang HUB"
+            src="./assets/05_graduation_photos/photo_11_i_love_hub_wide.jpg"
+            alt="Hồ Quỳnh Hương ngồi tại biểu tượng I LOVE HUB sân trường Đại học Ngân hàng TP.HCM"
             class="location-hero-img"
           />
           <div class="location-hero-scrim" aria-hidden="true"></div>
-          <div class="location-hero-caption reveal-up">
-            <p class="hero-eyebrow">CELEBRATION OF</p>
-            <p class="hero-script" data-config="graduateName">Hồ Quỳnh Hương</p>
+          <div class="location-hero-caption">
+            <p class="hero-eyebrow" data-fx="words">CELEBRATION OF</p>
+            <p class="hero-script" data-config="graduateName" data-fx="ink">Hồ Quỳnh Hương</p>
           </div>
         </div>
 
         <div class="location-body">
-          <div class="scallop-landscape-card reveal-up">
+          <div class="scallop-landscape-card">
             <!-- ONLY 1 lily blossom at top-left corner -->
             <img
               src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_single_25d.png"
               alt=""
               class="location-lily parallax-lily"
-              data-parallax-speed="0.11"
+              data-parallax-speed="0.09"
               aria-hidden="true"
             />
 
@@ -339,39 +307,28 @@
             />
 
             <div class="location-card-inner">
-              <h2 class="section-script-title location-title">Location Guide</h2>
+              <h2 class="section-script-title location-title" data-fx="ink">Location Guide</h2>
 
               <div class="location-grid">
                 <div class="location-info">
-                  <p class="loc-school" data-config="universityShortVi">ĐẠI HỌC NGÂN HÀNG<br />TP.HCM</p>
-                  <p class="loc-address" data-config="addressFull">56 Hoàng Diệu 2,<br />Linh Chiểu, TP. Thủ Đức</p>
-                  <p class="loc-time" data-config="timeRange">09:00 AM - 11:30 AM</p>
-                  <a
-                    href="https://maps.google.com/?q=56+Hoang+Dieu+2+Thu+Duc+HCMC"
-                    data-config-href="googleMapsUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="gmaps-pill-link"
-                    id="openGoogleMapsLink"
-                  >
-                    Mở Google Maps &#8599;
-                  </a>
+                  <p class="loc-school" data-config="universityShortVi" data-fx="words">ĐẠI HỌC NGÂN HÀNG<br />TP.HCM</p>
+                  <p class="loc-address" data-config="addressFull" data-fx="words">56 Hoàng Diệu 2,<br />Linh Chiểu, TP. Thủ Đức</p>
+                  <p class="loc-time" data-config="timeRange" data-fx="words">09:00 AM - 11:30 AM</p>
                 </div>
 
-                <div
-                  class="map-preview-stage is-awaiting-drop"
-                  id="interactiveMapStage"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Kéo hoặc chạm thả ghim đỏ vào tâm bản đồ HUB để sang trang tiếp theo"
+                <a
+                  href="https://maps.google.com/?q=56+Hoang+Dieu+2+Thu+Duc+HCMC"
+                  data-config-href="googleMapsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-preview-link"
+                  aria-label="Mở chỉ đường trên Google Maps"
                 >
                   <img
                     src="./assets/03_2.5d_elements_png_and_svg/map_preview_hub_pastel_clean.png"
                     alt="Bản đồ khu vực Đại học Ngân hàng TP.HCM"
                     class="map-preview-img"
-                    draggable="false"
                   />
-                  <span class="map-target-bullseye" id="mapBullseye" aria-hidden="true"></span>
                   <span class="map-pin-shadow" aria-hidden="true"></span>
                   <span class="map-pin-ripple" aria-hidden="true"></span>
                   <span class="map-pin-ripple r2" aria-hidden="true"></span>
@@ -379,12 +336,10 @@
                     src="./assets/03_2.5d_elements_png_and_svg/map_pin_red_3d.svg"
                     alt=""
                     class="map-pin-3d"
-                    id="interactiveMapPin"
                     aria-hidden="true"
-                    draggable="false"
                   />
-                  <span class="map-open-label" id="mapStageLabel">✦ Kéo / chạm thả ghim vào HUB</span>
-                </div>
+                  <span class="map-open-label">Mở Google Maps</span>
+                </a>
               </div>
             </div>
           </div>
@@ -392,10 +347,10 @@
       </section>
 
       <!-- =========================================================
-           SCENE 3 / PAGE 4: 3D FLIP POLAROID -> CAMERA SHUTTER FLASH
+           PAGE 4: CONTACT ME (REAL CONTACT LINKS)
            ========================================================= -->
-      <section class="page page-contact" id="page4-contact" data-scene="3" aria-label="Thông tin liên hệ và xác nhận tham dự">
-        <div class="scallop-portrait-card reveal-up">
+      <section class="page page-contact reveal-section" id="page4-contact" aria-label="Thông tin liên hệ">
+        <div class="scallop-portrait-card">
           <img
             src="./assets/03_2.5d_elements_png_and_svg/frame_scalloped_sage_portrait.svg"
             alt=""
@@ -405,77 +360,203 @@
 
           <div class="contact-layout">
             <div class="contact-photo-col">
-              <div
-                class="polaroid-flipper"
-                id="polaroidFlipper"
-                role="button"
-                tabindex="0"
-                aria-label="Vuốt ngang hoặc chạm lật tấm ảnh để mở nhật ký ảnh"
-              >
-                <div class="polaroid-front contact-photo-frame">
-                  <img
-                    src="./assets/05_graduation_photos/photo_08_hub_diploma_smile.jpg"
-                    alt="Hồ Quỳnh Hương rạng rỡ cầm bằng cử nhân"
-                    draggable="false"
-                  />
-                  <span class="polaroid-flip-chip" aria-hidden="true">↻ Lật ảnh</span>
-                </div>
-                <div class="polaroid-back" aria-hidden="true">
-                  <p class="polaroid-back-eyebrow">MEMORIES AT HUB</p>
-                  <p class="polaroid-back-script">Thanh xuân rực rỡ</p>
-                  <p class="polaroid-back-note">Cùng mở cuốn nhật ký ảnh tốt nghiệp của mình nhé ♥</p>
-                </div>
+              <div class="contact-photo-frame">
+                <img
+                  src="./assets/05_graduation_photos/photo_08_hub_diploma_smile.jpg"
+                  alt="Hồ Quỳnh Hương rạng rỡ cầm bằng cử nhân"
+                />
               </div>
               <!-- ONLY 1 lily blossom at bottom-left corner -->
               <img
                 src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_single_25d.png"
                 alt=""
                 class="contact-lily parallax-lily"
-                data-parallax-speed="-0.1"
+                data-parallax-speed="-0.08"
                 aria-hidden="true"
               />
             </div>
 
             <div class="contact-info-col">
-              <h2 class="section-script-title contact-title">Contact me</h2>
-              <p class="contact-note" data-config="contactNote">Liên hệ với mình khi tới nhé!</p>
+              <h2 class="section-script-title contact-title" data-fx="ink">Contact me</h2>
+              <p class="contact-note" data-config="contactNote" data-fx="words">Liên hệ với mình khi tới nhé!</p>
 
               <ul class="contact-list">
                 <li>
-                  <a href="tel:0909123456" data-config-href="phoneHref">
+                  <a href="tel:0373857321" data-config-href="phoneHref">
                     <img src="./assets/04_icons_svg_and_png/svg/icon_phone.svg" alt="" width="15" height="15" />
-                    <span data-config="phoneDisplay">0909 123 456</span>
+                    <span data-config="phoneDisplay">0373 857 321</span>
                   </a>
                 </li>
                 <li>
-                  <a href="https://facebook.com" data-config-href="facebookHref" target="_blank" rel="noopener noreferrer">
-                    <img src="./assets/04_icons_svg_and_png/svg/icon_user.svg" alt="" width="15" height="15" />
+                  <a href="https://www.facebook.com/share/19whv3nwTz/?mibextid=wwXIfr" data-config-href="facebookHref" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/04_icons_svg_and_png/svg/icon_facebook.svg" alt="" width="15" height="15" />
                     <span data-config="facebookDisplay">Hồ Quỳnh Hương</span>
                   </a>
                 </li>
                 <li>
-                  <a href="https://instagram.com/quynhhuong" data-config-href="instagramHref" target="_blank" rel="noopener noreferrer">
-                    <img src="./assets/04_icons_svg_and_png/svg/icon_at.svg" alt="" width="15" height="15" />
-                    <span data-config="instagramDisplay">@quynhhuong</span>
+                  <a href="https://www.instagram.com/_hqhuong_?gwpx=MWxpMXNwdXR4N2R0Zg%3D%3D&utm_source=qr" data-config-href="instagramHref" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/04_icons_svg_and_png/svg/icon_instagram.svg" alt="" width="15" height="15" />
+                    <span data-config="instagramDisplay">@_hqhuong_</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.facebook.com/share/1Ac4tmbYyv/?mibextid=wwXIfr" data-config-href="facebook2Href" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/04_icons_svg_and_png/svg/icon_facebook.svg" alt="" width="15" height="15" />
+                    <span data-config="facebook2Display">Liên hệ hỗ trợ</span>
                   </a>
                 </li>
               </ul>
 
-              <button type="button" class="rsvp-btn" id="rsvpOpenBtn">RSVP</button>
+              <a href="#page5-confirm" class="rsvp-btn">Xác nhận tham dự ↓</a>
             </div>
           </div>
         </div>
-        <p class="scene-cue interactive-cue" id="polaroidCue">✦ Vuốt ngang hoặc chạm lật tấm ảnh để mở Photo Diary</p>
       </section>
 
       <!-- =========================================================
-           SCENE 4 / PAGE 5: GOLDEN-HOUR SUN SLIDER -> SUN-FLARE DISSOLVE
-           (ZERO FLOWERS)
+           PAGE 5 (NEW): DEDICATED CONFIRM ATTENDANCE PAGE
            ========================================================= -->
-      <section class="page page-diary" id="page5-diary" data-scene="4" aria-label="Nhật ký ảnh tốt nghiệp">
-        <div class="diary-sun-wash" id="diarySunWash" aria-hidden="true"></div>
+      <section class="page page-confirm reveal-section" id="page5-confirm" aria-label="Xác nhận tham dự">
+        <div class="editorial-form-card">
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_mini_25d.png"
+            alt=""
+            class="form-card-lily parallax-lily"
+            data-parallax-speed="0.06"
+            aria-hidden="true"
+          />
 
-        <div class="diary-top-frame reveal-up">
+          <p class="form-eyebrow" data-fx="words">CONFIRM ATTENDANCE</p>
+          <h2 class="form-script-title" data-fx="ink">Sự hiện diện của bạn</h2>
+          <p class="form-poetic-intro" data-fx="words">
+            Hương rất mong được đón tiếp và chụp cùng bạn một tấm hình kỷ niệm thật đẹp trong ngày lễ tốt nghiệp 09.01.2027.
+          </p>
+
+          <form id="confirmForm" novalidate>
+            <label class="field-label" for="confirmName">Tên của bạn</label>
+            <input
+              type="text"
+              id="confirmName"
+              name="confirmName"
+              class="field-input"
+              placeholder="Ví dụ: Chị Minh Anh"
+              required
+            />
+
+            <span class="field-label">Bạn có tham dự được không?</span>
+            <div class="attendance-grid">
+              <label class="choice-card">
+                <input type="radio" name="attendance" value="yes" checked />
+                <strong>Mình sẽ đến chung vui!</strong>
+                <small>Hẹn gặp Hương ngày 09/01</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="attendance" value="no" />
+                <strong>Tiếc quá mình bận rồi</strong>
+                <small>Mình gửi lời chúc từ xa</small>
+              </label>
+            </div>
+
+            <div id="confirmCountWrap">
+              <span class="field-label">Số người đi cùng</span>
+              <div class="count-pills" role="radiogroup" aria-label="Số người đi cùng">
+                <label class="count-pill"><input type="radio" name="guestCount" value="1" checked /><span>1 người</span></label>
+                <label class="count-pill"><input type="radio" name="guestCount" value="2" /><span>2 người</span></label>
+                <label class="count-pill"><input type="radio" name="guestCount" value="3+" /><span>3+ người</span></label>
+              </div>
+            </div>
+
+            <label class="field-label" for="confirmNote">SĐT hoặc khung giờ bạn ghé (tuỳ chọn)</label>
+            <input
+              type="text"
+              id="confirmNote"
+              name="confirmNote"
+              class="field-input"
+              placeholder="Ví dụ: Mình ghé khoảng 09:30 sáng nhé"
+            />
+
+            <p class="form-error" id="confirmError" role="alert"></p>
+
+            <button type="submit" class="editorial-submit-btn" id="confirmSubmitBtn">Xác nhận tham dự</button>
+          </form>
+
+          <div class="inline-success-box" id="confirmSuccessBox" hidden>
+            <img src="./assets/04_icons_svg_and_png/svg/icon_heart.svg" alt="" width="32" height="32" class="success-heart" />
+            <h3 class="success-script">Đã ghi nhận!</h3>
+            <p class="success-text" id="confirmSuccessText"></p>
+            <div class="success-actions">
+              <button type="button" class="ghost-pill-btn" id="confirmEditBtn">Chỉnh sửa</button>
+              <a href="#page6-wishes" class="editorial-link-btn">Gửi lời chúc bên dưới ↓</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 6 (NEW): DEDICATED WISHES & GUESTBOOK PAGE
+           ========================================================= -->
+      <section class="page page-wishes reveal-section" id="page6-wishes" aria-label="Gửi lời chúc tốt nghiệp">
+        <div class="wishes-letter-card">
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png"
+            alt=""
+            class="wishes-seal-crest"
+            aria-hidden="true"
+          />
+
+          <p class="form-eyebrow" data-fx="words">GRADUATION GUESTBOOK</p>
+          <h2 class="form-script-title" data-fx="ink">Gửi lời chúc</h2>
+          <p class="form-poetic-intro" data-fx="words">
+            Mỗi lời chúc là một mảnh ký ức thật đẹp Hương mang theo sang chặng đường mới.
+          </p>
+
+          <form id="wishForm" novalidate>
+            <label class="field-label" for="wishSenderName">Tên người gửi</label>
+            <input
+              type="text"
+              id="wishSenderName"
+              name="wishSenderName"
+              class="field-input"
+              placeholder="Ví dụ: Anh Tuấn"
+              required
+            />
+
+            <span class="field-label">Gợi ý nhanh (chạm để chèn)</span>
+            <div class="wish-chips">
+              <button type="button" class="wish-chip" data-wish="Chúc Quỳnh Hương luôn rạng rỡ, tự tin và thành công rực rỡ trên chặng đường mới!">Rạng rỡ thành công</button>
+              <button type="button" class="wish-chip" data-wish="Mừng ngày tốt nghiệp thật nhiều niềm vui, hoa đẹp và kỷ niệm đáng nhớ nhé!">Nhiều hoa &amp; niềm vui</button>
+              <button type="button" class="wish-chip" data-wish="Tốt nghiệp rồi, chúc Hương công việc hanh thông và mãi hạnh phúc như nụ cười hôm nay!">Hanh thông hạnh phúc</button>
+            </div>
+
+            <label class="field-label" for="wishMessage">Lời chúc gửi tới Quỳnh Hương</label>
+            <textarea
+              id="wishMessage"
+              name="wishMessage"
+              rows="4"
+              class="field-input lined-textarea"
+              placeholder="Viết vài dòng yêu thương gửi tới Hương..."
+              required
+            ></textarea>
+
+            <p class="form-error" id="wishError" role="alert"></p>
+
+            <button type="submit" class="editorial-submit-btn wish-submit-btn" id="wishSubmitBtn">
+              Gửi lời chúc yêu thương ♥
+            </button>
+          </form>
+
+          <div class="wishes-wall-wrap" id="wishesWallWrap" hidden>
+            <p class="wishes-wall-title">Lưu bút đã gửi trên thiết bị này</p>
+            <div class="wishes-wall" id="wishesWall"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 7: EDITORIAL PHOTO DIARY (ZERO FLOWERS)
+           ========================================================= -->
+      <section class="page page-diary reveal-section" id="page7-diary" aria-label="Nhật ký ảnh tốt nghiệp">
+        <div class="diary-top-frame">
           <button type="button" class="diary-photo-btn" data-lightbox-index="0" aria-label="Phóng to ảnh 1 trong bộ sưu tập">
             <img
               src="./assets/05_graduation_photos/photo_04_seated_tulle_gown.jpg"
@@ -485,14 +566,14 @@
           </button>
         </div>
 
-        <div class="diary-masthead reveal-up">
-          <h2 class="diary-display">PHOTO DIARY</h2>
-          <p class="diary-script" data-config="graduateName">Hồ Quỳnh Hương</p>
-          <p class="diary-sub" data-config="universityEn">HO CHI MINH UNIVERSITY OF BANKING</p>
+        <div class="diary-masthead">
+          <h2 class="diary-display" data-fx="words">PHOTO DIARY</h2>
+          <p class="diary-script" data-config="graduateName" data-fx="ink">Hồ Quỳnh Hương</p>
+          <p class="diary-sub" data-config="universityEn" data-fx="words">HO CHI MINH UNIVERSITY OF BANKING</p>
         </div>
 
         <div class="diary-stagger-grid">
-          <div class="diary-col-left reveal-up">
+          <div class="diary-col-left">
             <button type="button" class="diary-photo-btn" data-lightbox-index="1" aria-label="Phóng to ảnh 2 trong bộ sưu tập">
               <img
                 src="./assets/05_graduation_photos/photo_01_corridor_turn_smile.jpg"
@@ -501,12 +582,12 @@
               />
             </button>
             <div class="diary-caption">
-              <p class="diary-cap-eyebrow">A CELEBRATION OF</p>
-              <p class="diary-cap-script" data-config="graduateName">Hồ Quỳnh Hương</p>
+              <p class="diary-cap-eyebrow" data-fx="words">A CELEBRATION OF</p>
+              <p class="diary-cap-script" data-config="graduateName" data-fx="ink">Hồ Quỳnh Hương</p>
             </div>
           </div>
 
-          <div class="diary-col-right reveal-up">
+          <div class="diary-col-right">
             <button type="button" class="diary-photo-btn" data-lightbox-index="2" aria-label="Phóng to ảnh 3 trong bộ sưu tập">
               <img
                 src="./assets/05_graduation_photos/photo_07_golden_hour_full.jpg"
@@ -514,32 +595,15 @@
                 class="diary-vertical-img"
               />
             </button>
-            <p class="diary-gallery-hint">Chạm ảnh xem thêm (10 ảnh)</p>
+            <p class="diary-gallery-hint">Chạm vào ảnh để xem thêm (11 ảnh)</p>
           </div>
-        </div>
-
-        <div
-          class="sun-slider"
-          id="sunSlider"
-          role="slider"
-          tabindex="0"
-          aria-label="Kéo thanh nắng chiều sang phải để mở lời cảm ơn"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
-          <div class="sun-slider-fill" id="sunSliderFill"></div>
-          <span class="sun-slider-label" id="sunSliderLabel">Kéo nắng chiều để mở lời kết &#10230;</span>
-          <button type="button" class="sun-slider-thumb" id="sunSliderThumb" aria-label="Kéo sang phải">✦</button>
-          <button type="button" class="sun-slider-end" id="sunSliderEndBtn" aria-label="Chạm để chuyển sang trang cảm ơn">&#10022;</button>
         </div>
       </section>
 
       <!-- =========================================================
-           SCENE 5 / PAGE 6: TAP SKY FOR STAR-WISHES & REPLAY
-           (ZERO FLOWERS)
+           PAGE 8: FULL-BLEED THANK YOU (ZERO FLOWERS)
            ========================================================= -->
-      <section class="page page-thankyou" id="page6-thankyou" data-scene="5" aria-label="Lời cảm ơn">
+      <section class="page page-thankyou reveal-section" id="page8-thankyou" aria-label="Lời cảm ơn">
         <div class="thankyou-media">
           <img
             src="./assets/05_graduation_photos/photo_10_golden_hour_portrait.jpg"
@@ -549,7 +613,6 @@
           <div class="thankyou-scrim" aria-hidden="true"></div>
         </div>
 
-        <!-- Slowly drifting sunlit bokeh orbs & gentle stars -->
         <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="ty-bokeh tb1" aria-hidden="true" />
         <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="ty-bokeh tb2" aria-hidden="true" />
         <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="ty-bokeh tb3" aria-hidden="true" />
@@ -558,111 +621,30 @@
         <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star ts2" aria-hidden="true" />
         <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star ts3" aria-hidden="true" />
 
-        <!-- Interactive sky star-wishes layer -->
         <div class="wish-stars-layer" id="wishStarsLayer" aria-hidden="true"></div>
 
-        <div class="thankyou-copy reveal-up">
-          <p class="ty-eyebrow">WITH LOVE</p>
-          <h2 class="ty-script">Thank you</h2>
-          <p class="ty-sub">THANK YOU FOR COMING</p>
+        <div class="thankyou-copy">
+          <p class="ty-eyebrow" data-fx="words">WITH LOVE</p>
+          <h2 class="ty-script" data-fx="ink">Thank you</h2>
+          <p class="ty-sub" data-fx="words">THANK YOU FOR COMING</p>
         </div>
 
         <p class="wish-tap-hint" aria-hidden="true">✦ Chạm lên bầu trời để thả sao chúc mừng</p>
 
         <button
           type="button"
-          class="scroll-top-btn replay-btn"
+          class="scroll-top-btn"
           id="scrollTopBtn"
-          aria-label="Mở lại thiệp mời từ đầu"
+          aria-label="Cuộn về đầu thiệp"
         >
-          <span aria-hidden="true">&#8634;</span>
-          <span>Mở lại</span>
+          <img src="./assets/04_icons_svg_and_png/svg/icon_arrow_up.svg" alt="" width="18" height="18" />
         </button>
       </section>
     </main>
   </div>
 
   <!-- =========================================================
-       RSVP MODAL POPUP (CREAM PAPER STYLE)
-       ========================================================= -->
-  <div class="modal-backdrop" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" hidden>
-    <div class="rsvp-dialog">
-      <button type="button" class="modal-close-btn" id="rsvpCloseBtn" aria-label="Đóng hộp thoại RSVP">
-        <img src="./assets/04_icons_svg_and_png/svg/icon_close.svg" alt="" width="18" height="18" />
-      </button>
-
-      <div id="rsvpFormView">
-        <p class="rsvp-eyebrow">CONFIRM ATTENDANCE</p>
-        <h3 class="rsvp-title" id="rsvpTitle">Xác nhận tham dự</h3>
-        <p class="rsvp-subtitle">Cho mình biết bạn có đến chung vui được không nhé!</p>
-
-        <form id="rsvpForm" novalidate>
-          <label class="field-label" for="guestName">Tên của bạn</label>
-          <input
-            type="text"
-            id="guestName"
-            name="guestName"
-            class="field-input"
-            placeholder="Ví dụ: Minh Anh"
-            required
-          />
-
-          <span class="field-label">Bạn có tham dự được không?</span>
-          <div class="attendance-grid">
-            <label class="radio-card">
-              <input type="radio" name="attendance" value="yes" checked />
-              <span>Mình sẽ đến chung vui!</span>
-            </label>
-            <label class="radio-card">
-              <input type="radio" name="attendance" value="no" />
-              <span>Tiếc quá mình chưa thu xếp được</span>
-            </label>
-          </div>
-
-          <div id="guestCountWrap">
-            <label class="field-label" for="guestCount">Số lượng người tham dự</label>
-            <select id="guestCount" name="guestCount" class="field-input">
-              <option value="1">1 người</option>
-              <option value="2">2 người</option>
-              <option value="3">3 người</option>
-              <option value="4">4 người</option>
-              <option value="5">5 người</option>
-            </select>
-          </div>
-
-          <label class="field-label" for="guestWish">Lời chúc gửi tới mình (tuỳ chọn)</label>
-          <textarea
-            id="guestWish"
-            name="guestWish"
-            rows="3"
-            class="field-input field-textarea"
-            placeholder="Chúc mừng tốt nghiệp rực rỡ nhé..."
-          ></textarea>
-
-          <p class="form-error" id="rsvpError" role="alert"></p>
-
-          <button type="submit" class="rsvp-submit-btn" id="rsvpSubmitBtn">Gửi xác nhận</button>
-        </form>
-
-        <div class="saved-wishes-wrap" id="savedWishesWrap" hidden>
-          <p class="saved-wishes-title">Lời chúc đã gửi trên thiết bị này</p>
-          <ul class="saved-wishes-list" id="savedWishesList"></ul>
-        </div>
-      </div>
-
-      <div class="rsvp-success-view" id="rsvpSuccessView" hidden>
-        <img src="./assets/04_icons_svg_and_png/svg/icon_heart.svg" alt="" width="34" height="34" class="success-heart" />
-        <h3 class="rsvp-title">Cảm ơn bạn rất nhiều!</h3>
-        <p class="rsvp-subtitle" id="rsvpSuccessMessage">
-          Mình đã nhận được xác nhận của bạn rồi. Hẹn gặp bạn vào ngày 18/07/2026 tại HUB nhé!
-        </p>
-        <button type="button" class="rsvp-submit-btn" id="rsvpDoneBtn">Đóng lại</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       FULL-SCREEN PHOTO LIGHTBOX (10 PHOTOS)
+       FULL-SCREEN PHOTO LIGHTBOX (11 PHOTOS)
        ========================================================= -->
   <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh tốt nghiệp toàn màn hình" hidden>
     <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Đóng trình xem ảnh">
@@ -676,7 +658,7 @@
     <figure class="lightbox-figure">
       <img id="lightboxImage" src="" alt="" />
       <figcaption class="lightbox-caption">
-        <span id="lightboxCounter">1 / 10</span>
+        <span id="lightboxCounter">1 / 11</span>
         <span id="lightboxText"></span>
       </figcaption>
     </figure>
