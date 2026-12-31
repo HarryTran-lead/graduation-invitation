@@ -33,6 +33,10 @@
     <!-- Subtle paper grain overlay across the whole invitation -->
     <div class="paper-grain" aria-hidden="true"></div>
 
+    <!-- Dappled golden-hour window sunlight & floating golden dust canvas -->
+    <div class="sunlight-gobo" aria-hidden="true"></div>
+    <canvas class="golden-dust-canvas" id="goldenDustCanvas" aria-hidden="true"></canvas>
+
     <!-- Floating background music toggle (Hampstead — Ariana Grande) -->
     <button
       type="button"
@@ -49,10 +53,13 @@
         width="18"
         height="18"
       />
+      <span class="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
     </button>
 
-    <!-- Background audio element (place hampstead.mp3 in assets/audio/hampstead.mp3) -->
-    <audio id="bgmAudio" src="./assets/audio/hampstead.mp3" loop preload="auto"></audio>
+    <!-- Background audio element (loops seamlessly from 0:08.5 via app.js) -->
+    <audio id="bgmAudio" src="./assets/audio/hampstead.mp3" preload="auto"></audio>
 
     <!-- Soft editorial toast notification -->
     <div class="toast-pill" id="toastPill" role="status" aria-live="polite"></div>
@@ -87,6 +94,9 @@
 
         <!-- 2.5D Interactive Sage Envelope Stage -->
         <div class="envelope-stage" id="envelopeStage">
+          <!-- Dynamic cast shadow shifting opposite to tilt -->
+          <div class="envelope-ground-shadow" aria-hidden="true"></div>
+
           <!-- Back lower pocket body -->
           <img
             src="./assets/03_2.5d_elements_png_and_svg/envelope_sage_open_25d.png"
@@ -108,7 +118,7 @@
           <!-- Pocket inserts viewport (clips bottom/sides inside envelope, lets cards rise above crease) -->
           <div class="pocket-viewport" aria-hidden="true">
             <!-- Left 2-slot Photobooth strip -->
-            <div class="photobooth-slide">
+            <div class="photobooth-slide" id="photoboothCard" role="button" tabindex="0" aria-label="Chạm để nâng dải ảnh Photobooth lên xem">
               <div class="photobooth-slot">
                 <img
                   src="./assets/05_graduation_photos/photo_02_hub_sunlit_profile.jpg"
@@ -126,7 +136,7 @@
             </div>
 
             <!-- Right Scalloped Mini Card -->
-            <div class="mini-card-slide">
+            <div class="mini-card-slide" id="miniInviteCard" role="button" tabindex="0" aria-label="Chạm để nâng tấm thiệp mini lên xem">
               <img
                 src="./assets/03_2.5d_elements_png_and_svg/card_scalloped_mini_white.png"
                 alt=""
@@ -157,6 +167,9 @@
             aria-hidden="true"
             draggable="false"
           />
+
+          <!-- Golden micro-dust & champagne shockwave burst layer -->
+          <div class="seal-particle-layer" id="sealParticleLayer" aria-hidden="true"></div>
 
           <!-- Clickable Champagne Lily Wax Seal -->
           <button
@@ -283,7 +296,7 @@
               src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_single_25d.png"
               alt=""
               class="location-lily parallax-lily"
-              data-parallax-speed="0.06"
+              data-parallax-speed="0.11"
               aria-hidden="true"
             />
 
@@ -317,6 +330,9 @@
                     alt="Bản đồ khu vực Đại học Ngân hàng TP.HCM"
                     class="map-preview-img"
                   />
+                  <span class="map-pin-shadow" aria-hidden="true"></span>
+                  <span class="map-pin-ripple" aria-hidden="true"></span>
+                  <span class="map-pin-ripple r2" aria-hidden="true"></span>
                   <img
                     src="./assets/03_2.5d_elements_png_and_svg/map_pin_red_3d.svg"
                     alt=""
@@ -356,7 +372,7 @@
                 src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_single_25d.png"
                 alt=""
                 class="contact-lily parallax-lily"
-                data-parallax-speed="-0.05"
+                data-parallax-speed="-0.1"
                 aria-hidden="true"
               />
             </div>

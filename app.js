@@ -1,5 +1,5 @@
 /* =====================================================================
-   GRADUATION INVITATION — CONFIG & INTERACTIONS
+   GRADUATION INVITATION — CONFIG, 2.5D SPATIAL ENGINE & AUDIO
    Chỉnh sửa nhanh toàn bộ thông tin sự kiện tại khối INVITATION_CONFIG.
    ===================================================================== */
 
@@ -40,7 +40,8 @@ const INVITATION_CONFIG = {
     title: "Hampstead",
     artist: "Ariana Grande",
     src: "./assets/audio/hampstead.mp3",
-    volume: 0.65,
+    startTime: 8.5, // Bỏ qua 8.5s tiếng ồn đầu, vào thẳng tiếng Piano & giọng hát
+    volume: 0.72,
   },
 };
 
@@ -90,6 +91,10 @@ const GALLERY_PHOTOS = [
 const RSVP_STORAGE_KEY = "graduation_rsvp_entries";
 const MUSIC_ON_ICON = "./assets/04_icons_svg_and_png/svg/icon_music_on.svg";
 const MUSIC_OFF_ICON = "./assets/04_icons_svg_and_png/svg/icon_music_off.svg";
+const PREFERS_REDUCED_MOTION =
+  typeof window !== "undefined" &&
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------------------------------------------------------------------
    1. Populate DOM from INVITATION_CONFIG
@@ -135,22 +140,27 @@ function showToast(message, duration = 3000) {
 }
 
 /* ---------------------------------------------------------------------
-   3. Background Music Controller (Real MP3 + Soft Web Audio Fallback)
+   3. Background Music Controller (Autoplay 0:08.5 + Instant Unlock)
    --------------------------------------------------------------------- */
 function createMusicController() {
   const audio = document.getElementById("bgmAudio");
   const toggleBtn = document.getElementById("musicToggleBtn");
   const iconEl = document.getElementById("musicIcon");
+  const startTime = Number(INVITATION_CONFIG.music.startTime || 0);
+  const targetVolume = Number(INVITATION_CONFIG.music.volume || 0.72);
 
   if (audio && INVITATION_CONFIG.music.src) {
     audio.src = INVITATION_CONFIG.music.src;
   }
 
   let isPlaying = false;
+  let userMuted = false;
   let audioFailed = false;
+  let hasSeekedInitial = false;
   let fadeInterval = null;
+  let unlockListenersActive = false;
 
-  // Fallback warm felt-piano ambient pad (F major ballad mood)
+  // Fallback warm felt-piano ambient pad (used only if MP3 fails to load)
   let audioCtx = null;
   let masterGain = null;
   let chordTimer = null;
@@ -163,6 +173,8 @@ function createMusicController() {
     [130.81, 196.0, 246.94, 329.63], // Cmaj7
   ];
 
+  const UNLOCK_EVENTS = ["pointerdown", "touchstart", "mousedown", "wheel", "keydown", "click"];
+
   function updateUI(playing) {
     isPlaying = playing;
     if (toggleBtn) {
@@ -172,6 +184,56 @@ function createMusicController() {
     if (iconEl) {
       iconEl.src = playing ? MUSIC_ON_ICON : MUSIC_OFF_ICON;
     }
+  }
+
+  function seekToStart(force = false) {
+    if (!audio || audioFailed || startTime <= 0) return;
+    const doSeek = () => {
+      try {
+        if (force || !hasSeekedInitial || audio.currentTime < startTime - 0.1) {
+          audio.currentTime = startTime;
+          hasSeekedInitial = true;
+        }
+      } catch {
+        // Ignore transient seek errors before range data arrives
+      }
+    };
+    if (audio.readyState >= 1) {
+      doSeek();
+    } else {
+      audio.addEventListener("loadedmetadata", doSeek, { once: true });
+    }
+  }
+
+  function removeUnlockListeners() {
+    if (!unlockListenersActive) return;
+    unlockListenersActive = false;
+    UNLOCK_EVENTS.forEach((evt) => {
+      window.removeEventListener(evt, handleFirstGesture, true);
+    });
+  }
+
+  function handleFirstGesture(e) {
+    // Let direct click on music button be handled by toggle listener
+    if (toggleBtn && e.target && toggleBtn.contains(e.target)) {
+      removeUnlockListeners();
+      return;
+    }
+    if (userMuted || isPlaying) {
+      removeUnlockListeners();
+      return;
+    }
+    play(true).then((started) => {
+      if (started) removeUnlockListeners();
+    });
+  }
+
+  function registerUnlockListeners() {
+    if (unlockListenersActive) return;
+    unlockListenersActive = true;
+    UNLOCK_EVENTS.forEach((evt) => {
+      window.addEventListener(evt, handleFirstGesture, { capture: true, passive: true });
+    });
   }
 
   function startFallbackPiano() {
@@ -190,7 +252,7 @@ function createMusicController() {
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(0.001, now);
-    masterGain.gain.exponentialRampToValueAtTime(0.055, now + 1.0);
+    masterGain.gain.exponentialRampToValueAtTime(0.055, now + 0.85);
 
     const playChord = () => {
       if (!audioCtx || !masterGain) return;
@@ -225,24 +287,23 @@ function createMusicController() {
       const now = audioCtx.currentTime;
       masterGain.gain.cancelScheduledValues(now);
       masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.001), now);
-      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
     }
   }
 
-  function fadeAudioIn() {
+  function fadeAudioIn(from = 0.06, durationMs = 850) {
     if (!audio) return;
     clearInterval(fadeInterval);
-    audio.volume = 0;
-    const target = INVITATION_CONFIG.music.volume || 0.65;
-    const stepMs = 50;
-    const steps = 1200 / stepMs;
-    const delta = target / steps;
+    audio.volume = from;
+    const stepMs = 40;
+    const steps = Math.max(1, durationMs / stepMs);
+    const delta = (targetVolume - from) / steps;
     fadeInterval = setInterval(() => {
-      if (audio.volume + delta >= target) {
-        audio.volume = target;
+      if (audio.volume + delta >= targetVolume) {
+        audio.volume = targetVolume;
         clearInterval(fadeInterval);
       } else {
-        audio.volume += delta;
+        audio.volume = Math.min(targetVolume, audio.volume + delta);
       }
     }, stepMs);
   }
@@ -251,29 +312,99 @@ function createMusicController() {
     audio.addEventListener("error", () => {
       audioFailed = true;
     });
+
+    // Seamless custom loop back to 0:08.5 (never replays 0:00-0:08.5 pub noise)
+    audio.addEventListener("ended", () => {
+      if (userMuted) return;
+      seekToStart(true);
+      audio.play().catch(() => {});
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (
+        !audioFailed &&
+        !userMuted &&
+        Number.isFinite(audio.duration) &&
+        audio.duration > startTime + 5 &&
+        audio.currentTime >= audio.duration - 0.18
+      ) {
+        try {
+          audio.currentTime = startTime;
+        } catch {
+          // Wait for ended fallback
+        }
+      }
+    });
+
+    // Pre-seek as soon as metadata is loaded
+    audio.addEventListener(
+      "loadedmetadata",
+      () => {
+        if (!hasSeekedInitial && audio.currentTime < startTime - 0.1) {
+          try {
+            audio.currentTime = startTime;
+            hasSeekedInitial = true;
+          } catch {
+            // Will seek right before play
+          }
+        }
+      },
+      { once: true }
+    );
   }
 
-  async function play(announce = true) {
+  async function play(announce = true, fromAutoplay = false) {
     const label = `♪ ${INVITATION_CONFIG.music.title} — ${INVITATION_CONFIG.music.artist}`;
+    userMuted = false;
+
     if (audio && !audioFailed) {
+      seekToStart(false);
       try {
         await audio.play();
-        fadeAudioIn();
+        if (audio.currentTime < startTime - 0.25) {
+          try {
+            audio.currentTime = startTime;
+            hasSeekedInitial = true;
+          } catch {
+            // Ignore
+          }
+        }
+        fadeAudioIn(0.06, fromAutoplay ? 900 : 650);
         updateUI(true);
+        removeUnlockListeners();
         if (announce) showToast(label);
-        return;
-      } catch {
-        // File missing or blocked — fall back smoothly to soft felt piano
-        audioFailed = true;
+        return true;
+      } catch (err) {
+        // Browser cold-autoplay block (NotAllowedError) is NOT a file error
+        if (err && err.name === "NotAllowedError") {
+          registerUnlockListeners();
+          if (fromAutoplay) {
+            showToast("♪ Chạm nhẹ màn hình để bật nhạc Hampstead", 4200);
+          }
+          return false;
+        }
+        // Only fall back to felt piano on actual decode/load failures
+        if (!fromAutoplay && audio.error) {
+          audioFailed = true;
+        } else if (fromAutoplay) {
+          registerUnlockListeners();
+          return false;
+        }
       }
     }
-    if (startFallbackPiano()) {
+
+    if (audioFailed && startFallbackPiano()) {
       updateUI(true);
+      removeUnlockListeners();
       if (announce) showToast(label);
+      return true;
     }
+    return false;
   }
 
   function pause() {
+    userMuted = true;
+    removeUnlockListeners();
     clearInterval(fadeInterval);
     if (audio) audio.pause();
     stopFallbackPiano();
@@ -281,32 +412,304 @@ function createMusicController() {
     showToast("Đã tắt nhạc nền", 1800);
   }
 
+  function tryAutoplayOnBoot() {
+    play(true, true);
+  }
+
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
       if (isPlaying) {
         pause();
       } else {
-        play(true);
+        play(true, false);
       }
     });
   }
 
-  return { play, pause, isPlaying: () => isPlaying };
+  return { play, pause, tryAutoplayOnBoot, isPlaying: () => isPlaying };
 }
 
 /* ---------------------------------------------------------------------
-   4. Page 1: Interactive 3D Envelope Opening
+   4. Golden Micro-Dust Canvas (3-Depth Atmospheric Motes, 60fps)
    --------------------------------------------------------------------- */
+function initGoldenDustCanvas() {
+  const canvas = document.getElementById("goldenDustCanvas");
+  if (!canvas || PREFERS_REDUCED_MOTION) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let rafId = null;
+  let scrollBoost = 0;
+  let lastScrollY = window.scrollY || 0;
+
+  const COLORS = [
+    [255, 244, 214], // warm champagne
+    [255, 250, 240], // sunlit ivory
+    [226, 198, 174], // antique gold
+  ];
+
+  const MOTES = Array.from({ length: 26 }, () => {
+    const depth = 0.4 + Math.random() * 0.95; // 3-tier depth feel
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    return {
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.9 + depth * 1.45,
+      depth,
+      speedY: (0.00018 + Math.random() * 0.00028) * depth,
+      swayAmp: 0.008 + Math.random() * 0.018,
+      swayFreq: 0.0005 + Math.random() * 0.0009,
+      phase: Math.random() * Math.PI * 2,
+      baseAlpha: 0.22 + depth * 0.26,
+      color,
+    };
+  });
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.min(window.innerWidth, 460);
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function frame(now) {
+    ctx.clearRect(0, 0, width, height);
+    scrollBoost *= 0.92;
+
+    for (let i = 0; i < MOTES.length; i += 1) {
+      const m = MOTES[i];
+      m.y -= m.speedY + scrollBoost * m.depth * 0.000045;
+      if (m.y < -0.04) {
+        m.y = 1.04;
+        m.x = Math.random();
+      } else if (m.y > 1.06) {
+        m.y = -0.02;
+        m.x = Math.random();
+      }
+
+      const drawX = (m.x + Math.sin(now * m.swayFreq + m.phase) * m.swayAmp) * width;
+      const drawY = m.y * height;
+      const twinkle = 0.72 + Math.sin(now * 0.0018 + m.phase) * 0.28;
+      const alpha = m.baseAlpha * twinkle;
+
+      const grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, m.r * 3.1);
+      grad.addColorStop(0, `rgba(${m.color[0]}, ${m.color[1]}, ${m.color[2]}, ${alpha.toFixed(3)})`);
+      grad.addColorStop(0.45, `rgba(${m.color[0]}, ${m.color[1]}, ${m.color[2]}, ${(alpha * 0.45).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${m.color[0]}, ${m.color[1]}, ${m.color[2]}, 0)`);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(drawX, drawY, m.r * 3.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      const sy = window.scrollY || 0;
+      const delta = sy - lastScrollY;
+      lastScrollY = sy;
+      scrollBoost = Math.max(-28, Math.min(28, scrollBoost + delta * 0.4));
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!rafId) {
+      rafId = requestAnimationFrame(frame);
+    }
+  });
+
+  rafId = requestAnimationFrame(frame);
+}
+
+/* ---------------------------------------------------------------------
+   5. Page 1: Multi-Plane Spatial 2.5D Tilt (Orbit + Pointer + Gyro)
+   --------------------------------------------------------------------- */
+function initSpatialCoverStage() {
+  const cover = document.getElementById("page1-cover");
+  if (!cover || PREFERS_REDUCED_MOTION) return;
+
+  let isVisible = true;
+  let rafId = null;
+  let userPx = 0;
+  let userPy = 0;
+  let currentPx = 0;
+  let currentPy = 0;
+  let pointerActive = false;
+  let touchOrigin = null;
+
+  function render(now) {
+    if (!isVisible) {
+      rafId = null;
+      return;
+    }
+    const orbitX = Math.sin(now * 0.00105) * 0.34;
+    const orbitY = Math.cos(now * 0.00082) * 0.28;
+    const targetX = pointerActive ? userPx * 0.82 + orbitX * 0.28 : orbitX + userPx * 0.4;
+    const targetY = pointerActive ? userPy * 0.82 + orbitY * 0.28 : orbitY + userPy * 0.4;
+
+    currentPx += (targetX - currentPx) * 0.085;
+    currentPy += (targetY - currentPy) * 0.085;
+
+    cover.style.setProperty("--px", currentPx.toFixed(4));
+    cover.style.setProperty("--py", currentPy.toFixed(4));
+    cover.style.setProperty("--rx", (currentPx * 8.5).toFixed(2));
+    cover.style.setProperty("--ry", (-currentPy * 6.8).toFixed(2));
+
+    rafId = requestAnimationFrame(render);
+  }
+
+  cover.addEventListener("pointermove", (e) => {
+    const rect = cover.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    userPx = Math.max(-1, Math.min(1, nx));
+    userPy = Math.max(-1, Math.min(1, ny));
+    pointerActive = true;
+  });
+
+  cover.addEventListener("pointerleave", () => {
+    pointerActive = false;
+    userPx = 0;
+    userPy = 0;
+  });
+
+  cover.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches[0]) {
+        touchOrigin = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    },
+    { passive: true }
+  );
+
+  cover.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!touchOrigin || !e.touches[0]) return;
+      const dx = (e.touches[0].clientX - touchOrigin.x) / 140;
+      const dy = (e.touches[0].clientY - touchOrigin.y) / 180;
+      userPx = Math.max(-1, Math.min(1, dx));
+      userPy = Math.max(-1, Math.min(1, dy));
+      pointerActive = true;
+    },
+    { passive: true }
+  );
+
+  cover.addEventListener("touchend", () => {
+    touchOrigin = null;
+    pointerActive = false;
+    userPx = 0;
+    userPy = 0;
+  });
+
+  // Gentle gyroscope parallax on supported mobile devices
+  window.addEventListener(
+    "deviceorientation",
+    (e) => {
+      if (pointerActive || e.gamma == null || e.beta == null) return;
+      userPx = Math.max(-1, Math.min(1, e.gamma / 28));
+      userPy = Math.max(-1, Math.min(1, (e.beta - 42) / 30));
+    },
+    { passive: true }
+  );
+
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && !rafId) {
+          rafId = requestAnimationFrame(render);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(cover);
+  }
+
+  rafId = requestAnimationFrame(render);
+}
+
+/* ---------------------------------------------------------------------
+   6. Page 1: Interactive 3D Envelope, Seal Particle Burst & Card Focus
+   --------------------------------------------------------------------- */
+function spawnSealBurst() {
+  const layer = document.getElementById("sealParticleLayer");
+  if (!layer) return;
+
+  layer.innerHTML = "";
+
+  // Champagne shockwave ring
+  const ring = document.createElement("span");
+  ring.className = "seal-shockwave";
+  layer.appendChild(ring);
+
+  // 16 radial golden micro-dust dots
+  const count = 16;
+  for (let i = 0; i < count; i += 1) {
+    const dot = document.createElement("span");
+    dot.className = "seal-dust-dot";
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+    const distance = 42 + Math.random() * 68;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance - 12;
+    const size = 2.5 + Math.random() * 4.5;
+    const delay = Math.random() * 0.14;
+
+    dot.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+    dot.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+    dot.style.setProperty("--size", `${size.toFixed(1)}px`);
+    dot.style.setProperty("--delay", `${delay.toFixed(2)}s`);
+    layer.appendChild(dot);
+  }
+
+  setTimeout(() => {
+    layer.innerHTML = "";
+  }, 1500);
+}
+
 function initEnvelope(music) {
   const stage = document.getElementById("envelopeStage");
   const sealBtn = document.getElementById("waxSealBtn");
   const ctaBtn = document.getElementById("coverCtaBtn");
   const ctaText = document.getElementById("coverCtaText");
   const page2 = document.getElementById("page2-invitation");
+  const photoboothCard = document.getElementById("photoboothCard");
+  const miniInviteCard = document.getElementById("miniInviteCard");
 
   if (!stage || !sealBtn) return;
 
   let opened = false;
+
+  function clearCardFocus() {
+    photoboothCard?.classList.remove("is-focused");
+    miniInviteCard?.classList.remove("is-focused");
+    stage.classList.remove("has-focus");
+  }
+
+  function toggleCardFocus(card, other) {
+    if (!opened || !card) return;
+    const willFocus = !card.classList.contains("is-focused");
+    other?.classList.remove("is-focused");
+    card.classList.toggle("is-focused", willFocus);
+    stage.classList.toggle("has-focus", willFocus);
+  }
 
   function openEnvelope() {
     if (opened) {
@@ -314,17 +717,62 @@ function initEnvelope(music) {
       return;
     }
     opened = true;
+    sealBtn.classList.add("is-pressed");
+    spawnSealBurst();
+    setTimeout(() => sealBtn.classList.remove("is-pressed"), 260);
+
     stage.classList.add("is-open");
     sealBtn.setAttribute("aria-expanded", "true");
     sealBtn.setAttribute("aria-label", "Cuộn xuống xem thiệp mời chính");
     if (ctaText) ctaText.textContent = "SCROLL TO EXPLORE";
     if (ctaBtn) ctaBtn.classList.add("is-opened");
     if (music && !music.isPlaying()) {
-      music.play(true);
+      music.play(true, false);
     }
   }
 
-  sealBtn.addEventListener("click", openEnvelope);
+  sealBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openEnvelope();
+  });
+
+  if (photoboothCard) {
+    photoboothCard.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleCardFocus(photoboothCard, miniInviteCard);
+    });
+    photoboothCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCardFocus(photoboothCard, miniInviteCard);
+      }
+    });
+  }
+
+  if (miniInviteCard) {
+    miniInviteCard.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleCardFocus(miniInviteCard, photoboothCard);
+    });
+    miniInviteCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCardFocus(miniInviteCard, photoboothCard);
+      }
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (!stage.classList.contains("has-focus")) return;
+    if (
+      photoboothCard?.contains(e.target) ||
+      miniInviteCard?.contains(e.target)
+    ) {
+      return;
+    }
+    clearCardFocus();
+  });
+
   if (ctaBtn) {
     ctaBtn.addEventListener("click", () => {
       if (!opened) {
@@ -337,7 +785,7 @@ function initEnvelope(music) {
 }
 
 /* ---------------------------------------------------------------------
-   5. Page 2: Download .ics Calendar Event
+   7. Page 2: Download .ics Calendar Event
    --------------------------------------------------------------------- */
 function initCalendarDownload() {
   const badgeBtn = document.getElementById("dateBadgeBtn");
@@ -376,7 +824,7 @@ function initCalendarDownload() {
 }
 
 /* ---------------------------------------------------------------------
-   6. Scroll Reveal & Subtle Lily Parallax
+   8. Multi-Plane Scroll Reveal, Parallax & Polaroid Tap Lift
    --------------------------------------------------------------------- */
 function initScrollEffects() {
   const reveals = document.querySelectorAll(".reveal-up");
@@ -390,43 +838,90 @@ function initScrollEffects() {
           }
         });
       },
-      { threshold: 0.16 }
+      { threshold: 0.14 }
     );
     reveals.forEach((el) => observer.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("visible"));
   }
 
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lilies = Array.from(document.querySelectorAll("[data-parallax-speed]"));
-  if (!prefersReduced && lilies.length) {
-    let ticking = false;
-    const updateParallax = () => {
-      const vh = window.innerHeight || 800;
-      lilies.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const speed = parseFloat(el.getAttribute("data-parallax-speed") || "0");
-        const offset = (rect.top - vh * 0.5) * speed;
-        const clamped = Math.max(-18, Math.min(18, offset));
-        el.style.setProperty("--parallax-y", `${clamped.toFixed(1)}px`);
-      });
-      ticking = false;
-    };
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateParallax);
-        }
-      },
-      { passive: true }
-    );
+  // Page 4 Polaroid tap-to-lift on mobile
+  const polaroidCol = document.querySelector(".contact-photo-col");
+  if (polaroidCol) {
+    polaroidCol.addEventListener("click", () => {
+      polaroidCol.classList.toggle("is-lifted");
+    });
   }
+
+  if (PREFERS_REDUCED_MOTION) return;
+
+  const lilies = Array.from(document.querySelectorAll("[data-parallax-speed]"));
+  const heroImg = document.querySelector(".location-hero-img");
+  const heroBox = document.querySelector(".location-hero");
+  const polaroidFrame = document.querySelector(".contact-photo-frame");
+  const contactCard = document.querySelector(".scallop-portrait-card");
+  const diaryGrid = document.querySelector(".diary-stagger-grid");
+  const diaryColLeft = document.querySelector(".diary-col-left");
+  const diaryColRight = document.querySelector(".diary-col-right");
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  let ticking = false;
+  const updateParallax = () => {
+    const vh = window.innerHeight || 800;
+
+    // Accent lilies with vertical drift + slight rotation
+    lilies.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      const speed = parseFloat(el.getAttribute("data-parallax-speed") || "0");
+      const raw = (rect.top + rect.height * 0.5 - vh * 0.5) * speed;
+      const offset = clamp(raw, -26, 26);
+      const rot = clamp(raw * 0.18, -6, 6);
+      el.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
+      el.style.setProperty("--lily-rot", `${rot.toFixed(2)}deg`);
+    });
+
+    // Page 3 Window Depth Hero Parallax
+    if (heroImg && heroBox) {
+      const r = heroBox.getBoundingClientRect();
+      const p = clamp((r.top + r.height * 0.5 - vh * 0.5) / vh, -1, 1);
+      heroImg.style.setProperty("--hero-parallax", `${(p * -22).toFixed(1)}px`);
+    }
+
+    // Page 4 Floating Polaroid independent tilt & drift
+    if (polaroidFrame && contactCard) {
+      const r = contactCard.getBoundingClientRect();
+      const p = clamp((r.top + r.height * 0.5 - vh * 0.5) / vh, -1, 1);
+      polaroidFrame.style.setProperty("--polaroid-y", `${(p * 10).toFixed(1)}px`);
+      polaroidFrame.style.setProperty("--polaroid-rot", `${(p * 1.2).toFixed(2)}deg`);
+    }
+
+    // Page 5 Staggered Lookbook Column Scrubbing
+    if (diaryGrid && diaryColLeft && diaryColRight) {
+      const r = diaryGrid.getBoundingClientRect();
+      const p = clamp((r.top + r.height * 0.5 - vh * 0.5) / vh, -1, 1);
+      diaryColLeft.style.setProperty("--diary-left-y", `${(p * 14).toFixed(1)}px`);
+      diaryColRight.style.setProperty("--diary-right-y", `${(p * -18 + 2).toFixed(1)}px`);
+    }
+
+    ticking = false;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateParallax);
+      }
+    },
+    { passive: true }
+  );
+  updateParallax();
 }
 
 /* ---------------------------------------------------------------------
-   7. Page 4: RSVP Modal Popup
+   9. Page 4: RSVP Modal Popup
    --------------------------------------------------------------------- */
 function initRsvpModal() {
   const openBtn = document.getElementById("rsvpOpenBtn");
@@ -573,7 +1068,7 @@ function initRsvpModal() {
 }
 
 /* ---------------------------------------------------------------------
-   8. Page 5: Full-Screen 10-Photo Lightbox with Swipe & Keyboard
+   10. Page 5: Full-Screen 10-Photo Lightbox with Swipe & Keyboard
    --------------------------------------------------------------------- */
 function initLightbox() {
   const modal = document.getElementById("lightboxModal");
@@ -657,7 +1152,7 @@ function initLightbox() {
 }
 
 /* ---------------------------------------------------------------------
-   9. Page 6: Smooth Scroll to Top
+   11. Page 6: Smooth Scroll to Top
    --------------------------------------------------------------------- */
 function initScrollTop() {
   const btn = document.getElementById("scrollTopBtn");
@@ -671,6 +1166,9 @@ function initScrollTop() {
 document.addEventListener("DOMContentLoaded", () => {
   applyConfig();
   const music = createMusicController();
+  music.tryAutoplayOnBoot(); // Tự bật nhạc ngay từ 0:08.5 khi mở web
+  initGoldenDustCanvas();
+  initSpatialCoverStage();
   initEnvelope(music);
   initCalendarDownload();
   initScrollEffects();
