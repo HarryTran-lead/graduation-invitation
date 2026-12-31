@@ -1,0 +1,48 @@
+{
+  "theme_name": "Minimalist Romantic Editorial Graduation Invitation",
+  "viewport": {
+    "mobile_first": true,
+    "desktop_card_max_width": "460px",
+    "aspect_ratio_screen": "9:16"
+  },
+  "colors": {
+    "page1_cover_bg": "#FAF1F2",
+    "page2_blush_bg": "#F1DFDD",
+    "page2_card_ivory": "#F7F5F1",
+    "page2_date_badge_pink": "#F2D9DC",
+    "page2_date_badge_ring": "#DAB3B9",
+    "page3_4_offwhite_bg": "#F8F1ED",
+    "page5_editorial_white": "#FAF9F4",
+    "envelope_sage_moss": "#79856D",
+    "scalloped_sage_light": "#C4CFBC",
+    "scalloped_sage_contact": "#B3C1A6",
+    "wax_seal_champagne": "#D7C2AC",
+    "binder_clip_bronze": "#5E4D36",
+    "text_title_dusty_rose": "#8E5663",
+    "text_primary_taupe": "#4A3C38",
+    "text_secondary_taupe": "#6E5B55",
+    "rsvp_button_sage": "#829172",
+    "map_pin_coral_red": "#D94B43"
+  },
+  "typography": {
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Style+Script&display=swap",
+    "script_calligraphy": "'Style Script', 'Great Vibes', cursive",
+    "editorial_serif": "'Cormorant Garamond', Georgia, serif",
+    "clean_body_vi": "'Be Vietnam Pro', sans-serif"
+  },
+  "shadows": {
+    "paper_card_25d": "0 18px 40px -12px rgba(74, 60, 56, 0.16), 0 4px 12px rgba(74, 60, 56, 0.06)",
+    "envelope_25d": "0 22px 45px -10px rgba(60, 70, 54, 0.28)",
+    "photo_tilt_25d": "0 12px 28px -8px rgba(74, 60, 56, 0.20)"
+  },
+  "animations": {
+    "scroll_reveal_duration": "0.75s",
+    "scroll_reveal_easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "envelope_flap_duration": "0.85s",
+    "card_slide_delay": "0.35s",
+    "photobooth_slide_delay": "0.48s",
+    "wax_seal_pulse_period": "2.6s",
+    "map_pin_bounce_period": "2.2s",
+    "sparkle_twinkle_period": "3.8s"
+  }
+}

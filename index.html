@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Graduation Invitation — Hồ Quỳnh Hương</title>
+  <meta name="description" content="Thân mời bạn đến dự lễ tốt nghiệp của Hồ Quỳnh Hương tại Đại học Ngân hàng TP.HCM (HUB) — 18 July 2026 | 09:00 AM - 11:30 AM." />
+  <meta name="theme-color" content="#FAF1F2" />
+
+  <!-- Open Graph / Social Share Preview (Zalo, Messenger, Facebook) -->
+  <!-- Sau khi deploy, bạn có thể thêm domain đầy đủ trước đường dẫn og:image, ví dụ: https://ten-web.vercel.app/assets/02_covers_and_references/og_share_cover_1200x630.png -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Graduation Invitation — Hồ Quỳnh Hương" />
+  <meta property="og:description" content="Thân mời bạn đến chung vui trong ngày lễ tốt nghiệp của mình — 18 July 2026 tại Đại học Ngân hàng TP.HCM (HUB)." />
+  <meta property="og:image" content="./assets/02_covers_and_references/og_share_cover_1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Graduation Invitation — Hồ Quỳnh Hương" />
+  <meta name="twitter:description" content="18 July 2026 | 09:00 AM - 11:30 AM — ĐH Ngân hàng TP.HCM (HUB)" />
+  <meta name="twitter:image" content="./assets/02_covers_and_references/og_share_cover_1200x630.png" />
+
+  <!-- Google Fonts (Full Vietnamese Support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Style+Script&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="invitation-shell" id="top">
+    <!-- Subtle paper grain overlay across the whole invitation -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Floating background music toggle (Hampstead — Ariana Grande) -->
+    <button
+      type="button"
+      class="music-toggle"
+      id="musicToggleBtn"
+      aria-label="Bật hoặc tắt nhạc nền Hampstead — Ariana Grande"
+      aria-pressed="false"
+      title="Hampstead — Ariana Grande"
+    >
+      <img
+        id="musicIcon"
+        src="./assets/04_icons_svg_and_png/svg/icon_music_off.svg"
+        alt=""
+        width="18"
+        height="18"
+      />
+    </button>
+
+    <!-- Background audio element (place hampstead.mp3 in assets/audio/hampstead.mp3) -->
+    <audio id="bgmAudio" src="./assets/audio/hampstead.mp3" loop preload="auto"></audio>
+
+    <!-- Soft editorial toast notification -->
+    <div class="toast-pill" id="toastPill" role="status" aria-live="polite"></div>
+
+    <main>
+      <!-- =========================================================
+           PAGE 1: INTERACTIVE 3D ENVELOPE COVER
+           ========================================================= -->
+      <section class="page page-cover" id="page1-cover" aria-label="Bìa thiệp mời tương tác">
+        <!-- ONLY 1 blurred dreamy lily silhouette behind upper-right of envelope -->
+        <img
+          src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_single_25d.png"
+          alt=""
+          class="cover-lily-mist"
+          aria-hidden="true"
+        />
+
+        <!-- Twinkling stars & soft bokeh -->
+        <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star s1" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star s2" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star s3" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star s4" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star s5" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star s6" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="cover-bokeh b1" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="cover-bokeh b2" aria-hidden="true" />
+
+        <header class="cover-header reveal-up visible">
+          <h1 class="cover-script">Graduation</h1>
+          <p class="cover-serif">INVITATIONS</p>
+        </header>
+
+        <!-- 2.5D Interactive Sage Envelope Stage -->
+        <div class="envelope-stage" id="envelopeStage">
+          <!-- Back lower pocket body -->
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/envelope_sage_open_25d.png"
+            alt=""
+            class="env-layer env-back-lower"
+            aria-hidden="true"
+            draggable="false"
+          />
+
+          <!-- Back opened upper triangle (revealed when flap flips open) -->
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/envelope_sage_open_25d.png"
+            alt=""
+            class="env-layer env-back-flap"
+            aria-hidden="true"
+            draggable="false"
+          />
+
+          <!-- Pocket inserts viewport (clips bottom/sides inside envelope, lets cards rise above crease) -->
+          <div class="pocket-viewport" aria-hidden="true">
+            <!-- Left 2-slot Photobooth strip -->
+            <div class="photobooth-slide">
+              <div class="photobooth-slot">
+                <img
+                  src="./assets/05_graduation_photos/photo_02_hub_sunlit_profile.jpg"
+                  alt="Ảnh tốt nghiệp Hồ Quỳnh Hương góc nghiêng dưới nắng"
+                  style="object-position: center 20%;"
+                />
+              </div>
+              <div class="photobooth-slot">
+                <img
+                  src="./assets/05_graduation_photos/photo_08_hub_diploma_smile.jpg"
+                  alt="Ảnh tốt nghiệp Hồ Quỳnh Hương cầm bằng cử nhân"
+                  style="object-position: center 18%;"
+                />
+              </div>
+            </div>
+
+            <!-- Right Scalloped Mini Card -->
+            <div class="mini-card-slide">
+              <img
+                src="./assets/03_2.5d_elements_png_and_svg/card_scalloped_mini_white.png"
+                alt=""
+                class="mini-card-bg"
+                draggable="false"
+              />
+              <div class="mini-card-content">
+                <p class="mini-card-invite" data-config="miniCardInvite">Thân mời bạn đến<br />dự lễ tốt nghiệp</p>
+                <p class="mini-card-name" data-config="graduateName">Hồ Quỳnh Hương</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foreground V-pocket occlusion so cards emerge cleanly from inside -->
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/envelope_front_pocket_25d.png"
+            alt=""
+            class="env-layer env-front-pocket"
+            aria-hidden="true"
+            draggable="false"
+          />
+
+          <!-- 3D Flipping Top Flap -->
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/envelope_flap_top_25d.png"
+            alt=""
+            class="env-flap-top"
+            aria-hidden="true"
+            draggable="false"
+          />
+
+          <!-- Clickable Champagne Lily Wax Seal -->
+          <button
+            type="button"
+            class="wax-seal-btn"
+            id="waxSealBtn"
+            aria-label="Chạm vào con dấu sáp để mở phong bì thiệp mời"
+            aria-expanded="false"
+          >
+            <img
+              src="./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png"
+              alt="Dấu sáp hoa lily vàng champagne"
+              draggable="false"
+            />
+          </button>
+        </div>
+
+        <footer class="cover-footer">
+          <button type="button" class="cover-cta" id="coverCtaBtn">
+            <span class="cover-cta-text" id="coverCtaText">CLICK THE SEAL TO OPEN</span>
+            <img
+              src="./assets/04_icons_svg_and_png/svg/icon_arrow_down.svg"
+              alt=""
+              class="cover-scroll-arrow"
+              id="coverScrollArrow"
+              width="18"
+              height="18"
+            />
+          </button>
+        </footer>
+      </section>
+
+      <!-- =========================================================
+           PAGE 2: MAIN INVITATION CARD WITH ANTIQUE BRONZE CLIP
+           ========================================================= -->
+      <section class="page page-invitation" id="page2-invitation" aria-label="Thiệp mời chính">
+        <article class="ivory-paper-card reveal-up" id="mainInvitationCard">
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/binder_clip_antique_bronze_25d.png"
+            alt=""
+            class="binder-clip"
+            id="binderClip"
+            aria-hidden="true"
+          />
+
+          <p class="inv-eyebrow">YOU ARE INVITED TO</p>
+
+          <div class="inv-title-lockup">
+            <h2 class="inv-display">GRADUATION</h2>
+            <p class="inv-script-name" data-config="graduateName">Hồ Quỳnh Hương</p>
+          </div>
+
+          <p class="inv-message" data-config="mainInviteBody">
+            Thật hạnh phúc khi được mời bạn đến chung vui<br />
+            trong ngày lễ tốt nghiệp của mình.<br />
+            Sự hiện diện của bạn sẽ làm khoảnh khắc này<br />
+            thêm trọn vẹn.
+          </p>
+
+          <!-- Clickable Date Circle (.ics calendar download) -->
+          <button
+            type="button"
+            class="date-badge-btn"
+            id="dateBadgeBtn"
+            title="Nhấn để thêm lịch nhắc (.ics)"
+            aria-label="Thêm ngày lễ tốt nghiệp 18 July 2026 vào lịch"
+          >
+            <img
+              src="./assets/03_2.5d_elements_png_and_svg/badge_date_circle_blush.svg"
+              alt=""
+              class="date-badge-bg"
+              aria-hidden="true"
+            />
+            <span class="date-badge-text">
+              <span class="date-day" data-config="dateDay">18</span>
+              <span class="date-month" data-config="dateMonth">July</span>
+              <span class="date-year" data-config="dateYear">2026</span>
+            </span>
+            <!-- STRICTLY 2 mini lilies at top-right and bottom-left of circle -->
+            <img
+              src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_mini_25d.png"
+              alt=""
+              class="date-lily date-lily-tr parallax-lily"
+              aria-hidden="true"
+            />
+            <img
+              src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_mini_25d.png"
+              alt=""
+              class="date-lily date-lily-bl parallax-lily"
+              aria-hidden="true"
+            />
+          </button>
+          <p class="date-hint">Chạm vào ngày để lưu lịch nhắc</p>
+
+          <div class="inv-venue-block">
+            <p class="inv-university" data-config="universityVi">ĐẠI HỌC NGÂN HÀNG TP.HCM (HUB)</p>
+            <p class="inv-address" data-config="addressShort">56 HOÀNG DIỆU 2, TP. THỦ ĐỨC</p>
+            <p class="inv-time" data-config="timeRange">09:00 AM - 11:30 AM</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================================================
+           PAGE 3: HERO TRANSITION + LOCATION GUIDE
+           ========================================================= -->
+      <section class="page page-location" id="page3-location" aria-label="Hướng dẫn địa điểm">
+        <div class="location-hero">
+          <img
+            src="./assets/05_graduation_photos/photo_05_corridor_diploma_wide.jpg"
+            alt="Hồ Quỳnh Hương cầm bằng tốt nghiệp tại hành lang HUB"
+            class="location-hero-img"
+          />
+          <div class="location-hero-scrim" aria-hidden="true"></div>
+          <div class="location-hero-caption reveal-up">
+            <p class="hero-eyebrow">CELEBRATION OF</p>
+            <p class="hero-script" data-config="graduateName">Hồ Quỳnh Hương</p>
+          </div>
+        </div>
+
+        <div class="location-body">
+          <div class="scallop-landscape-card reveal-up">
+            <!-- ONLY 1 lily blossom at top-left corner -->
+            <img
+              src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_single_25d.png"
+              alt=""
+              class="location-lily parallax-lily"
+              data-parallax-speed="0.06"
+              aria-hidden="true"
+            />
+
+            <img
+              src="./assets/03_2.5d_elements_png_and_svg/frame_scalloped_sage_landscape.svg"
+              alt=""
+              class="scallop-landscape-bg"
+              aria-hidden="true"
+            />
+
+            <div class="location-card-inner">
+              <h2 class="section-script-title location-title">Location Guide</h2>
+
+              <div class="location-grid">
+                <div class="location-info">
+                  <p class="loc-school" data-config="universityShortVi">ĐẠI HỌC NGÂN HÀNG<br />TP.HCM</p>
+                  <p class="loc-address" data-config="addressFull">56 Hoàng Diệu 2,<br />Linh Chiểu, TP. Thủ Đức</p>
+                  <p class="loc-time" data-config="timeRange">09:00 AM - 11:30 AM</p>
+                </div>
+
+                <a
+                  href="https://maps.google.com/?q=56+Hoang+Dieu+2+Thu+Duc+HCMC"
+                  data-config-href="googleMapsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-preview-link"
+                  aria-label="Mở chỉ đường trên Google Maps"
+                >
+                  <img
+                    src="./assets/03_2.5d_elements_png_and_svg/map_preview_hub_pastel_clean.png"
+                    alt="Bản đồ khu vực Đại học Ngân hàng TP.HCM"
+                    class="map-preview-img"
+                  />
+                  <img
+                    src="./assets/03_2.5d_elements_png_and_svg/map_pin_red_3d.svg"
+                    alt=""
+                    class="map-pin-3d"
+                    aria-hidden="true"
+                  />
+                  <span class="map-open-label">Mở Google Maps</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 4: CONTACT ME & RSVP
+           ========================================================= -->
+      <section class="page page-contact" id="page4-contact" aria-label="Thông tin liên hệ và xác nhận tham dự">
+        <div class="scallop-portrait-card reveal-up">
+          <img
+            src="./assets/03_2.5d_elements_png_and_svg/frame_scalloped_sage_portrait.svg"
+            alt=""
+            class="scallop-portrait-bg"
+            aria-hidden="true"
+          />
+
+          <div class="contact-layout">
+            <div class="contact-photo-col">
+              <div class="contact-photo-frame">
+                <img
+                  src="./assets/05_graduation_photos/photo_08_hub_diploma_smile.jpg"
+                  alt="Hồ Quỳnh Hương rạng rỡ cầm bằng cử nhân"
+                />
+              </div>
+              <!-- ONLY 1 lily blossom at bottom-left corner -->
+              <img
+                src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_single_25d.png"
+                alt=""
+                class="contact-lily parallax-lily"
+                data-parallax-speed="-0.05"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div class="contact-info-col">
+              <h2 class="section-script-title contact-title">Contact me</h2>
+              <p class="contact-note" data-config="contactNote">Liên hệ với mình khi tới nhé!</p>
+
+              <ul class="contact-list">
+                <li>
+                  <a href="tel:0909123456" data-config-href="phoneHref">
+                    <img src="./assets/04_icons_svg_and_png/svg/icon_phone.svg" alt="" width="15" height="15" />
+                    <span data-config="phoneDisplay">0909 123 456</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://facebook.com" data-config-href="facebookHref" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/04_icons_svg_and_png/svg/icon_user.svg" alt="" width="15" height="15" />
+                    <span data-config="facebookDisplay">Hồ Quỳnh Hương</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://instagram.com/quynhhuong" data-config-href="instagramHref" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/04_icons_svg_and_png/svg/icon_at.svg" alt="" width="15" height="15" />
+                    <span data-config="instagramDisplay">@quynhhuong</span>
+                  </a>
+                </li>
+              </ul>
+
+              <button type="button" class="rsvp-btn" id="rsvpOpenBtn">RSVP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 5: EDITORIAL PHOTO DIARY (ZERO FLOWERS)
+           ========================================================= -->
+      <section class="page page-diary" id="page5-diary" aria-label="Nhật ký ảnh tốt nghiệp">
+        <div class="diary-top-frame reveal-up">
+          <button type="button" class="diary-photo-btn" data-lightbox-index="0" aria-label="Phóng to ảnh 1 trong bộ sưu tập">
+            <img
+              src="./assets/05_graduation_photos/photo_04_seated_tulle_gown.jpg"
+              alt="Hồ Quỳnh Hương ngồi trên thảm đá sân trường"
+              class="diary-top-img"
+            />
+          </button>
+        </div>
+
+        <div class="diary-masthead reveal-up">
+          <h2 class="diary-display">PHOTO DIARY</h2>
+          <p class="diary-script" data-config="graduateName">Hồ Quỳnh Hương</p>
+          <p class="diary-sub" data-config="universityEn">HO CHI MINH UNIVERSITY OF BANKING</p>
+        </div>
+
+        <div class="diary-stagger-grid">
+          <div class="diary-col-left reveal-up">
+            <button type="button" class="diary-photo-btn" data-lightbox-index="1" aria-label="Phóng to ảnh 2 trong bộ sưu tập">
+              <img
+                src="./assets/05_graduation_photos/photo_01_corridor_turn_smile.jpg"
+                alt="Hồ Quỳnh Hương ngoảnh lại cười ở hành lang HUB"
+                class="diary-vertical-img"
+              />
+            </button>
+            <div class="diary-caption">
+              <p class="diary-cap-eyebrow">A CELEBRATION OF</p>
+              <p class="diary-cap-script" data-config="graduateName">Hồ Quỳnh Hương</p>
+            </div>
+          </div>
+
+          <div class="diary-col-right reveal-up">
+            <button type="button" class="diary-photo-btn" data-lightbox-index="2" aria-label="Phóng to ảnh 3 trong bộ sưu tập">
+              <img
+                src="./assets/05_graduation_photos/photo_07_golden_hour_full.jpg"
+                alt="Hồ Quỳnh Hương toàn thân dưới nắng chiều vàng"
+                class="diary-vertical-img"
+              />
+            </button>
+            <p class="diary-gallery-hint">Chạm vào ảnh để xem thêm (10 ảnh)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 6: FULL-BLEED THANK YOU (ZERO FLOWERS)
+           ========================================================= -->
+      <section class="page page-thankyou" id="page6-thankyou" aria-label="Lời cảm ơn">
+        <div class="thankyou-media">
+          <img
+            src="./assets/05_graduation_photos/photo_10_golden_hour_portrait.jpg"
+            alt="Chân dung Hồ Quỳnh Hương trong nắng chiều hoàng hôn"
+            class="thankyou-img"
+          />
+          <div class="thankyou-scrim" aria-hidden="true"></div>
+        </div>
+
+        <!-- Slowly drifting sunlit bokeh orbs & gentle stars -->
+        <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="ty-bokeh tb1" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="ty-bokeh tb2" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="ty-bokeh tb3" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="ty-bokeh tb4" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star ts1" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star ts2" aria-hidden="true" />
+        <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star ts3" aria-hidden="true" />
+
+        <div class="thankyou-copy reveal-up">
+          <p class="ty-eyebrow">WITH LOVE</p>
+          <h2 class="ty-script">Thank you</h2>
+          <p class="ty-sub">THANK YOU FOR COMING</p>
+        </div>
+
+        <button
+          type="button"
+          class="scroll-top-btn"
+          id="scrollTopBtn"
+          aria-label="Cuộn về đầu thiệp"
+        >
+          <img src="./assets/04_icons_svg_and_png/svg/icon_arrow_up.svg" alt="" width="18" height="18" />
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       RSVP MODAL POPUP (CREAM PAPER STYLE)
+       ========================================================= -->
+  <div class="modal-backdrop" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" hidden>
+    <div class="rsvp-dialog">
+      <button type="button" class="modal-close-btn" id="rsvpCloseBtn" aria-label="Đóng hộp thoại RSVP">
+        <img src="./assets/04_icons_svg_and_png/svg/icon_close.svg" alt="" width="18" height="18" />
+      </button>
+
+      <div id="rsvpFormView">
+        <p class="rsvp-eyebrow">CONFIRM ATTENDANCE</p>
+        <h3 class="rsvp-title" id="rsvpTitle">Xác nhận tham dự</h3>
+        <p class="rsvp-subtitle">Cho mình biết bạn có đến chung vui được không nhé!</p>
+
+        <form id="rsvpForm" novalidate>
+          <label class="field-label" for="guestName">Tên của bạn</label>
+          <input
+            type="text"
+            id="guestName"
+            name="guestName"
+            class="field-input"
+            placeholder="Ví dụ: Minh Anh"
+            required
+          />
+
+          <span class="field-label">Bạn có tham dự được không?</span>
+          <div class="attendance-grid">
+            <label class="radio-card">
+              <input type="radio" name="attendance" value="yes" checked />
+              <span>Mình sẽ đến chung vui!</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="attendance" value="no" />
+              <span>Tiếc quá mình chưa thu xếp được</span>
+            </label>
+          </div>
+
+          <div id="guestCountWrap">
+            <label class="field-label" for="guestCount">Số lượng người tham dự</label>
+            <select id="guestCount" name="guestCount" class="field-input">
+              <option value="1">1 người</option>
+              <option value="2">2 người</option>
+              <option value="3">3 người</option>
+              <option value="4">4 người</option>
+              <option value="5">5 người</option>
+            </select>
+          </div>
+
+          <label class="field-label" for="guestWish">Lời chúc gửi tới mình (tuỳ chọn)</label>
+          <textarea
+            id="guestWish"
+            name="guestWish"
+            rows="3"
+            class="field-input field-textarea"
+            placeholder="Chúc mừng tốt nghiệp rực rỡ nhé..."
+          ></textarea>
+
+          <p class="form-error" id="rsvpError" role="alert"></p>
+
+          <button type="submit" class="rsvp-submit-btn" id="rsvpSubmitBtn">Gửi xác nhận</button>
+        </form>
+
+        <div class="saved-wishes-wrap" id="savedWishesWrap" hidden>
+          <p class="saved-wishes-title">Lời chúc đã gửi trên thiết bị này</p>
+          <ul class="saved-wishes-list" id="savedWishesList"></ul>
+        </div>
+      </div>
+
+      <div class="rsvp-success-view" id="rsvpSuccessView" hidden>
+        <img src="./assets/04_icons_svg_and_png/svg/icon_heart.svg" alt="" width="34" height="34" class="success-heart" />
+        <h3 class="rsvp-title">Cảm ơn bạn rất nhiều!</h3>
+        <p class="rsvp-subtitle" id="rsvpSuccessMessage">
+          Mình đã nhận được xác nhận của bạn rồi. Hẹn gặp bạn vào ngày 18/07/2026 tại HUB nhé!
+        </p>
+        <button type="button" class="rsvp-submit-btn" id="rsvpDoneBtn">Đóng lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULL-SCREEN PHOTO LIGHTBOX (10 PHOTOS)
+       ========================================================= -->
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh tốt nghiệp toàn màn hình" hidden>
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Đóng trình xem ảnh">
+      <img src="./assets/04_icons_svg_and_png/svg/icon_close.svg" alt="" width="20" height="20" />
+    </button>
+
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Ảnh trước">
+      &#8249;
+    </button>
+
+    <figure class="lightbox-figure">
+      <img id="lightboxImage" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <span id="lightboxCounter">1 / 10</span>
+        <span id="lightboxText"></span>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Ảnh tiếp theo">
+      &#8250;
+    </button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

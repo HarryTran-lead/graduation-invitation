@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256">
+  <defs>
+    <radialGradient id="pinGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F07368"/>
+      <stop offset="60%" stop-color="#D94B43"/>
+      <stop offset="100%" stop-color="#B0322B"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="64" cy="112" rx="18" ry="5" fill="#4A3535" opacity="0.22"/>
+  <path fill="url(#pinGrad)" d="M64 14C42.5 14 25 31.5 25 53c0 28.5 39 58 39 58s39-29.5 39-58c0-21.5-17.5-39-39-39zm0 54c-8.3 0-15-6.7-15-15s6.7-15 15-15 15 6.7 15 15-6.7 15-15 15z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.55" d="M38 45c2-11 11-20 22-22"/>
+</svg>

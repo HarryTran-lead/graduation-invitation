@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520">
+  <defs>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#4A3F3A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g fill="#FBF9F6" filter="url(#softShadow)">
+    <rect x="30" y="30" width="640" height="460"/>
+    <circle cx="30.0" cy="30.0" r="20"/>
+    <circle cx="30.0" cy="490.0" r="20"/>
+    <circle cx="65.6" cy="30.0" r="20"/>
+    <circle cx="65.6" cy="490.0" r="20"/>
+    <circle cx="101.1" cy="30.0" r="20"/>
+    <circle cx="101.1" cy="490.0" r="20"/>
+    <circle cx="136.7" cy="30.0" r="20"/>
+    <circle cx="136.7" cy="490.0" r="20"/>
+    <circle cx="172.2" cy="30.0" r="20"/>
+    <circle cx="172.2" cy="490.0" r="20"/>
+    <circle cx="207.8" cy="30.0" r="20"/>
+    <circle cx="207.8" cy="490.0" r="20"/>
+    <circle cx="243.3" cy="30.0" r="20"/>
+    <circle cx="243.3" cy="490.0" r="20"/>
+    <circle cx="278.9" cy="30.0" r="20"/>
+    <circle cx="278.9" cy="490.0" r="20"/>
+    <circle cx="314.4" cy="30.0" r="20"/>
+    <circle cx="314.4" cy="490.0" r="20"/>
+    <circle cx="350.0" cy="30.0" r="20"/>
+    <circle cx="350.0" cy="490.0" r="20"/>
+    <circle cx="385.6" cy="30.0" r="20"/>
+    <circle cx="385.6" cy="490.0" r="20"/>
+    <circle cx="421.1" cy="30.0" r="20"/>
+    <circle cx="421.1" cy="490.0" r="20"/>
+    <circle cx="456.7" cy="30.0" r="20"/>
+    <circle cx="456.7" cy="490.0" r="20"/>
+    <circle cx="492.2" cy="30.0" r="20"/>
+    <circle cx="492.2" cy="490.0" r="20"/>
+    <circle cx="527.8" cy="30.0" r="20"/>
+    <circle cx="527.8" cy="490.0" r="20"/>
+    <circle cx="563.3" cy="30.0" r="20"/>
+    <circle cx="563.3" cy="490.0" r="20"/>
+    <circle cx="598.9" cy="30.0" r="20"/>
+    <circle cx="598.9" cy="490.0" r="20"/>
+    <circle cx="634.4" cy="30.0" r="20"/>
+    <circle cx="634.4" cy="490.0" r="20"/>
+    <circle cx="670.0" cy="30.0" r="20"/>
+    <circle cx="670.0" cy="490.0" r="20"/>
+    <circle cx="30.0" cy="30.0" r="20"/>
+    <circle cx="670.0" cy="30.0" r="20"/>
+    <circle cx="30.0" cy="65.4" r="20"/>
+    <circle cx="670.0" cy="65.4" r="20"/>
+    <circle cx="30.0" cy="100.8" r="20"/>
+    <circle cx="670.0" cy="100.8" r="20"/>
+    <circle cx="30.0" cy="136.2" r="20"/>
+    <circle cx="670.0" cy="136.2" r="20"/>
+    <circle cx="30.0" cy="171.5" r="20"/>
+    <circle cx="670.0" cy="171.5" r="20"/>
+    <circle cx="30.0" cy="206.9" r="20"/>
+    <circle cx="670.0" cy="206.9" r="20"/>
+    <circle cx="30.0" cy="242.3" r="20"/>
+    <circle cx="670.0" cy="242.3" r="20"/>
+    <circle cx="30.0" cy="277.7" r="20"/>
+    <circle cx="670.0" cy="277.7" r="20"/>
+    <circle cx="30.0" cy="313.1" r="20"/>
+    <circle cx="670.0" cy="313.1" r="20"/>
+    <circle cx="30.0" cy="348.5" r="20"/>
+    <circle cx="670.0" cy="348.5" r="20"/>
+    <circle cx="30.0" cy="383.8" r="20"/>
+    <circle cx="670.0" cy="383.8" r="20"/>
+    <circle cx="30.0" cy="419.2" r="20"/>
+    <circle cx="670.0" cy="419.2" r="20"/>
+    <circle cx="30.0" cy="454.6" r="20"/>
+    <circle cx="670.0" cy="454.6" r="20"/>
+    <circle cx="30.0" cy="490.0" r="20"/>
+    <circle cx="670.0" cy="490.0" r="20"/>
+  </g>
+</svg>

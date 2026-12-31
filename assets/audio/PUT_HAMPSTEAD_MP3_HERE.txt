@@ -1,0 +1,8 @@
+Đặt file nhạc nền bài "Hampstead" của Ariana Grande vào đúng thư mục này với tên:
+  hampstead.mp3
+
+Đường dẫn đầy đủ:
+  assets/audio/hampstead.mp3
+
+Khi chưa có file hampstead.mp3, website vẫn hoạt động bình thường với âm thanh
+piano nền dịu nhẹ được tạo tự động bằng Web Audio API.
