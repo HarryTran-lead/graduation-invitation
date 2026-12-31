@@ -1,6 +1,6 @@
 /* =====================================================================
-   GRADUATION INVITATION — CONFIG, 2.5D SPATIAL ENGINE & AUDIO
-   Chỉnh sửa nhanh toàn bộ thông tin sự kiện tại khối INVITATION_CONFIG.
+   GRADUATION INVITATION — 6-SCENE INTERACTIVE STORY DECK
+   Mỗi trang có 1 thao tác tương tác vật lý riêng & chuyển cảnh độc bản.
    ===================================================================== */
 
 const INVITATION_CONFIG = {
@@ -96,6 +96,23 @@ const PREFERS_REDUCED_MOTION =
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const SCENE_NUDGES = [
+  { selector: "#waxSealBtn", openSelector: "#miniInviteCard", msg: "✦ Chạm con dấu sáp để mở phong bì nhé!", openMsg: "↑ Kéo lên hoặc chạm tấm thiệp trắng để rút thiệp" },
+  { selector: "#dateBadgeBtn", msg: "✦ Nhấn giữ hoặc chạm vòng tròn ngày 18 July để mở lộ trình" },
+  { selector: "#interactiveMapStage", msg: "✦ Kéo hoặc chạm thả ghim đỏ vào bản đồ HUB" },
+  { selector: "#polaroidFlipper", msg: "✦ Vuốt ngang hoặc chạm lật tấm ảnh Polaroid" },
+  { selector: "#sunSlider", msg: "✦ Kéo thanh nắng chiều sang phải để mở lời cảm ơn" },
+  { selector: "#scrollTopBtn", msg: "✦ Chạm lên bầu trời thả sao, hoặc nhấn Mở lại" },
+];
+
+const FORWARD_TRANSITIONS = {
+  "0->1": { mode: "unfold", ms: 960 },
+  "1->2": { mode: "iris", ms: 1080 },
+  "2->3": { mode: "pageturn", ms: 1060 },
+  "3->4": { mode: "shutter", ms: 1020 },
+  "4->5": { mode: "sunflare", ms: 1120 },
+};
+
 /* ---------------------------------------------------------------------
    1. Populate DOM from INVITATION_CONFIG
    --------------------------------------------------------------------- */
@@ -128,7 +145,7 @@ function applyConfig() {
    2. Editorial Toast Helper
    --------------------------------------------------------------------- */
 let toastTimer = null;
-function showToast(message, duration = 3000) {
+function showToast(message, duration = 2600) {
   const pill = document.getElementById("toastPill");
   if (!pill) return;
   pill.textContent = message;
@@ -160,19 +177,17 @@ function createMusicController() {
   let fadeInterval = null;
   let unlockListenersActive = false;
 
-  // Fallback warm felt-piano ambient pad (used only if MP3 fails to load)
   let audioCtx = null;
   let masterGain = null;
   let chordTimer = null;
   let chordStep = 0;
 
   const CHORDS = [
-    [174.61, 220.0, 261.63, 329.63], // Fmaj7
-    [146.83, 220.0, 261.63, 349.23], // Dm7
-    [196.0, 233.08, 293.66, 349.23], // Gm7
-    [130.81, 196.0, 246.94, 329.63], // Cmaj7
+    [174.61, 220.0, 261.63, 329.63],
+    [146.83, 220.0, 261.63, 349.23],
+    [196.0, 233.08, 293.66, 349.23],
+    [130.81, 196.0, 246.94, 329.63],
   ];
-
   const UNLOCK_EVENTS = ["pointerdown", "touchstart", "mousedown", "wheel", "keydown", "click"];
 
   function updateUI(playing) {
@@ -214,7 +229,6 @@ function createMusicController() {
   }
 
   function handleFirstGesture(e) {
-    // Let direct click on music button be handled by toggle listener
     if (toggleBtn && e.target && toggleBtn.contains(e.target)) {
       removeUnlockListeners();
       return;
@@ -245,9 +259,7 @@ function createMusicController() {
       masterGain.gain.value = 0.001;
       masterGain.connect(audioCtx.destination);
     }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
 
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
@@ -309,17 +321,12 @@ function createMusicController() {
   }
 
   if (audio) {
-    audio.addEventListener("error", () => {
-      audioFailed = true;
-    });
-
-    // Seamless custom loop back to 0:08.5 (never replays 0:00-0:08.5 pub noise)
+    audio.addEventListener("error", () => { audioFailed = true; });
     audio.addEventListener("ended", () => {
       if (userMuted) return;
       seekToStart(true);
       audio.play().catch(() => {});
     });
-
     audio.addEventListener("timeupdate", () => {
       if (
         !audioFailed &&
@@ -328,46 +335,25 @@ function createMusicController() {
         audio.duration > startTime + 5 &&
         audio.currentTime >= audio.duration - 0.18
       ) {
-        try {
-          audio.currentTime = startTime;
-        } catch {
-          // Wait for ended fallback
-        }
+        try { audio.currentTime = startTime; } catch { /* ignore */ }
       }
     });
-
-    // Pre-seek as soon as metadata is loaded
-    audio.addEventListener(
-      "loadedmetadata",
-      () => {
-        if (!hasSeekedInitial && audio.currentTime < startTime - 0.1) {
-          try {
-            audio.currentTime = startTime;
-            hasSeekedInitial = true;
-          } catch {
-            // Will seek right before play
-          }
-        }
-      },
-      { once: true }
-    );
+    audio.addEventListener("loadedmetadata", () => {
+      if (!hasSeekedInitial && audio.currentTime < startTime - 0.1) {
+        try { audio.currentTime = startTime; hasSeekedInitial = true; } catch { /* ignore */ }
+      }
+    }, { once: true });
   }
 
   async function play(announce = true, fromAutoplay = false) {
     const label = `♪ ${INVITATION_CONFIG.music.title} — ${INVITATION_CONFIG.music.artist}`;
     userMuted = false;
-
     if (audio && !audioFailed) {
       seekToStart(false);
       try {
         await audio.play();
         if (audio.currentTime < startTime - 0.25) {
-          try {
-            audio.currentTime = startTime;
-            hasSeekedInitial = true;
-          } catch {
-            // Ignore
-          }
+          try { audio.currentTime = startTime; hasSeekedInitial = true; } catch { /* ignore */ }
         }
         fadeAudioIn(0.06, fromAutoplay ? 900 : 650);
         updateUI(true);
@@ -375,24 +361,15 @@ function createMusicController() {
         if (announce) showToast(label);
         return true;
       } catch (err) {
-        // Browser cold-autoplay block (NotAllowedError) is NOT a file error
         if (err && err.name === "NotAllowedError") {
           registerUnlockListeners();
-          if (fromAutoplay) {
-            showToast("♪ Chạm nhẹ màn hình để bật nhạc Hampstead", 4200);
-          }
+          if (fromAutoplay) showToast("♪ Chạm nhẹ màn hình để bật nhạc Hampstead", 3800);
           return false;
         }
-        // Only fall back to felt piano on actual decode/load failures
-        if (!fromAutoplay && audio.error) {
-          audioFailed = true;
-        } else if (fromAutoplay) {
-          registerUnlockListeners();
-          return false;
-        }
+        if (!fromAutoplay && audio.error) audioFailed = true;
+        else if (fromAutoplay) { registerUnlockListeners(); return false; }
       }
     }
-
     if (audioFailed && startFallbackPiano()) {
       updateUI(true);
       removeUnlockListeners();
@@ -412,21 +389,12 @@ function createMusicController() {
     showToast("Đã tắt nhạc nền", 1800);
   }
 
-  function tryAutoplayOnBoot() {
-    play(true, true);
-  }
+  toggleBtn?.addEventListener("click", () => {
+    if (isPlaying) pause();
+    else play(true, false);
+  });
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      if (isPlaying) {
-        pause();
-      } else {
-        play(true, false);
-      }
-    });
-  }
-
-  return { play, pause, tryAutoplayOnBoot, isPlaying: () => isPlaying };
+  return { play, pause, tryAutoplayOnBoot: () => play(true, true), isPlaying: () => isPlaying };
 }
 
 /* ---------------------------------------------------------------------
@@ -441,17 +409,15 @@ function initGoldenDustCanvas() {
   let width = 0;
   let height = 0;
   let rafId = null;
-  let scrollBoost = 0;
-  let lastScrollY = window.scrollY || 0;
 
   const COLORS = [
-    [255, 244, 214], // warm champagne
-    [255, 250, 240], // sunlit ivory
-    [226, 198, 174], // antique gold
+    [255, 244, 214],
+    [255, 250, 240],
+    [226, 198, 174],
   ];
 
   const MOTES = Array.from({ length: 26 }, () => {
-    const depth = 0.4 + Math.random() * 0.95; // 3-tier depth feel
+    const depth = 0.4 + Math.random() * 0.95;
     const color = COLORS[Math.floor(Math.random() * COLORS.length)];
     return {
       x: Math.random(),
@@ -480,51 +446,27 @@ function initGoldenDustCanvas() {
 
   function frame(now) {
     ctx.clearRect(0, 0, width, height);
-    scrollBoost *= 0.92;
-
     for (let i = 0; i < MOTES.length; i += 1) {
       const m = MOTES[i];
-      m.y -= m.speedY + scrollBoost * m.depth * 0.000045;
-      if (m.y < -0.04) {
-        m.y = 1.04;
-        m.x = Math.random();
-      } else if (m.y > 1.06) {
-        m.y = -0.02;
-        m.x = Math.random();
-      }
-
+      m.y -= m.speedY;
+      if (m.y < -0.04) { m.y = 1.04; m.x = Math.random(); }
       const drawX = (m.x + Math.sin(now * m.swayFreq + m.phase) * m.swayAmp) * width;
       const drawY = m.y * height;
-      const twinkle = 0.72 + Math.sin(now * 0.0018 + m.phase) * 0.28;
-      const alpha = m.baseAlpha * twinkle;
-
+      const alpha = m.baseAlpha * (0.72 + Math.sin(now * 0.0018 + m.phase) * 0.28);
       const grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, m.r * 3.1);
       grad.addColorStop(0, `rgba(${m.color[0]}, ${m.color[1]}, ${m.color[2]}, ${alpha.toFixed(3)})`);
       grad.addColorStop(0.45, `rgba(${m.color[0]}, ${m.color[1]}, ${m.color[2]}, ${(alpha * 0.45).toFixed(3)})`);
       grad.addColorStop(1, `rgba(${m.color[0]}, ${m.color[1]}, ${m.color[2]}, 0)`);
-
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(drawX, drawY, m.r * 3.1, 0, Math.PI * 2);
       ctx.fill();
     }
-
     rafId = requestAnimationFrame(frame);
   }
 
   resize();
   window.addEventListener("resize", resize, { passive: true });
-  window.addEventListener(
-    "scroll",
-    () => {
-      const sy = window.scrollY || 0;
-      const delta = sy - lastScrollY;
-      lastScrollY = sy;
-      scrollBoost = Math.max(-28, Math.min(28, scrollBoost + delta * 0.4));
-    },
-    { passive: true }
-  );
-
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       if (rafId) cancelAnimationFrame(rafId);
@@ -533,93 +475,246 @@ function initGoldenDustCanvas() {
       rafId = requestAnimationFrame(frame);
     }
   });
-
   rafId = requestAnimationFrame(frame);
 }
 
 /* ---------------------------------------------------------------------
-   5. Page 1: Multi-Plane Spatial 2.5D Tilt (Orbit + Pointer + Gyro)
+   5. Golden Seal Burst Helper
    --------------------------------------------------------------------- */
-function initSpatialCoverStage() {
+function spawnSealBurst(container) {
+  const layer = container || document.getElementById("sealParticleLayer");
+  if (!layer) return;
+  layer.innerHTML = "";
+  const ring = document.createElement("span");
+  ring.className = "seal-shockwave";
+  layer.appendChild(ring);
+
+  const count = 16;
+  for (let i = 0; i < count; i += 1) {
+    const dot = document.createElement("span");
+    dot.className = "seal-dust-dot";
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+    const distance = 42 + Math.random() * 68;
+    dot.style.setProperty("--dx", `${(Math.cos(angle) * distance).toFixed(1)}px`);
+    dot.style.setProperty("--dy", `${(Math.sin(angle) * distance - 12).toFixed(1)}px`);
+    dot.style.setProperty("--size", `${(2.5 + Math.random() * 4.5).toFixed(1)}px`);
+    dot.style.setProperty("--delay", `${(Math.random() * 0.14).toFixed(2)}s`);
+    layer.appendChild(dot);
+  }
+  setTimeout(() => { layer.innerHTML = ""; }, 1500);
+}
+
+/* ---------------------------------------------------------------------
+   6. Scene Deck Controller (6 Scenes + Unique Transitions + Scroll Guard)
+   --------------------------------------------------------------------- */
+function createSceneController({ getEnvelopeOpen, onSceneEnter }) {
+  const deck = document.getElementById("sceneDeck");
+  const scenes = Array.from(document.querySelectorAll(".scene-deck > .page"));
+  const dots = Array.from(document.querySelectorAll("#sceneDots .scene-dot"));
+  const backBtn = document.getElementById("prevSceneBtn");
+  const fxLayer = document.getElementById("sceneTransitionFx");
+
+  let currentScene = 0;
+  let isTransitioning = false;
+  let lastNudgeAt = 0;
+
+  function isModalOpen() {
+    const rsvp = document.getElementById("rsvpModal");
+    const lb = document.getElementById("lightboxModal");
+    return Boolean((rsvp && !rsvp.hidden) || (lb && !lb.hidden));
+  }
+
+  function updateHud() {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("is-current", i === currentScene);
+      dot.setAttribute("aria-current", i === currentScene ? "step" : "false");
+    });
+    if (backBtn) backBtn.hidden = currentScene === 0;
+  }
+
+  function retriggerReveals(sceneEl) {
+    if (!sceneEl) return;
+    const reveals = sceneEl.querySelectorAll(".reveal-up");
+    reveals.forEach((el) => el.classList.remove("visible"));
+    void sceneEl.offsetWidth;
+    requestAnimationFrame(() => {
+      reveals.forEach((el) => el.classList.add("visible"));
+    });
+  }
+
+  function triggerFx(mode) {
+    if (!fxLayer) return;
+    fxLayer.className = "scene-transition-fx";
+    void fxLayer.offsetWidth;
+    if (mode === "shutter") fxLayer.classList.add("fx-shutter");
+    if (mode === "sunflare") fxLayer.classList.add("fx-sunflare");
+  }
+
+  function nudgeCurrentScene() {
+    const now = Date.now();
+    if (now - lastNudgeAt < 1800) return;
+    lastNudgeAt = now;
+    const cfg = SCENE_NUDGES[currentScene];
+    if (!cfg) return;
+    const isOpened = currentScene === 0 && getEnvelopeOpen?.();
+    const targetSel = isOpened && cfg.openSelector ? cfg.openSelector : cfg.selector;
+    const message = isOpened && cfg.openMsg ? cfg.openMsg : cfg.msg;
+    const targetEl = document.querySelector(targetSel);
+    if (targetEl) {
+      targetEl.classList.remove("nudge-pulse");
+      void targetEl.offsetWidth;
+      targetEl.classList.add("nudge-pulse");
+      setTimeout(() => targetEl.classList.remove("nudge-pulse"), 1400);
+    }
+    showToast(message, 2400);
+  }
+
+  function goToScene(targetIdx, customMode) {
+    if (targetIdx < 0 || targetIdx >= scenes.length) return;
+    if (targetIdx === currentScene || isTransitioning) return;
+
+    const fromIdx = currentScene;
+    const fromEl = scenes[fromIdx];
+    const toEl = scenes[targetIdx];
+
+    const key = `${fromIdx}->${targetIdx}`;
+    const spec = customMode
+      ? { mode: customMode, ms: customMode === "rewind" ? 720 : 1040 }
+      : FORWARD_TRANSITIONS[key] || { mode: targetIdx > fromIdx ? "unfold" : "rewind", ms: 720 };
+
+    isTransitioning = true;
+    currentScene = targetIdx;
+    updateHud();
+
+    if (deck) deck.classList.add("is-transitioning");
+    toEl.scrollTop = 0;
+    retriggerReveals(toEl);
+    triggerFx(spec.mode);
+
+    fromEl.setAttribute("data-leave", spec.mode);
+    toEl.setAttribute("data-enter", spec.mode);
+    toEl.classList.add("is-active");
+
+    setTimeout(() => {
+      fromEl.classList.remove("is-active");
+      fromEl.removeAttribute("data-leave");
+      toEl.removeAttribute("data-enter");
+      if (fxLayer) fxLayer.className = "scene-transition-fx";
+      if (deck) deck.classList.remove("is-transitioning");
+      isTransitioning = false;
+      onSceneEnter?.(targetIdx, fromIdx);
+    }, PREFERS_REDUCED_MOTION ? 40 : spec.ms);
+  }
+
+  // Back button & chapter dots
+  backBtn?.addEventListener("click", () => goToScene(currentScene - 1, "rewind"));
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = parseInt(dot.getAttribute("data-target-scene") || "0", 10);
+      goToScene(idx);
+    });
+  });
+
+  // Intercept plain wheel scrolling -> nudge viewer to interact!
+  deck?.addEventListener(
+    "wheel",
+    (e) => {
+      if (isModalOpen()) return;
+      const active = scenes[currentScene];
+      const canScrollInside = active && active.scrollHeight > active.clientHeight + 8;
+      if (!canScrollInside) {
+        e.preventDefault();
+        if (Math.abs(e.deltaY) > 12) nudgeCurrentScene();
+      }
+    },
+    { passive: false }
+  );
+
+  // Intercept vertical page-swipe attempts -> nudge viewer gently
+  let swipeStartY = null;
+  let swipeTargetInteractive = false;
+  deck?.addEventListener(
+    "touchstart",
+    (e) => {
+      if (isModalOpen()) return;
+      swipeStartY = e.touches[0]?.clientY ?? null;
+      swipeTargetInteractive = Boolean(
+        e.target.closest("#miniInviteCard, #interactiveMapStage, #polaroidFlipper, #sunSlider, #dateBadgeBtn")
+      );
+    },
+    { passive: true }
+  );
+  deck?.addEventListener(
+    "touchend",
+    (e) => {
+      if (swipeStartY == null || swipeTargetInteractive || isModalOpen()) {
+        swipeStartY = null;
+        return;
+      }
+      const endY = e.changedTouches[0]?.clientY ?? swipeStartY;
+      const dy = endY - swipeStartY;
+      swipeStartY = null;
+      const active = scenes[currentScene];
+      const canScrollInside = active && active.scrollHeight > active.clientHeight + 8;
+      if (!canScrollInside && Math.abs(dy) > 55) {
+        nudgeCurrentScene();
+      }
+    },
+    { passive: true }
+  );
+
+  updateHud();
+  return {
+    goToScene,
+    nudgeCurrentScene,
+    getCurrentScene: () => currentScene,
+    isTransitioning: () => isTransitioning,
+  };
+}
+
+/* ---------------------------------------------------------------------
+   7. Scene 0: Spatial 2.5D Tilt, Envelope Unseal & Pull-Out Card
+   --------------------------------------------------------------------- */
+function initSpatialCoverStage(scenes) {
   const cover = document.getElementById("page1-cover");
   if (!cover || PREFERS_REDUCED_MOTION) return;
 
-  let isVisible = true;
   let rafId = null;
   let userPx = 0;
   let userPy = 0;
   let currentPx = 0;
   let currentPy = 0;
   let pointerActive = false;
-  let touchOrigin = null;
 
   function render(now) {
-    if (!isVisible) {
-      rafId = null;
-      return;
+    if (scenes.getCurrentScene() === 0 || scenes.isTransitioning()) {
+      const orbitX = Math.sin(now * 0.00105) * 0.34;
+      const orbitY = Math.cos(now * 0.00082) * 0.28;
+      const targetX = pointerActive ? userPx * 0.82 + orbitX * 0.28 : orbitX + userPx * 0.4;
+      const targetY = pointerActive ? userPy * 0.82 + orbitY * 0.28 : orbitY + userPy * 0.4;
+
+      currentPx += (targetX - currentPx) * 0.085;
+      currentPy += (targetY - currentPy) * 0.085;
+
+      cover.style.setProperty("--px", currentPx.toFixed(4));
+      cover.style.setProperty("--py", currentPy.toFixed(4));
+      cover.style.setProperty("--rx", (currentPx * 8.5).toFixed(2));
+      cover.style.setProperty("--ry", (-currentPy * 6.8).toFixed(2));
     }
-    const orbitX = Math.sin(now * 0.00105) * 0.34;
-    const orbitY = Math.cos(now * 0.00082) * 0.28;
-    const targetX = pointerActive ? userPx * 0.82 + orbitX * 0.28 : orbitX + userPx * 0.4;
-    const targetY = pointerActive ? userPy * 0.82 + orbitY * 0.28 : orbitY + userPy * 0.4;
-
-    currentPx += (targetX - currentPx) * 0.085;
-    currentPy += (targetY - currentPy) * 0.085;
-
-    cover.style.setProperty("--px", currentPx.toFixed(4));
-    cover.style.setProperty("--py", currentPy.toFixed(4));
-    cover.style.setProperty("--rx", (currentPx * 8.5).toFixed(2));
-    cover.style.setProperty("--ry", (-currentPy * 6.8).toFixed(2));
-
     rafId = requestAnimationFrame(render);
   }
 
   cover.addEventListener("pointermove", (e) => {
     const rect = cover.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    userPx = Math.max(-1, Math.min(1, nx));
-    userPy = Math.max(-1, Math.min(1, ny));
+    userPx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+    userPy = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
     pointerActive = true;
   });
-
   cover.addEventListener("pointerleave", () => {
     pointerActive = false;
     userPx = 0;
     userPy = 0;
   });
-
-  cover.addEventListener(
-    "touchstart",
-    (e) => {
-      if (e.touches[0]) {
-        touchOrigin = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      }
-    },
-    { passive: true }
-  );
-
-  cover.addEventListener(
-    "touchmove",
-    (e) => {
-      if (!touchOrigin || !e.touches[0]) return;
-      const dx = (e.touches[0].clientX - touchOrigin.x) / 140;
-      const dy = (e.touches[0].clientY - touchOrigin.y) / 180;
-      userPx = Math.max(-1, Math.min(1, dx));
-      userPy = Math.max(-1, Math.min(1, dy));
-      pointerActive = true;
-    },
-    { passive: true }
-  );
-
-  cover.addEventListener("touchend", () => {
-    touchOrigin = null;
-    pointerActive = false;
-    userPx = 0;
-    userPy = 0;
-  });
-
-  // Gentle gyroscope parallax on supported mobile devices
   window.addEventListener(
     "deviceorientation",
     (e) => {
@@ -630,105 +725,73 @@ function initSpatialCoverStage() {
     { passive: true }
   );
 
-  if ("IntersectionObserver" in window) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible && !rafId) {
-          rafId = requestAnimationFrame(render);
-        }
-      },
-      { threshold: 0.05 }
-    );
-    obs.observe(cover);
-  }
-
   rafId = requestAnimationFrame(render);
 }
 
-/* ---------------------------------------------------------------------
-   6. Page 1: Interactive 3D Envelope, Seal Particle Burst & Card Focus
-   --------------------------------------------------------------------- */
-function spawnSealBurst() {
-  const layer = document.getElementById("sealParticleLayer");
-  if (!layer) return;
-
-  layer.innerHTML = "";
-
-  // Champagne shockwave ring
-  const ring = document.createElement("span");
-  ring.className = "seal-shockwave";
-  layer.appendChild(ring);
-
-  // 16 radial golden micro-dust dots
-  const count = 16;
-  for (let i = 0; i < count; i += 1) {
-    const dot = document.createElement("span");
-    dot.className = "seal-dust-dot";
-    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-    const distance = 42 + Math.random() * 68;
-    const dx = Math.cos(angle) * distance;
-    const dy = Math.sin(angle) * distance - 12;
-    const size = 2.5 + Math.random() * 4.5;
-    const delay = Math.random() * 0.14;
-
-    dot.style.setProperty("--dx", `${dx.toFixed(1)}px`);
-    dot.style.setProperty("--dy", `${dy.toFixed(1)}px`);
-    dot.style.setProperty("--size", `${size.toFixed(1)}px`);
-    dot.style.setProperty("--delay", `${delay.toFixed(2)}s`);
-    layer.appendChild(dot);
-  }
-
-  setTimeout(() => {
-    layer.innerHTML = "";
-  }, 1500);
-}
-
-function initEnvelope(music) {
+function initEnvelopeScene(music, scenes) {
   const stage = document.getElementById("envelopeStage");
   const sealBtn = document.getElementById("waxSealBtn");
   const ctaBtn = document.getElementById("coverCtaBtn");
   const ctaText = document.getElementById("coverCtaText");
-  const page2 = document.getElementById("page2-invitation");
   const photoboothCard = document.getElementById("photoboothCard");
-  const miniInviteCard = document.getElementById("miniInviteCard");
+  const miniCard = document.getElementById("miniInviteCard");
 
-  if (!stage || !sealBtn) return;
-
-  let opened = false;
-
-  function clearCardFocus() {
-    photoboothCard?.classList.remove("is-focused");
-    miniInviteCard?.classList.remove("is-focused");
-    stage.classList.remove("has-focus");
+  if (!stage || !sealBtn) {
+    return { isOpen: () => false, reset: () => {} };
   }
 
-  function toggleCardFocus(card, other) {
-    if (!opened || !card) return;
-    const willFocus = !card.classList.contains("is-focused");
-    other?.classList.remove("is-focused");
-    card.classList.toggle("is-focused", willFocus);
-    stage.classList.toggle("has-focus", willFocus);
+  let opened = false;
+  let pulling = false;
+
+  function clearFocus() {
+    photoboothCard?.classList.remove("is-focused");
+    miniCard?.classList.remove("is-focused");
+    stage.classList.remove("has-focus");
   }
 
   function openEnvelope() {
     if (opened) {
-      if (page2) page2.scrollIntoView({ behavior: "smooth" });
+      pullOutMiniCard();
       return;
     }
     opened = true;
     sealBtn.classList.add("is-pressed");
-    spawnSealBurst();
+    spawnSealBurst(document.getElementById("sealParticleLayer"));
     setTimeout(() => sealBtn.classList.remove("is-pressed"), 260);
-
     stage.classList.add("is-open");
     sealBtn.setAttribute("aria-expanded", "true");
-    sealBtn.setAttribute("aria-label", "Cuộn xuống xem thiệp mời chính");
-    if (ctaText) ctaText.textContent = "SCROLL TO EXPLORE";
-    if (ctaBtn) ctaBtn.classList.add("is-opened");
-    if (music && !music.isPlaying()) {
-      music.play(true, false);
-    }
+    sealBtn.setAttribute("aria-label", "Nhấn để rút thiệp mời ra");
+    if (ctaText) ctaText.textContent = "KÉO LÊN HOẶC CHẠM RÚT THIỆP MỜI";
+    ctaBtn?.classList.add("is-opened");
+    if (music && !music.isPlaying()) music.play(true, false);
+  }
+
+  function pullOutMiniCard() {
+    if (!opened || pulling || scenes.isTransitioning()) return;
+    pulling = true;
+    clearFocus();
+    miniCard?.classList.add("is-pulling-out");
+    setTimeout(() => {
+      scenes.goToScene(1, "unfold");
+      setTimeout(() => {
+        pulling = false;
+        miniCard?.classList.remove("is-pulling-out");
+        miniCard?.style.removeProperty("--pull-dy");
+      }, 1050);
+    }, 180);
+  }
+
+  function resetEnvelope() {
+    opened = false;
+    pulling = false;
+    clearFocus();
+    stage.classList.remove("is-open");
+    miniCard?.classList.remove("is-pulling-out");
+    miniCard?.style.removeProperty("--pull-dy");
+    sealBtn.setAttribute("aria-expanded", "false");
+    sealBtn.setAttribute("aria-label", "Chạm vào con dấu sáp để mở phong bì thiệp mời");
+    if (ctaText) ctaText.textContent = "CLICK THE SEAL TO OPEN";
+    ctaBtn?.classList.remove("is-opened");
   }
 
   sealBtn.addEventListener("click", (e) => {
@@ -736,62 +799,90 @@ function initEnvelope(music) {
     openEnvelope();
   });
 
-  if (photoboothCard) {
-    photoboothCard.addEventListener("click", (e) => {
-      e.stopPropagation();
-      toggleCardFocus(photoboothCard, miniInviteCard);
+  ctaBtn?.addEventListener("click", () => {
+    if (!opened) openEnvelope();
+    else pullOutMiniCard();
+  });
+
+  // Photobooth tap-to-peek
+  photoboothCard?.addEventListener("click", (e) => {
+    if (!opened) return;
+    e.stopPropagation();
+    const willFocus = !photoboothCard.classList.contains("is-focused");
+    miniCard?.classList.remove("is-focused");
+    photoboothCard.classList.toggle("is-focused", willFocus);
+    stage.classList.toggle("has-focus", willFocus);
+  });
+
+  // Mini Card drag-up OR single click -> Pull Out Unfold to Scene 1
+  if (miniCard) {
+    let startY = null;
+    let movedDist = 0;
+
+    miniCard.addEventListener("pointerdown", (e) => {
+      if (!opened || pulling) return;
+      startY = e.clientY;
+      movedDist = 0;
+      miniCard.setPointerCapture?.(e.pointerId);
     });
-    photoboothCard.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggleCardFocus(photoboothCard, miniInviteCard);
+
+    miniCard.addEventListener("pointermove", (e) => {
+      if (startY == null || !opened || pulling) return;
+      const dy = e.clientY - startY;
+      movedDist = Math.max(movedDist, Math.abs(dy));
+      if (dy < 0) {
+        miniCard.style.setProperty("--pull-dy", `${Math.max(-90, dy).toFixed(1)}px`);
+      }
+      if (dy <= -36) {
+        startY = null;
+        pullOutMiniCard();
       }
     });
-  }
 
-  if (miniInviteCard) {
-    miniInviteCard.addEventListener("click", (e) => {
-      e.stopPropagation();
-      toggleCardFocus(miniInviteCard, photoboothCard);
+    const endDrag = () => {
+      if (startY == null) return;
+      startY = null;
+      if (movedDist < 12) {
+        pullOutMiniCard();
+      } else {
+        miniCard.style.removeProperty("--pull-dy");
+      }
+    };
+
+    miniCard.addEventListener("pointerup", endDrag);
+    miniCard.addEventListener("pointercancel", () => {
+      startY = null;
+      miniCard.style.removeProperty("--pull-dy");
     });
-    miniInviteCard.addEventListener("keydown", (e) => {
+    miniCard.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        toggleCardFocus(miniInviteCard, photoboothCard);
+        if (!opened) openEnvelope();
+        else pullOutMiniCard();
       }
     });
   }
 
   document.addEventListener("click", (e) => {
     if (!stage.classList.contains("has-focus")) return;
-    if (
-      photoboothCard?.contains(e.target) ||
-      miniInviteCard?.contains(e.target)
-    ) {
-      return;
-    }
-    clearCardFocus();
+    if (photoboothCard?.contains(e.target) || miniCard?.contains(e.target)) return;
+    clearFocus();
   });
 
-  if (ctaBtn) {
-    ctaBtn.addEventListener("click", () => {
-      if (!opened) {
-        openEnvelope();
-      } else if (page2) {
-        page2.scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  }
+  return { isOpen: () => opened, reset: resetEnvelope };
 }
 
 /* ---------------------------------------------------------------------
-   7. Page 2: Download .ics Calendar Event
+   8. Scene 1: Date Circle Press-Hold / Tap Stamp -> Iris Portal + .ics
    --------------------------------------------------------------------- */
-function initCalendarDownload() {
+function initDateStampScene(scenes) {
   const badgeBtn = document.getElementById("dateBadgeBtn");
-  if (!badgeBtn) return;
+  const deck = document.getElementById("sceneDeck");
+  const shell = document.querySelector(".invitation-shell");
+  const icsBtn = document.getElementById("icsDownloadBtn");
 
-  badgeBtn.addEventListener("click", () => {
+  // Independent .ics calendar download chip
+  icsBtn?.addEventListener("click", () => {
     const c = INVITATION_CONFIG;
     const ics = [
       "BEGIN:VCALENDAR",
@@ -809,7 +900,6 @@ function initCalendarDownload() {
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
-
     const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -821,107 +911,367 @@ function initCalendarDownload() {
     URL.revokeObjectURL(url);
     showToast("Đã tải lịch nhắc (.ics) — 18/07/2026");
   });
+
+  if (!badgeBtn) return;
+
+  let holding = false;
+  let triggered = false;
+  let progress = 0;
+  let rafId = null;
+  let lastTs = 0;
+
+  function setProgress(p) {
+    progress = Math.max(0, Math.min(1, p));
+    badgeBtn.style.setProperty("--hold-p", progress.toFixed(3));
+  }
+
+  function fireIris() {
+    if (triggered || scenes.isTransitioning()) return;
+    triggered = true;
+    holding = false;
+    cancelAnimationFrame(rafId);
+
+    // Center the iris portal directly on the Date Circle
+    if (shell && deck) {
+      const sRect = shell.getBoundingClientRect();
+      const bRect = badgeBtn.getBoundingClientRect();
+      const cx = ((bRect.left + bRect.width * 0.5 - sRect.left) / sRect.width) * 100;
+      const cy = ((bRect.top + bRect.height * 0.5 - sRect.top) / sRect.height) * 100;
+      deck.style.setProperty("--iris-x", `${cx.toFixed(1)}%`);
+      deck.style.setProperty("--iris-y", `${cy.toFixed(1)}%`);
+    }
+
+    scenes.goToScene(2, "iris");
+    setTimeout(() => {
+      triggered = false;
+      setProgress(0);
+    }, 1150);
+  }
+
+  function stepAutoFill(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = ts - lastTs;
+    lastTs = ts;
+    setProgress(progress + dt / 430);
+    if (progress >= 1) {
+      fireIris();
+      return;
+    }
+    rafId = requestAnimationFrame(stepAutoFill);
+  }
+
+  badgeBtn.addEventListener("pointerdown", () => {
+    if (triggered || scenes.isTransitioning()) return;
+    holding = true;
+    lastTs = 0;
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(stepAutoFill);
+  });
+
+  badgeBtn.addEventListener("pointerup", () => {
+    if (!holding || triggered) return;
+    holding = false;
+    // Quick tap smoothly completes the ring and opens the iris portal!
+    if (progress < 1) {
+      lastTs = 0;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(stepAutoFill);
+    }
+  });
+
+  badgeBtn.addEventListener("pointercancel", () => {
+    if (triggered) return;
+    holding = false;
+    cancelAnimationFrame(rafId);
+    setProgress(0);
+  });
+
+  badgeBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (!triggered) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(stepAutoFill);
+      }
+    }
+  });
 }
 
 /* ---------------------------------------------------------------------
-   8. Multi-Plane Scroll Reveal, Parallax & Polaroid Tap Lift
+   9. Scene 2: Drop / Drag 3D Red Pin onto HUB Map -> Book-Page Turn
    --------------------------------------------------------------------- */
-function initScrollEffects() {
-  const reveals = document.querySelectorAll(".reveal-up");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.14 }
-    );
-    reveals.forEach((el) => observer.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add("visible"));
+function initMapPinScene(scenes) {
+  const stage = document.getElementById("interactiveMapStage");
+  const pin = document.getElementById("interactiveMapPin");
+  const label = document.getElementById("mapStageLabel");
+  if (!stage || !pin) return { reset: () => {} };
+
+  let pinned = false;
+  let dragging = false;
+  let originX = 0;
+  let originY = 0;
+
+  function lockPinAndAdvance() {
+    if (pinned || scenes.isTransitioning()) return;
+    pinned = true;
+    dragging = false;
+    stage.classList.remove("is-awaiting-drop");
+    stage.classList.add("is-pinned");
+    pin.style.removeProperty("--drag-x");
+    pin.style.removeProperty("--drag-y");
+    if (label) label.textContent = "✓ Đã định vị HUB — 56 Hoàng Diệu 2";
+
+    setTimeout(() => {
+      scenes.goToScene(3, "pageturn");
+    }, 520);
   }
 
-  // Page 4 Polaroid tap-to-lift on mobile
-  const polaroidCol = document.querySelector(".contact-photo-col");
-  if (polaroidCol) {
-    polaroidCol.addEventListener("click", () => {
-      polaroidCol.classList.toggle("is-lifted");
-    });
+  function reset() {
+    pinned = false;
+    dragging = false;
+    stage.classList.remove("is-pinned");
+    stage.classList.add("is-awaiting-drop");
+    pin.style.removeProperty("--drag-x");
+    pin.style.removeProperty("--drag-y");
+    if (label) label.textContent = "✦ Kéo / chạm thả ghim vào HUB";
   }
 
-  if (PREFERS_REDUCED_MOTION) return;
+  stage.addEventListener("pointerdown", (e) => {
+    if (pinned || scenes.isTransitioning()) return;
+    dragging = true;
+    originX = e.clientX;
+    originY = e.clientY;
+    stage.setPointerCapture?.(e.pointerId);
+  });
 
-  const lilies = Array.from(document.querySelectorAll("[data-parallax-speed]"));
-  const heroImg = document.querySelector(".location-hero-img");
-  const heroBox = document.querySelector(".location-hero");
-  const polaroidFrame = document.querySelector(".contact-photo-frame");
-  const contactCard = document.querySelector(".scallop-portrait-card");
-  const diaryGrid = document.querySelector(".diary-stagger-grid");
-  const diaryColLeft = document.querySelector(".diary-col-left");
-  const diaryColRight = document.querySelector(".diary-col-right");
-
-  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-
-  let ticking = false;
-  const updateParallax = () => {
-    const vh = window.innerHeight || 800;
-
-    // Accent lilies with vertical drift + slight rotation
-    lilies.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      const speed = parseFloat(el.getAttribute("data-parallax-speed") || "0");
-      const raw = (rect.top + rect.height * 0.5 - vh * 0.5) * speed;
-      const offset = clamp(raw, -26, 26);
-      const rot = clamp(raw * 0.18, -6, 6);
-      el.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
-      el.style.setProperty("--lily-rot", `${rot.toFixed(2)}deg`);
-    });
-
-    // Page 3 Window Depth Hero Parallax
-    if (heroImg && heroBox) {
-      const r = heroBox.getBoundingClientRect();
-      const p = clamp((r.top + r.height * 0.5 - vh * 0.5) / vh, -1, 1);
-      heroImg.style.setProperty("--hero-parallax", `${(p * -22).toFixed(1)}px`);
+  stage.addEventListener("pointermove", (e) => {
+    if (!dragging || pinned) return;
+    const dx = Math.max(-36, Math.min(36, e.clientX - originX));
+    const dy = Math.max(-24, Math.min(34, e.clientY - originY));
+    pin.style.setProperty("--drag-x", `${dx.toFixed(1)}px`);
+    pin.style.setProperty("--drag-y", `${dy.toFixed(1)}px`);
+    if (dy >= 16) {
+      lockPinAndAdvance();
     }
+  });
 
-    // Page 4 Floating Polaroid independent tilt & drift
-    if (polaroidFrame && contactCard) {
-      const r = contactCard.getBoundingClientRect();
-      const p = clamp((r.top + r.height * 0.5 - vh * 0.5) / vh, -1, 1);
-      polaroidFrame.style.setProperty("--polaroid-y", `${(p * 10).toFixed(1)}px`);
-      polaroidFrame.style.setProperty("--polaroid-rot", `${(p * 1.2).toFixed(2)}deg`);
+  stage.addEventListener("pointerup", () => {
+    if (!dragging || pinned) return;
+    lockPinAndAdvance();
+  });
+
+  stage.addEventListener("pointercancel", () => {
+    if (pinned) return;
+    dragging = false;
+    pin.style.removeProperty("--drag-x");
+    pin.style.removeProperty("--drag-y");
+  });
+
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      lockPinAndAdvance();
     }
+  });
 
-    // Page 5 Staggered Lookbook Column Scrubbing
-    if (diaryGrid && diaryColLeft && diaryColRight) {
-      const r = diaryGrid.getBoundingClientRect();
-      const p = clamp((r.top + r.height * 0.5 - vh * 0.5) / vh, -1, 1);
-      diaryColLeft.style.setProperty("--diary-left-y", `${(p * 14).toFixed(1)}px`);
-      diaryColRight.style.setProperty("--diary-right-y", `${(p * -18 + 2).toFixed(1)}px`);
-    }
+  return { reset };
+}
 
-    ticking = false;
-  };
+/* ---------------------------------------------------------------------
+   10. Scene 3: 3D Flip Polaroid Photo -> Camera Shutter Flash
+   --------------------------------------------------------------------- */
+function initPolaroidFlipScene(scenes) {
+  const flipper = document.getElementById("polaroidFlipper");
+  if (!flipper) return { reset: () => {} };
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateParallax);
+  let flipped = false;
+  let startX = null;
+
+  function triggerFlip() {
+    if (flipped || scenes.isTransitioning()) return;
+    flipped = true;
+    flipper.classList.add("is-flipped");
+    setTimeout(() => {
+      scenes.goToScene(4, "shutter");
+    }, 680);
+  }
+
+  function reset() {
+    flipped = false;
+    flipper.classList.remove("is-flipped");
+  }
+
+  flipper.addEventListener("pointerdown", (e) => {
+    if (flipped) return;
+    startX = e.clientX;
+  });
+
+  flipper.addEventListener("pointerup", (e) => {
+    if (flipped || startX == null) return;
+    startX = null;
+    triggerFlip();
+  });
+
+  flipper.addEventListener(
+    "touchmove",
+    (e) => {
+      if (flipped || startX == null || !e.touches[0]) return;
+      if (Math.abs(e.touches[0].clientX - startX) > 24) {
+        startX = null;
+        triggerFlip();
       }
     },
     { passive: true }
   );
-  updateParallax();
+
+  flipper.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      triggerFlip();
+    }
+  });
+
+  return { reset };
 }
 
 /* ---------------------------------------------------------------------
-   9. Page 4: RSVP Modal Popup
+   11. Scene 4: Golden-Hour Sun Slider -> Sun-Flare Dissolve
+   --------------------------------------------------------------------- */
+function initSunSliderScene(scenes) {
+  const slider = document.getElementById("sunSlider");
+  const thumb = document.getElementById("sunSliderThumb");
+  const endBtn = document.getElementById("sunSliderEndBtn");
+  const page5 = document.getElementById("page5-diary");
+  if (!slider || !thumb) return { reset: () => {} };
+
+  let dragging = false;
+  let triggered = false;
+  let progress = 0;
+
+  function applyProgress(p) {
+    progress = Math.max(0, Math.min(1, p));
+    const maxSlide = Math.max(120, slider.clientWidth - thumb.offsetWidth - 8);
+    slider.style.setProperty("--sun-p", progress.toFixed(3));
+    slider.style.setProperty("--sun-x", `${(progress * maxSlide).toFixed(1)}px`);
+    slider.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+    if (page5) page5.style.setProperty("--sun-p", progress.toFixed(3));
+  }
+
+  function completeAndAdvance() {
+    if (triggered || scenes.isTransitioning()) return;
+    triggered = true;
+    dragging = false;
+    applyProgress(1);
+    setTimeout(() => {
+      scenes.goToScene(5, "sunflare");
+    }, 220);
+  }
+
+  function animateToEnd() {
+    if (triggered || scenes.isTransitioning()) return;
+    const startP = progress;
+    const tStart = performance.now();
+    const dur = 360;
+    const tick = (now) => {
+      const t = Math.min(1, (now - tStart) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      applyProgress(startP + (1 - startP) * eased);
+      if (t < 1) requestAnimationFrame(tick);
+      else completeAndAdvance();
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function updateFromClientX(clientX) {
+    const rect = slider.getBoundingClientRect();
+    const usable = Math.max(1, rect.width - thumb.offsetWidth - 8);
+    const p = (clientX - rect.left - thumb.offsetWidth * 0.5) / usable;
+    applyProgress(p);
+    if (progress >= 0.78) completeAndAdvance();
+  }
+
+  function reset() {
+    triggered = false;
+    dragging = false;
+    applyProgress(0);
+  }
+
+  thumb.addEventListener("pointerdown", (e) => {
+    if (triggered) return;
+    e.stopPropagation();
+    dragging = true;
+    thumb.setPointerCapture?.(e.pointerId);
+  });
+
+  thumb.addEventListener("pointermove", (e) => {
+    if (!dragging || triggered) return;
+    updateFromClientX(e.clientX);
+  });
+
+  thumb.addEventListener("pointerup", () => {
+    if (!dragging || triggered) return;
+    dragging = false;
+    if (progress < 0.78) applyProgress(0);
+  });
+
+  slider.addEventListener("click", (e) => {
+    if (triggered || e.target === thumb) return;
+    animateToEnd();
+  });
+
+  endBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    animateToEnd();
+  });
+
+  slider.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      animateToEnd();
+    }
+  });
+
+  return { reset };
+}
+
+/* ---------------------------------------------------------------------
+   12. Scene 5: Tap Sky for Star-Wishes & Replay
+   --------------------------------------------------------------------- */
+function initThankYouScene(scenes, resetAll) {
+  const page6 = document.getElementById("page6-thankyou");
+  const layer = document.getElementById("wishStarsLayer");
+  const replayBtn = document.getElementById("scrollTopBtn");
+
+  page6?.addEventListener("click", (e) => {
+    if (e.target.closest("button, a") || !layer) return;
+    const rect = page6.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const glyphs = ["✦", "✧", "♥", "⋆"];
+    for (let i = 0; i < 3; i += 1) {
+      const p = document.createElement("span");
+      p.className = "wish-star-particle";
+      p.textContent = glyphs[(Math.floor(Math.random() * glyphs.length) + i) % glyphs.length];
+      p.style.left = `${(x + (i - 1) * 18).toFixed(1)}px`;
+      p.style.top = `${(y + (i === 1 ? -6 : 6)).toFixed(1)}px`;
+      p.style.setProperty("--drift-x", `${((i - 1) * 26 + (Math.random() - 0.5) * 18).toFixed(1)}px`);
+      p.style.setProperty("--delay", `${(i * 0.08).toFixed(2)}s`);
+      p.style.fontSize = `${(14 + Math.random() * 10).toFixed(0)}px`;
+      layer.appendChild(p);
+      setTimeout(() => p.remove(), 1800);
+    }
+  });
+
+  replayBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    resetAll();
+    scenes.goToScene(0, "rewind");
+  });
+}
+
+/* ---------------------------------------------------------------------
+   13. RSVP Modal Popup
    --------------------------------------------------------------------- */
 function initRsvpModal() {
   const openBtn = document.getElementById("rsvpOpenBtn");
@@ -944,9 +1294,7 @@ function initRsvpModal() {
     try {
       const raw = localStorage.getItem(RSVP_STORAGE_KEY);
       return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
+    } catch { return []; }
   }
 
   function renderEntries() {
@@ -962,8 +1310,7 @@ function initRsvpModal() {
       const statusText = item.attendance === "yes" ? ` · Tham dự (${item.count} người)` : " · Gửi lời chúc từ xa";
       li.appendChild(document.createTextNode(statusText));
       if (item.wish) {
-        const br = document.createElement("br");
-        li.appendChild(br);
+        li.appendChild(document.createElement("br"));
         li.appendChild(document.createTextNode(`“${item.wish}”`));
       }
       wishesList.appendChild(li);
@@ -976,21 +1323,20 @@ function initRsvpModal() {
     errorEl.textContent = "";
     renderEntries();
     modal.hidden = false;
-    document.body.style.overflow = "hidden";
     setTimeout(() => document.getElementById("guestName")?.focus(), 80);
   }
 
   function closeModal() {
     modal.hidden = true;
-    document.body.style.overflow = "";
   }
 
-  openBtn.addEventListener("click", openModal);
+  openBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openModal();
+  });
   closeBtn?.addEventListener("click", closeModal);
   doneBtn?.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
   form.querySelectorAll('input[name="attendance"]').forEach((radio) => {
     radio.addEventListener("change", () => {
@@ -1033,18 +1379,12 @@ function initRsvpModal() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(entry),
         });
-      } catch {
-        // Still persist locally so guest confirmation is never lost
-      }
+      } catch { /* persist locally */ }
     }
 
     const entries = loadEntries();
     entries.unshift(entry);
-    try {
-      localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(entries.slice(0, 20)));
-    } catch {
-      // Ignore storage quota errors
-    }
+    try { localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(entries.slice(0, 20))); } catch { /* ignore */ }
 
     submitBtn.disabled = false;
     submitBtn.textContent = "Gửi xác nhận";
@@ -1068,7 +1408,7 @@ function initRsvpModal() {
 }
 
 /* ---------------------------------------------------------------------
-   10. Page 5: Full-Screen 10-Photo Lightbox with Swipe & Keyboard
+   14. Full-Screen 10-Photo Lightbox with Swipe & Keyboard
    --------------------------------------------------------------------- */
 function initLightbox() {
   const modal = document.getElementById("lightboxModal");
@@ -1078,7 +1418,6 @@ function initLightbox() {
   const closeBtn = document.getElementById("lightboxCloseBtn");
   const prevBtn = document.getElementById("lightboxPrevBtn");
   const nextBtn = document.getElementById("lightboxNextBtn");
-
   if (!modal || !imgEl) return;
 
   let currentIndex = 0;
@@ -1096,53 +1435,30 @@ function initLightbox() {
     currentIndex = (index + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
     render();
     modal.hidden = false;
-    document.body.style.overflow = "hidden";
   }
 
-  function close() {
-    modal.hidden = true;
-    document.body.style.overflow = "";
-  }
-
+  function close() { modal.hidden = true; }
   function step(delta) {
     currentIndex = (currentIndex + delta + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
     render();
   }
 
   document.querySelectorAll("[data-lightbox-index]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = parseInt(btn.getAttribute("data-lightbox-index") || "0", 10);
-      open(idx);
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      open(parseInt(btn.getAttribute("data-lightbox-index") || "0", 10));
     });
   });
 
   closeBtn?.addEventListener("click", close);
   prevBtn?.addEventListener("click", () => step(-1));
   nextBtn?.addEventListener("click", () => step(1));
-
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) close();
-  });
-
-  modal.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.changedTouches[0].clientX;
-    },
-    { passive: true }
-  );
-
-  modal.addEventListener(
-    "touchend",
-    (e) => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 45) {
-        step(dx < 0 ? 1 : -1);
-      }
-    },
-    { passive: true }
-  );
-
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  modal.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+  modal.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
   document.addEventListener("keydown", (e) => {
     if (modal.hidden) return;
     if (e.key === "Escape") close();
@@ -1151,28 +1467,40 @@ function initLightbox() {
   });
 }
 
-/* ---------------------------------------------------------------------
-   11. Page 6: Smooth Scroll to Top
-   --------------------------------------------------------------------- */
-function initScrollTop() {
-  const btn = document.getElementById("scrollTopBtn");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
-
 /* Boot */
 document.addEventListener("DOMContentLoaded", () => {
   applyConfig();
   const music = createMusicController();
-  music.tryAutoplayOnBoot(); // Tự bật nhạc ngay từ 0:08.5 khi mở web
+  music.tryAutoplayOnBoot();
   initGoldenDustCanvas();
-  initSpatialCoverStage();
-  initEnvelope(music);
-  initCalendarDownload();
-  initScrollEffects();
+
+  let envApi = null;
+  let mapApi = null;
+  let polaroidApi = null;
+  let sunApi = null;
+
+  const scenes = createSceneController({
+    getEnvelopeOpen: () => envApi?.isOpen() ?? false,
+    onSceneEnter: (nextIdx, prevIdx) => {
+      if (prevIdx === 2 && nextIdx !== 2) mapApi?.reset();
+      if (prevIdx === 3 && nextIdx !== 3) polaroidApi?.reset();
+      if (prevIdx === 4 && nextIdx !== 4) sunApi?.reset();
+    },
+  });
+
+  initSpatialCoverStage(scenes);
+  envApi = initEnvelopeScene(music, scenes);
+  initDateStampScene(scenes);
+  mapApi = initMapPinScene(scenes);
+  polaroidApi = initPolaroidFlipScene(scenes);
+  sunApi = initSunSliderScene(scenes);
+  initThankYouScene(scenes, () => {
+    envApi?.reset();
+    mapApi?.reset();
+    polaroidApi?.reset();
+    sunApi?.reset();
+  });
+
   initRsvpModal();
   initLightbox();
-  initScrollTop();
 });
