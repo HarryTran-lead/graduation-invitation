@@ -218,17 +218,74 @@
       </section>
 
       <!-- =========================================================
-           PAGE 2: MAIN INVITATION CARD (9 JANUARY 2027)
+           HERO TORN-PAPER SEAM: PAGE 1 ↔ PAGE 2 (COMBO 4 BRIDGE)
+           Scroll-parting cotton deckle + Washi tapes + Torn note + Gold thread
            ========================================================= -->
-      <section class="page page-invitation reveal-section" id="page2-invitation" aria-label="Thiệp mời chính">
-        <!-- Hand-torn paper bridge: Page 1 → Page 2 -->
-        <div class="torn-bridge" aria-hidden="true">
-          <svg viewBox="0 0 400 30" preserveAspectRatio="none">
-            <path d="M0,18 L14,12 L29,17 L43,9 L60,15 L77,8 L96,16 L112,10 L130,18 L149,9 L167,16 L184,7 L203,14 L220,9 L239,17 L256,8 L274,16 L292,10 L310,17 L329,9 L348,15 L366,9 L384,16 L400,11 L400,30 L0,30 Z" fill="#FFFDF9" opacity="0.88"/>
-            <path d="M0,22 L17,15 L34,21 L52,13 L70,20 L88,12 L108,20 L126,14 L145,21 L162,13 L182,19 L201,11 L219,19 L237,13 L255,21 L274,13 L293,20 L311,14 L330,21 L349,13 L367,19 L385,14 L400,18 L400,30 L0,30 Z" fill="#F1DFDD"/>
+      <div class="p1-p2-rip-seam" id="p1p2RipSeam" aria-hidden="true">
+        <div class="rip-crease-shadow"></div>
+
+        <!-- Upper organic torn cotton lip matching Page 1 cover (#FAF1F2) -->
+        <div class="rip-lip-top">
+          <svg viewBox="0 0 400 64" preserveAspectRatio="none">
+            <path d="M0,0 L400,0 L400,40 L387,36 L375,45 L362,38 L348,47 L334,41 L321,34 L305,43 L292,39 L278,48 L263,40 L248,35 L234,44 L219,49 L204,42 L191,36 L176,45 L161,40 L147,51 L133,43 L118,38 L104,46 L89,41 L74,48 L59,39 L44,44 L30,36 L16,43 L0,38 Z" fill="#FFFDF9"/>
+            <path d="M0,0 L400,0 L400,33 L389,29 L376,37 L363,31 L349,39 L335,34 L321,28 L306,36 L292,32 L278,41 L262,33 L247,29 L233,38 L218,41 L204,35 L191,29 L176,38 L161,33 L147,42 L133,35 L118,31 L104,39 L88,34 L73,41 L58,32 L43,37 L29,29 L15,36 L0,31 Z" fill="#FAF1F2"/>
           </svg>
         </div>
 
+        <!-- Lower organic torn cotton lip matching Page 2 blush (#F1DFDD) -->
+        <div class="rip-lip-bottom">
+          <svg viewBox="0 0 400 64" preserveAspectRatio="none">
+            <path d="M0,25 L14,19 L28,28 L42,16 L58,24 L74,14 L89,22 L105,17 L120,26 L136,15 L152,23 L167,13 L183,21 L199,16 L214,25 L230,14 L245,22 L261,15 L277,24 L293,17 L309,26 L325,15 L341,23 L356,16 L372,25 L386,18 L400,24 L400,64 L0,64 Z" fill="#FFFDF9"/>
+            <path d="M0,33 L15,26 L29,34 L43,23 L59,31 L75,21 L90,29 L106,24 L121,33 L137,22 L153,30 L168,20 L184,28 L200,23 L215,32 L231,21 L246,29 L262,22 L278,31 L294,24 L310,33 L326,22 L342,30 L357,23 L373,32 L387,25 L400,31 L400,64 L0,64 Z" fill="#F1DFDD"/>
+          </svg>
+        </div>
+
+        <!-- Translucent hand-torn washi tape strips bridging Page 1 ↔ Page 2 -->
+        <span class="washi-bridge washi-sage washi-p12-left" data-parallax-speed="-0.08"></span>
+        <span class="washi-bridge washi-blush washi-p12-right" data-parallax-speed="0.09"></span>
+
+        <!-- Tilted torn cotton note slip bridging both pages -->
+        <span class="rip-note-bridge" data-parallax-speed="-0.05">✦ mở nhẹ lời mời • 09.01.2027 ✦</span>
+
+        <!-- Scroll-drawn champagne-gold calligraphy thread from Page 1 envelope to Page 2 binder clip -->
+        <svg class="scroll-thread-svg" viewBox="0 0 390 174" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="goldThreadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#D8B676" stop-opacity="0.95"/>
+              <stop offset="56%" stop-color="#C99863" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#8E5663" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <path
+            class="scroll-thread-guide"
+            d="M195,4 C195,38 258,42 252,72 C246,102 142,88 148,120 C152,142 188,144 195,168"
+            fill="none"
+            stroke="rgba(216,182,118,0.28)"
+            stroke-width="1.4"
+            stroke-dasharray="4 5"
+          />
+          <path
+            id="scrollThreadPath"
+            class="scroll-thread-path"
+            d="M195,4 C195,38 258,42 252,72 C246,102 142,88 148,120 C152,142 188,144 195,168"
+            fill="none"
+            stroke="url(#goldThreadGrad)"
+            stroke-width="2.1"
+          />
+          <g id="scrollThreadDot" opacity="0">
+            <circle r="4.8" fill="#FFF7E3" opacity="0.9"/>
+            <path d="M0,-6.5 L1.6,-1.6 L6.5,0 L1.6,1.6 L0,6.5 L-1.6,1.6 L-6.5,0 L-1.6,-1.6 Z" fill="#D8A955"/>
+          </g>
+        </svg>
+
+        <!-- One-shot drifting paper flecks emitted as seam opens -->
+        <div class="rip-flecks-layer" id="ripFlecksLayer"></div>
+      </div>
+
+      <!-- =========================================================
+           PAGE 2: MAIN INVITATION CARD (9 JANUARY 2027)
+           ========================================================= -->
+      <section class="page page-invitation reveal-section" id="page2-invitation" aria-label="Thiệp mời chính">
         <article class="ivory-paper-card scroll-depth-card" id="mainInvitationCard">
           <!-- Face sticker (smile cloud) & diploma scroll sticker -->
           <button type="button" class="scrap-sticker st-p2-face" data-parallax-speed="-0.14" data-sticker-msg="Hẹn gặp ở HUB nhé! ♥" aria-label="Sticker nụ cười Hồ Quỳnh Hương">
@@ -308,11 +365,12 @@
       <section class="page page-location reveal-section" id="page3-location" aria-label="Hướng dẫn địa điểm">
         <!-- Hand-torn paper bridge: Page 2 → Page 3 + craft collage strip -->
         <div class="torn-bridge" aria-hidden="true">
-          <svg viewBox="0 0 400 30" preserveAspectRatio="none">
-            <path d="M0,15 L18,21 L35,12 L54,19 L74,10 L92,18 L112,11 L130,20 L150,12 L169,18 L188,10 L207,19 L226,11 L246,18 L264,10 L285,19 L304,11 L323,18 L342,10 L362,18 L382,12 L400,17 L400,30 L0,30 Z" fill="#FFFDF9" opacity="0.86"/>
-            <path d="M0,19 L16,24 L37,16 L58,23 L78,15 L97,22 L117,15 L136,24 L156,16 L176,22 L195,14 L214,23 L233,15 L252,22 L271,14 L291,23 L311,15 L330,22 L349,14 L369,22 L386,16 L400,20 L400,30 L0,30 Z" fill="#F8F1ED"/>
+          <svg viewBox="0 0 400 48" preserveAspectRatio="none">
+            <path d="M0,22 L13,16 L25,25 L39,14 L52,21 L68,12 L84,23 L99,15 L116,27 L131,18 L148,11 L164,20 L179,14 L196,24 L212,17 L229,10 L246,19 L261,13 L278,25 L295,16 L311,22 L327,12 L344,20 L360,15 L376,24 L390,17 L400,21 L400,48 L0,48 Z" fill="#FFFDF9" opacity="0.94"/>
+            <path d="M0,29 L14,24 L27,32 L41,22 L54,28 L70,20 L86,31 L101,23 L118,34 L133,26 L150,19 L166,27 L181,22 L198,32 L214,25 L231,18 L248,27 L263,21 L280,32 L297,24 L313,30 L329,20 L346,28 L362,23 L378,31 L391,25 L400,28 L400,48 L0,48 Z" fill="#F8F1ED"/>
           </svg>
         </div>
+        <span class="washi-bridge washi-sage washi-p23" aria-hidden="true"></span>
         <div class="torn-collage-strip" aria-hidden="true">✦ 09.01.2027 • Save the moment ✦</div>
 
         <div class="location-hero">
@@ -328,9 +386,9 @@
           </div>
           <!-- Torn deckled paper bottom over I LOVE HUB photo -->
           <div class="torn-bridge torn-bridge-hero-bottom" aria-hidden="true">
-            <svg viewBox="0 0 400 28" preserveAspectRatio="none">
-              <path d="M0,16 L19,10 L38,18 L57,9 L76,17 L96,10 L114,18 L134,8 L153,16 L171,9 L190,17 L210,10 L229,18 L248,9 L268,17 L286,10 L306,17 L325,8 L345,16 L364,10 L383,16 L400,11 L400,28 L0,28 Z" fill="#FFFDF9" opacity="0.88"/>
-              <path d="M0,20 L17,14 L36,22 L56,14 L76,21 L95,14 L115,22 L134,13 L154,20 L173,13 L192,21 L212,14 L231,21 L250,13 L270,21 L289,14 L308,21 L327,12 L347,20 L366,14 L384,20 L400,15 L400,28 L0,28 Z" fill="#F8F1ED"/>
+            <svg viewBox="0 0 400 44" preserveAspectRatio="none">
+              <path d="M0,20 L15,13 L29,22 L46,11 L61,19 L78,10 L95,21 L111,14 L128,23 L144,12 L161,20 L177,9 L194,18 L210,13 L228,23 L244,11 L262,19 L278,12 L296,21 L312,10 L330,19 L347,13 L364,21 L381,14 L400,19 L400,44 L0,44 Z" fill="#FFFDF9" opacity="0.95"/>
+              <path d="M0,27 L16,21 L31,29 L47,19 L63,26 L80,17 L97,28 L113,22 L130,30 L146,19 L163,27 L179,17 L196,25 L212,21 L230,30 L246,19 L264,27 L280,20 L298,28 L314,18 L332,27 L349,21 L366,28 L382,22 L400,26 L400,44 L0,44 Z" fill="#F8F1ED"/>
             </svg>
           </div>
         </div>
@@ -406,11 +464,12 @@
       <section class="page page-contact reveal-section" id="page4-contact" aria-label="Thông tin liên hệ">
         <!-- Hand-torn sage craft bridge: Page 3 → Page 4 -->
         <div class="torn-bridge" aria-hidden="true">
-          <svg viewBox="0 0 400 30" preserveAspectRatio="none">
-            <path d="M0,18 L15,11 L33,19 L51,10 L70,18 L89,11 L108,19 L126,10 L146,18 L165,12 L185,19 L204,10 L224,18 L242,11 L262,19 L280,10 L300,18 L319,12 L338,19 L358,10 L377,17 L400,12 L400,30 L0,30 Z" fill="#E3E9DE" opacity="0.82"/>
-            <path d="M0,22 L17,15 L36,22 L54,15 L73,22 L92,15 L110,22 L129,14 L149,21 L168,16 L187,22 L206,14 L226,21 L245,15 L264,22 L283,14 L302,22 L321,16 L341,22 L360,14 L379,21 L400,16 L400,30 L0,30 Z" fill="#F8F1ED"/>
+          <svg viewBox="0 0 400 48" preserveAspectRatio="none">
+            <path d="M0,25 L16,17 L33,27 L49,15 L67,24 L83,13 L102,22 L119,14 L138,26 L154,16 L172,24 L189,12 L207,21 L225,15 L243,25 L260,13 L278,22 L296,15 L314,26 L331,14 L349,23 L366,16 L383,24 L400,18 L400,48 L0,48 Z" fill="#E3E9DE" opacity="0.9"/>
+            <path d="M0,32 L18,24 L35,34 L51,23 L69,31 L85,20 L104,29 L121,22 L140,33 L156,24 L174,31 L191,20 L209,29 L227,23 L245,32 L262,21 L280,29 L298,23 L316,33 L333,22 L351,30 L368,24 L385,31 L400,26 L400,48 L0,48 Z" fill="#F8F1ED"/>
           </svg>
         </div>
+        <span class="washi-bridge washi-blush washi-p34" aria-hidden="true"></span>
 
         <div class="scallop-portrait-card scroll-depth-card">
           <!-- Face sticker (sunlit heart) & bow sticker -->
@@ -488,11 +547,13 @@
       <section class="page page-confirm reveal-section" id="page5-confirm" aria-label="Xác nhận tham dự">
         <!-- Hand-torn bridge: Page 4 → Page 5 -->
         <div class="torn-bridge" aria-hidden="true">
-          <svg viewBox="0 0 400 30" preserveAspectRatio="none">
-            <path d="M0,15 L18,22 L37,13 L56,20 L74,11 L93,19 L112,12 L131,20 L150,11 L169,19 L188,12 L207,20 L227,11 L246,19 L265,12 L284,20 L303,11 L322,19 L342,12 L361,20 L381,13 L400,18 L400,30 L0,30 Z" fill="#FFFDF9" opacity="0.86"/>
-            <path d="M0,19 L20,25 L39,17 L58,23 L77,15 L96,23 L115,16 L134,24 L153,15 L172,22 L191,16 L210,23 L229,15 L248,22 L267,16 L286,23 L305,15 L324,22 L344,16 L363,23 L382,17 L400,21 L400,30 L0,30 Z" fill="#F8F1ED"/>
+          <svg viewBox="0 0 400 48" preserveAspectRatio="none">
+            <path d="M0,22 L15,28 L31,18 L48,26 L65,14 L82,23 L99,15 L118,27 L135,17 L153,25 L170,13 L188,22 L206,16 L225,26 L243,14 L261,23 L278,15 L297,25 L314,16 L332,24 L350,13 L368,22 L385,17 L400,23 L400,48 L0,48 Z" fill="#FFFDF9" opacity="0.94"/>
+            <path d="M0,29 L16,35 L33,26 L50,33 L67,22 L84,30 L101,23 L120,34 L137,24 L155,32 L172,21 L190,29 L208,24 L227,33 L245,22 L263,31 L280,23 L299,32 L316,24 L334,31 L352,21 L370,30 L387,25 L400,30 L400,48 L0,48 Z" fill="#F8F1ED"/>
           </svg>
         </div>
+        <span class="washi-bridge washi-sage washi-p45" aria-hidden="true"></span>
+        <div class="torn-collage-strip strip-rsvp" aria-hidden="true">✦ RSVP • Hẹn gặp bạn tại HUB ✦</div>
 
         <div class="editorial-form-card scroll-depth-card">
           <!-- Face sticker (corridor polaroid) & graduation cap sticker -->
@@ -582,11 +643,12 @@
       <section class="page page-wishes reveal-section" id="page6-wishes" aria-label="Gửi lời chúc tốt nghiệp">
         <!-- Hand-torn blush bridge: Page 5 → Page 6 -->
         <div class="torn-bridge" aria-hidden="true">
-          <svg viewBox="0 0 400 30" preserveAspectRatio="none">
-            <path d="M0,18 L15,10 L32,18 L49,11 L68,18 L86,9 L106,17 L125,11 L143,19 L162,10 L181,18 L200,9 L219,17 L238,10 L256,18 L276,9 L295,18 L314,10 L332,18 L352,11 L371,18 L400,11 L400,30 L0,30 Z" fill="#FFFDF9" opacity="0.86"/>
-            <path d="M0,22 L17,14 L34,21 L52,15 L71,22 L89,14 L108,21 L127,15 L146,22 L164,14 L183,21 L202,13 L221,21 L240,14 L258,22 L278,14 L297,21 L316,14 L334,21 L354,15 L373,21 L400,15 L400,30 L0,30 Z" fill="#F1DFDD"/>
+          <svg viewBox="0 0 400 48" preserveAspectRatio="none">
+            <path d="M0,25 L14,16 L30,26 L47,17 L64,25 L82,13 L100,23 L118,15 L136,27 L154,16 L172,24 L190,12 L208,22 L226,15 L244,26 L263,13 L281,23 L299,16 L317,25 L336,14 L354,23 L371,16 L387,24 L400,17 L400,48 L0,48 Z" fill="#FFFDF9" opacity="0.94"/>
+            <path d="M0,32 L16,24 L32,33 L49,25 L66,32 L84,21 L102,30 L120,23 L138,34 L156,24 L174,31 L192,20 L210,29 L228,23 L246,33 L265,21 L283,30 L301,24 L319,32 L338,22 L356,30 L373,24 L388,31 L400,25 L400,48 L0,48 Z" fill="#F1DFDD"/>
           </svg>
         </div>
+        <span class="washi-bridge washi-blush washi-p56" aria-hidden="true"></span>
 
         <div class="wishes-letter-card scroll-depth-card">
           <button type="button" class="scrap-sticker st-p6-diploma" data-parallax-speed="0.1" data-sticker-msg="Viết vài dòng bí mật cho Hương nha 💌" aria-label="Sticker bằng tốt nghiệp">
@@ -670,11 +732,12 @@
       <section class="page page-board reveal-section" id="page7-board" aria-label="Bảng lưu bút yêu thương">
         <!-- Hand-torn craft bridge: Page 6 → Page 7 -->
         <div class="torn-bridge" aria-hidden="true">
-          <svg viewBox="0 0 400 30" preserveAspectRatio="none">
-            <path d="M0,15 L18,21 L38,12 L57,19 L77,11 L96,19 L115,12 L135,20 L154,11 L173,19 L193,12 L212,20 L231,11 L251,19 L270,12 L289,19 L308,11 L328,19 L347,12 L366,19 L385,12 L400,17 L400,30 L0,30 Z" fill="#EBD8D6" opacity="0.8"/>
-            <path d="M0,19 L19,25 L39,16 L58,23 L78,15 L97,23 L116,16 L136,24 L155,15 L174,23 L194,16 L213,24 L232,15 L252,23 L271,16 L290,23 L309,15 L329,23 L348,16 L367,23 L386,16 L400,20 L400,30 L0,30 Z" fill="#F1DFDD"/>
+          <svg viewBox="0 0 400 48" preserveAspectRatio="none">
+            <path d="M0,22 L17,29 L35,17 L53,26 L72,14 L91,24 L110,16 L129,27 L147,15 L167,25 L186,14 L205,26 L224,15 L243,25 L262,14 L281,24 L300,16 L319,27 L338,15 L356,25 L375,14 L390,23 L400,19 L400,48 L0,48 Z" fill="#E9D6D4" opacity="0.88"/>
+            <path d="M0,29 L18,35 L37,25 L55,33 L74,22 L93,31 L112,24 L131,34 L149,23 L169,32 L188,22 L207,33 L226,23 L245,32 L264,22 L283,31 L302,24 L321,34 L340,23 L358,32 L377,22 L391,30 L400,27 L400,48 L0,48 Z" fill="#F1DFDD"/>
           </svg>
         </div>
+        <div class="torn-collage-strip strip-board" aria-hidden="true">↓ thư niêm phong sẽ bay xuống bảng bên dưới ↓</div>
 
         <div class="board-header">
           <p class="form-eyebrow" data-fx="words">MEMORY PINBOARD</p>
@@ -735,11 +798,12 @@
       <section class="page page-diary reveal-section" id="page8-diary" aria-label="Nhật ký ảnh tốt nghiệp">
         <!-- Hand-torn editorial white bridge: Page 7 → Page 8 -->
         <div class="torn-bridge" aria-hidden="true">
-          <svg viewBox="0 0 400 30" preserveAspectRatio="none">
-            <path d="M0,18 L17,11 L35,18 L53,10 L71,18 L90,11 L109,19 L128,10 L147,18 L166,11 L185,18 L204,9 L223,17 L241,10 L261,18 L279,11 L298,18 L318,10 L337,18 L355,11 L374,18 L400,12 L400,30 L0,30 Z" fill="#EFE4DE" opacity="0.88"/>
-            <path d="M0,22 L19,15 L37,22 L55,14 L73,21 L92,15 L111,22 L130,14 L149,21 L168,15 L187,22 L206,13 L225,21 L243,14 L263,22 L281,15 L300,22 L320,14 L339,21 L357,15 L376,21 L400,16 L400,30 L0,30 Z" fill="#FAF9F4"/>
+          <svg viewBox="0 0 400 48" preserveAspectRatio="none">
+            <path d="M0,25 L16,16 L34,26 L51,14 L69,24 L87,13 L106,25 L124,16 L143,26 L161,15 L180,23 L199,12 L218,22 L236,15 L255,25 L273,14 L292,24 L311,15 L329,26 L347,14 L366,24 L384,16 L400,20 L400,48 L0,48 Z" fill="#EDE1DB" opacity="0.92"/>
+            <path d="M0,32 L18,24 L36,33 L53,22 L71,31 L89,21 L108,32 L126,24 L145,33 L163,23 L182,30 L201,20 L220,29 L238,23 L257,32 L275,22 L294,31 L313,23 L331,33 L349,22 L368,31 L386,24 L400,28 L400,48 L0,48 Z" fill="#FAF9F4"/>
           </svg>
         </div>
+        <span class="washi-bridge washi-cream washi-p78" aria-hidden="true"></span>
 
         <div class="diary-top-frame">
           <button type="button" class="diary-photo-btn" data-lightbox-index="0" aria-label="Phóng to ảnh 1 trong bộ sưu tập">
@@ -794,9 +858,9 @@
       <section class="page page-thankyou reveal-section" id="page9-thankyou" aria-label="Lời cảm ơn">
         <!-- Inverted torn editorial white paper edge peeling onto golden-hour finale -->
         <div class="torn-bridge torn-bridge-top-invert" aria-hidden="true">
-          <svg viewBox="0 0 400 30" preserveAspectRatio="none">
-            <path d="M0,0 L400,0 L400,12 L383,19 L364,12 L345,20 L325,11 L306,19 L286,12 L267,20 L248,12 L229,19 L210,11 L191,18 L172,11 L153,19 L134,12 L115,20 L96,12 L77,19 L58,11 L39,18 L19,12 L0,17 Z" fill="#EFEAE2" opacity="0.72"/>
-            <path d="M0,0 L400,0 L400,8 L384,15 L365,8 L346,16 L326,8 L307,15 L287,8 L268,16 L249,8 L230,15 L211,7 L192,15 L173,8 L154,15 L135,8 L116,16 L97,8 L78,15 L59,7 L40,14 L20,8 L0,13 Z" fill="#FAF9F4"/>
+          <svg viewBox="0 0 400 46" preserveAspectRatio="none">
+            <path d="M0,0 L400,0 L400,20 L385,29 L368,20 L351,31 L333,19 L314,28 L296,18 L278,30 L260,20 L242,29 L223,18 L205,28 L187,19 L168,31 L150,20 L132,29 L114,18 L96,28 L77,19 L59,30 L41,20 L22,27 L0,21 Z" fill="#ECE6DE" opacity="0.82"/>
+            <path d="M0,0 L400,0 L400,14 L386,23 L369,14 L352,24 L334,13 L315,22 L297,12 L279,23 L261,14 L243,22 L224,12 L206,21 L188,13 L169,24 L151,14 L133,22 L115,12 L97,21 L78,13 L60,23 L42,14 L23,21 L0,15 Z" fill="#FAF9F4"/>
           </svg>
         </div>
 

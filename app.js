@@ -694,6 +694,41 @@ function initScrollParallax() {
   const diaryLeft = document.querySelector(".diary-col-left");
   const diaryRight = document.querySelector(".diary-col-right");
 
+  const ripSeam = document.getElementById("p1p2RipSeam");
+  const threadPath = document.getElementById("scrollThreadPath");
+  const threadDot = document.getElementById("scrollThreadDot");
+  const ripFlecksLayer = document.getElementById("ripFlecksLayer");
+  let threadLen = 0;
+  let flecksSpawned = false;
+  if (threadPath && typeof threadPath.getTotalLength === "function") {
+    threadLen = threadPath.getTotalLength();
+    threadPath.style.strokeDasharray = `${threadLen.toFixed(2)}`;
+    threadPath.style.strokeDashoffset = `${threadLen.toFixed(2)}`;
+  }
+
+  function spawnRipFlecks() {
+    if (!ripFlecksLayer || flecksSpawned) return;
+    flecksSpawned = true;
+    const colors = ["#FFFDF9", "#F7EAE8", "#D8B676", "#E6D5C3"];
+    for (let i = 0; i < 8; i += 1) {
+      const f = document.createElement("span");
+      f.className = "rip-fleck";
+      const w = 4 + Math.random() * 6;
+      const h = 3 + Math.random() * 5;
+      f.style.width = `${w.toFixed(1)}px`;
+      f.style.height = `${h.toFixed(1)}px`;
+      f.style.left = `${(16 + Math.random() * 68).toFixed(1)}%`;
+      f.style.background = colors[i % colors.length];
+      f.style.setProperty("--rf-dx", `${((Math.random() - 0.5) * 48).toFixed(1)}px`);
+      f.style.setProperty("--rf-dy", `${(30 + Math.random() * 44).toFixed(1)}px`);
+      f.style.setProperty("--rf-rot", `${((Math.random() > 0.5 ? 1 : -1) * (120 + Math.random() * 220)).toFixed(0)}deg`);
+      f.style.setProperty("--rf-dur", `${(1.1 + Math.random() * 0.6).toFixed(2)}s`);
+      f.style.setProperty("--rf-delay", `${(Math.random() * 0.18).toFixed(2)}s`);
+      ripFlecksLayer.appendChild(f);
+      setTimeout(() => f.remove(), 2100);
+    }
+  }
+
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   let ticking = false;
 
@@ -702,6 +737,21 @@ function initScrollParallax() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     if (progressBar) {
       progressBar.style.setProperty("--scroll-progress", clamp(window.scrollY / maxScroll, 0, 1).toFixed(4));
+    }
+
+    if (ripSeam) {
+      const sr = ripSeam.getBoundingClientRect();
+      const ripP = clamp((vh * 0.88 - sr.top) / (vh * 0.72), 0, 1);
+      ripSeam.style.setProperty("--rip-open", ripP.toFixed(3));
+      if (threadPath && threadLen > 0) {
+        threadPath.style.strokeDashoffset = (threadLen * (1 - ripP)).toFixed(2);
+        if (threadDot) {
+          const pt = threadPath.getPointAtLength(threadLen * ripP);
+          threadDot.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+          threadDot.setAttribute("opacity", ripP > 0.03 && ripP < 0.99 ? "1" : "0");
+        }
+      }
+      if (ripP > 0.38) spawnRipFlecks();
     }
 
     parallaxItems.forEach((el) => {

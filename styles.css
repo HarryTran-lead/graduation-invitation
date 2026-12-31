@@ -2363,13 +2363,155 @@ button { font-family: inherit; color: inherit; }
   touch-action: manipulation;
 }
 
+/* =====================================================================
+   COMBO 4: HERO PAGE 1 ↔ PAGE 2 PARTING RIP SEAM, WASHI & GOLD THREAD
+   ===================================================================== */
+.p1-p2-rip-seam {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  margin-top: -32px;
+  margin-bottom: -36px;
+  z-index: 14;
+  pointer-events: none;
+  overflow: visible;
+  --rip-open: 0;
+}
+
+.rip-crease-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34px;
+  height: 44px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(114, 82, 74, 0.24) 0%, rgba(114, 82, 74, 0.08) 56%, transparent 80%);
+  opacity: calc(0.24 + var(--rip-open, 0) * 0.45);
+  transform: scaleY(calc(0.55 + var(--rip-open, 0) * 0.85));
+  z-index: 1;
+}
+
+.rip-lip-top,
+.rip-lip-bottom {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 62px;
+  z-index: 2;
+  will-change: transform;
+}
+.rip-lip-top {
+  top: 0;
+  transform: translate3d(0, calc(var(--rip-open, 0) * -9px), 0);
+  filter: drop-shadow(0 6px 9px rgba(74, 60, 56, 0.14));
+}
+.rip-lip-bottom {
+  bottom: 0;
+  transform: translate3d(0, calc(var(--rip-open, 0) * 7px), 0);
+  filter: drop-shadow(0 -7px 10px rgba(74, 60, 56, 0.13));
+}
+.rip-lip-top svg,
+.rip-lip-bottom svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scroll-thread-svg {
+  position: absolute;
+  left: 0;
+  top: -14px;
+  width: 100%;
+  height: 156px;
+  z-index: 5;
+  overflow: visible;
+}
+.scroll-thread-path {
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 6px rgba(216, 182, 118, 0.45));
+}
+
+.rip-note-bridge {
+  position: absolute;
+  top: 38px;
+  left: 14px;
+  z-index: 6;
+  padding: 5px 13px;
+  background: #FCF7F1;
+  color: var(--text-rose);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  border-top: 1px solid rgba(216, 182, 118, 0.45);
+  border-bottom: 1px solid rgba(216, 182, 118, 0.45);
+  clip-path: polygon(2% 0%, 98% 3%, 100% 24%, 97% 50%, 100% 78%, 97% 100%, 3% 97%, 0% 74%, 3% 48%, 0% 22%);
+  box-shadow: 0 7px 16px rgba(74, 60, 56, 0.16);
+  transform: rotate(-4deg) translate3d(0, var(--parallax-y, 0px), 0);
+}
+
+.rip-flecks-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  overflow: visible;
+}
+.rip-fleck {
+  position: absolute;
+  top: 52px;
+  border-radius: 1px;
+  opacity: 0;
+  animation: ripFleckDrift var(--rf-dur, 1.4s) cubic-bezier(0.16, 1, 0.3, 1) var(--rf-delay, 0s) forwards;
+}
+@keyframes ripFleckDrift {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(var(--rf-dx, 18px), var(--rf-dy, 48px), 0) rotate(var(--rf-rot, 240deg)) scale(0.45); }
+}
+
+/* Translucent Hand-Torn Washi Tape Bridges */
+.washi-bridge {
+  position: absolute;
+  display: block;
+  width: 66px;
+  height: 19px;
+  z-index: 10;
+  pointer-events: none;
+  clip-path: polygon(0% 8%, 4% 0%, 96% 2%, 100% 14%, 97% 48%, 100% 86%, 95% 100%, 3% 96%, 0% 84%, 3% 48%);
+  box-shadow: 0 3px 8px rgba(74, 60, 56, 0.14);
+}
+.washi-sage {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 8px),
+    rgba(176, 192, 164, 0.72);
+}
+.washi-blush {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 8px),
+    rgba(232, 189, 197, 0.74);
+}
+.washi-cream {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.2) 0 4px, transparent 4px 8px),
+    rgba(229, 214, 196, 0.76);
+}
+
+.washi-p12-left { top: 24px; left: 26px; width: 62px; transform: rotate(-15deg) translate3d(0, var(--parallax-y, 0px), 0); }
+.washi-p12-right { top: 44px; right: 16px; width: 68px; transform: rotate(13deg) translate3d(0, var(--parallax-y, 0px), 0); }
+.washi-p23 { top: -22px; left: calc(50% + 74px); width: 44px; height: 15px; transform: rotate(16deg); z-index: 11; }
+.washi-p34 { top: -22px; left: 16px; width: 58px; height: 16px; transform: rotate(-14deg); }
+.washi-p45 { top: -20px; left: calc(50% - 104px); width: 44px; height: 15px; transform: rotate(-16deg); z-index: 11; }
+.washi-p56 { top: -22px; right: 16px; width: 58px; height: 16px; transform: rotate(12deg); }
+.washi-p78 { top: -20px; left: 18px; width: 58px; height: 16px; transform: rotate(-11deg); }
+
 /* Hand-Torn Deckled Paper Bridges Between Every Page */
 .torn-bridge {
   position: absolute;
   left: -2px;
   right: -2px;
-  top: -21px;
-  height: 28px;
+  top: -34px;
+  height: 46px;
   z-index: 8;
   pointer-events: none;
   overflow: visible;
@@ -2378,26 +2520,26 @@ button { font-family: inherit; color: inherit; }
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 -4px 7px rgba(74, 60, 56, 0.08));
+  filter: drop-shadow(0 -6px 9px rgba(74, 60, 56, 0.11));
 }
 .torn-bridge-hero-bottom {
   top: auto;
   bottom: -2px;
-  height: 26px;
+  height: 40px;
   z-index: 4;
 }
 .torn-bridge-top-invert {
   top: -2px;
-  height: 28px;
+  height: 44px;
   z-index: 6;
 }
 .torn-bridge-top-invert svg {
-  filter: drop-shadow(0 5px 9px rgba(48, 36, 26, 0.16));
+  filter: drop-shadow(0 6px 10px rgba(48, 36, 26, 0.16));
 }
 
 .torn-collage-strip {
   position: absolute;
-  top: -11px;
+  top: -15px;
   left: 50%;
   z-index: 9;
   padding: 5px 16px;
@@ -2414,6 +2556,14 @@ button { font-family: inherit; color: inherit; }
   border-top: 1px solid rgba(216, 182, 118, 0.45);
   border-bottom: 1px solid rgba(216, 182, 118, 0.45);
   pointer-events: none;
+}
+.torn-collage-strip.strip-rsvp {
+  transform: translateX(-50%) rotate(1.6deg);
+}
+.torn-collage-strip.strip-board {
+  font-size: 0.68rem;
+  padding: 4px 13px;
+  transform: translateX(-50%) rotate(-1.2deg);
 }
 
 /* Continuous Scroll-Driven 3D Card Depth */
@@ -2536,6 +2686,8 @@ button { font-family: inherit; color: inherit; }
   [data-fx="ink"] { opacity: 1; -webkit-mask-image: none; mask-image: none; }
   .ivory-paper-card, .editorial-form-card, .wishes-letter-card, .memory-pinboard-frame, .scroll-depth-card { opacity: 1; transform: none; }
   .scrap-sticker { opacity: 1; transform: rotate(var(--s-rot, 0deg)); }
+  .p1-p2-rip-seam { --rip-open: 0.5; }
+  .scroll-thread-path { stroke-dashoffset: 0 !important; }
   .diary-photo-btn { clip-path: inset(0 0 0 0); }
   .diary-photo-btn img { transform: scale(1); }
   .sunlight-gobo, .golden-dust-canvas, .confetti-layer { display: none; }
