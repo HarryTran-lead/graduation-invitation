@@ -150,19 +150,22 @@ button {
 /* Toast Notification */
 .toast-pill {
   position: fixed;
-  bottom: 24px;
+  top: 16px;
   left: 50%;
-  transform: translate(-50%, 16px);
+  transform: translate(-50%, -14px);
   z-index: 90;
-  max-width: min(380px, calc(100vw - 32px));
-  padding: 9px 18px;
+  max-width: min(300px, calc(100vw - 116px));
+  padding: 8px 16px;
   border-radius: 999px;
   background: rgba(74, 60, 56, 0.9);
   color: #FAF6F3;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 400;
   letter-spacing: 0.02em;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   opacity: 0;
   pointer-events: none;
   box-shadow: 0 10px 26px rgba(74, 60, 56, 0.24);
@@ -393,7 +396,7 @@ button {
 
 .mini-card-content {
   position: absolute;
-  inset: 12% 10%;
+  inset: 10% 8% 18%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -407,22 +410,23 @@ button {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(0.76rem, 3.1vw, 0.96rem);
-  line-height: 1.28;
+  font-size: clamp(0.72rem, 2.9vw, 0.9rem);
+  line-height: 1.26;
   color: #4E403B;
 }
 
 .mini-card-name {
-  margin: 6px 0 0;
+  margin: 5px 0 0;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(1.22rem, 5vw, 1.56rem);
-  line-height: 1.05;
+  font-size: clamp(0.94rem, 3.85vw, 1.16rem);
+  line-height: 1.08;
+  white-space: nowrap;
   color: var(--text-primary);
 }
 
 .envelope-stage.is-open .mini-card-slide {
-  transform: translateY(-22%) rotate(9deg) scale(1);
+  transform: translateY(-28%) rotate(9deg) scale(1);
   opacity: 1;
 }
 
@@ -563,11 +567,11 @@ button {
 
 .ivory-paper-card {
   position: relative;
-  width: 82%;
-  max-width: 344px;
+  width: 84%;
+  max-width: 356px;
   background: var(--card-ivory);
   border-radius: 2px;
-  padding: 64px 24px 46px;
+  padding: 64px 20px 46px;
   text-align: center;
   box-shadow: var(--shadow-card);
 }
@@ -616,11 +620,11 @@ button {
 }
 
 .inv-script-name {
-  margin: -14px 0 0;
+  margin: -2px 0 0;
   font-family: var(--font-script-editorial);
   font-weight: 400;
-  font-size: clamp(2.05rem, 8.2vw, 2.5rem);
-  line-height: 1.05;
+  font-size: clamp(1.9rem, 7.6vw, 2.3rem);
+  line-height: 1.08;
   color: var(--text-rose-soft);
 }
 
@@ -629,8 +633,8 @@ button {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
-  font-size: 0.96rem;
-  line-height: 1.48;
+  font-size: 0.87rem;
+  line-height: 1.5;
   color: var(--text-primary);
 }
 
@@ -717,17 +721,18 @@ button {
 
 .inv-university {
   margin: 0 0 4px;
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .inv-address {
   margin: 0 0 4px;
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -852,8 +857,8 @@ button {
 
 .location-grid {
   display: grid;
-  grid-template-columns: 1.04fr 0.96fr;
-  gap: 12px;
+  grid-template-columns: 1.14fr 0.86fr;
+  gap: 10px;
   align-items: center;
 }
 
@@ -865,18 +870,18 @@ button {
 
 .loc-school {
   margin: 0 0 10px;
-  font-size: 0.78rem;
+  font-size: 0.69rem;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.32;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
 .loc-address {
   margin: 0 0 10px;
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 500;
-  line-height: 1.34;
+  line-height: 1.36;
 }
 
 .loc-time {
@@ -1145,10 +1150,10 @@ button {
 }
 
 .diary-script {
-  margin: -14px 0 0;
+  margin: -3px 0 0;
   font-family: var(--font-script-editorial);
-  font-size: clamp(1.95rem, 7.8vw, 2.35rem);
-  line-height: 1.05;
+  font-size: clamp(1.85rem, 7.4vw, 2.25rem);
+  line-height: 1.08;
   color: #463A35;
 }
 
@@ -1295,11 +1300,11 @@ button {
 }
 
 .ty-script {
-  margin: 2px 0 0;
+  margin: 12px 0 0;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(4.2rem, 17vw, 5.2rem);
-  line-height: 0.98;
+  font-size: clamp(4.1rem, 16.2vw, 5rem);
+  line-height: 1.02;
   color: #FFFDF9;
 }
 
