@@ -42,6 +42,7 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -1211,8 +1212,10 @@ button { font-family: inherit; color: inherit; }
   border-radius: 4px;
   background: #FFFDFB;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 16px;
+  line-height: 1.4;
   color: var(--text-primary);
+  touch-action: manipulation;
 }
 .field-input:focus { outline: 2px solid rgba(130, 145, 114, 0.42); border-color: var(--sage-btn); }
 
@@ -1236,6 +1239,7 @@ button { font-family: inherit; color: inherit; }
   background: #FFFDFB;
   text-align: center;
   cursor: pointer;
+  touch-action: manipulation;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 .choice-card input { position: absolute; opacity: 0; pointer-events: none; }
@@ -1259,6 +1263,7 @@ button { font-family: inherit; color: inherit; }
   background: #FFFDFB;
   font-size: 0.74rem;
   cursor: pointer;
+  touch-action: manipulation;
 }
 .count-pill input { position: absolute; opacity: 0; pointer-events: none; }
 .count-pill:has(input:checked) {
@@ -1277,22 +1282,23 @@ button { font-family: inherit; color: inherit; }
   color: var(--text-rose);
   font-size: 0.68rem;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 0.2s ease;
 }
 .wish-chip:hover { background: rgba(242, 217, 220, 0.72); }
 
 .lined-textarea {
   resize: vertical;
-  min-height: 112px;
-  line-height: 28px;
+  min-height: 120px;
+  line-height: 30px;
   padding: 4px 12px;
   background-color: #FFFDFB;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
-    transparent 27px,
-    rgba(196, 174, 166, 0.34) 27px,
-    rgba(196, 174, 166, 0.34) 28px
+    transparent 29px,
+    rgba(196, 174, 166, 0.34) 29px,
+    rgba(196, 174, 166, 0.34) 30px
   );
   background-attachment: local;
 }
@@ -1310,6 +1316,7 @@ button { font-family: inherit; color: inherit; }
   font-weight: 500;
   letter-spacing: 0.04em;
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: 0 8px 20px rgba(121, 133, 109, 0.24);
   transition: background-color 0.25s ease, transform 0.25s ease;
 }

@@ -677,6 +677,7 @@ function initConfirmPage() {
       return;
     }
     errorEl.textContent = "";
+    document.activeElement?.blur?.();
     const attendance = form.querySelector('input[name="attendance"]:checked')?.value || "yes";
     const count = attendance === "yes" ? (form.querySelector('input[name="guestCount"]:checked')?.value || "1") : "0";
     const note = noteInput.value.trim();
@@ -1144,7 +1145,6 @@ function initWishesAndPinboard() {
   document.querySelectorAll(".wish-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       msgInput.value = chip.getAttribute("data-wish") || "";
-      msgInput.focus();
     });
   });
 
@@ -1164,11 +1164,13 @@ function initWishesAndPinboard() {
       return;
     }
     errorEl.textContent = "";
+    document.activeElement?.blur?.();
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Đang niêm phong riêng tư...";
     try {
       const encPayload = await encryptWishForOwner(wish);
+      await WAIT(120);
       const items = loadBoardItems();
       const idx = items.length;
       const newItem = {
@@ -1227,6 +1229,7 @@ function initWishesAndPinboard() {
       return;
     }
     if (ownerAuthError) ownerAuthError.textContent = "";
+    document.activeElement?.blur?.();
     if (ownerAuthSubmitBtn) {
       ownerAuthSubmitBtn.disabled = true;
       ownerAuthSubmitBtn.textContent = "Đang kiểm tra mật mã...";
