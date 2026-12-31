@@ -115,6 +115,7 @@ function resolveGuestName() {
   }
 
   const coverNameEl = document.getElementById("coverGuestName");
+  const entryGuestLine = document.getElementById("entryGuestLine");
   const miniInviteEl = document.getElementById("miniCardInviteText");
   const mainMsgEl = document.getElementById("mainInviteMessage");
   const confirmNameInput = document.getElementById("confirmName");
@@ -123,6 +124,7 @@ function resolveGuestName() {
   if (guest) {
     document.title = `Thiệp mời tốt nghiệp — Thân mời ${guest}`;
     if (coverNameEl) coverNameEl.textContent = guest;
+    if (entryGuestLine) entryGuestLine.textContent = `Thân mời ${guest} đến chung vui`;
     if (miniInviteEl) {
       miniInviteEl.textContent = "";
       miniInviteEl.appendChild(document.createTextNode(`Thân mời ${guest} đến`));
@@ -354,7 +356,76 @@ function createMusicController() {
     else play(true, false);
   });
 
-  return { play, pause, tryAutoplayOnBoot: () => play(true, true), isPlaying: () => isPlaying };
+  // Synchronous play call inside user tap gesture (guarantees iOS Safari / Zalo WKWebView unlocks audio)
+  function playSyncFromGesture() {
+    const label = `♪ ${INVITATION_CONFIG.music.title} — ${INVITATION_CONFIG.music.artist}`;
+    userMuted = false;
+    if (!audio || audioFailed) return false;
+    try {
+      if (audio.readyState >= 1 && audio.currentTime < startTime - 0.1) {
+        audio.currentTime = startTime;
+        hasSeekedInitial = true;
+      }
+      audio.volume = 0.08;
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          if (audio.currentTime < startTime - 0.25) {
+            try { audio.currentTime = startTime; hasSeekedInitial = true; } catch { /* ignore */ }
+          }
+          fadeIn(0.08, 700);
+          updateUI(true);
+          removeUnlock();
+          showToast(label);
+        }).catch(() => {
+          registerUnlock();
+        });
+      }
+      return true;
+    } catch {
+      registerUnlock();
+      return false;
+    }
+  }
+
+  return {
+    play,
+    playSyncFromGesture,
+    pause,
+    tryAutoplayOnBoot: () => play(true, true),
+    isPlaying: () => isPlaying,
+  };
+}
+
+function initEntryCurtain(music) {
+  const curtain = document.getElementById("entryCurtain");
+  const openBtn = document.getElementById("entryOpenBtn");
+  const silentBtn = document.getElementById("entrySilentBtn");
+  if (!curtain) return;
+
+  let closed = false;
+  function dismiss(withMusic) {
+    if (closed) return;
+    closed = true;
+    if (withMusic) {
+      music.playSyncFromGesture();
+      spawnConfettiBurst(16);
+    }
+    curtain.classList.add("is-opening");
+    setTimeout(() => { curtain.hidden = true; }, 680);
+  }
+
+  openBtn?.addEventListener("click", (e) => { e.stopPropagation(); dismiss(true); });
+  silentBtn?.addEventListener("click", (e) => { e.stopPropagation(); dismiss(false); });
+  curtain.addEventListener("click", (e) => {
+    if (e.target === curtain || e.target.closest(".entry-curtain-inner")) dismiss(true);
+  });
+
+  music.tryAutoplayOnBoot().then((started) => {
+    if (!started && !closed) {
+      curtain.hidden = false;
+    }
+  });
 }
 
 /* ---------------------------------------------------------------------
@@ -574,12 +645,47 @@ function initCalendarDownload() {
 }
 
 /* ---------------------------------------------------------------------
-   8. Smooth Multi-Plane Scroll Parallax (Pages 2, 3, 4, 5, 7)
+   8. WOW Scroll Engine: Progress, 3D Card Depth, Stickers & Confetti
    --------------------------------------------------------------------- */
+function spawnConfettiBurst(count = 14) {
+  if (PREFERS_REDUCED_MOTION) return;
+  const layer = document.getElementById("confettiLayer");
+  if (!layer) return;
+  const palette = ["#D8B676", "#EBC7CD", "#C4CFBC", "#8E5663", "#FFF6E6"];
+  const glyphs = ["✦", "♥", "✧"];
+  const shellWidth = Math.min(window.innerWidth, 460);
+  const leftOffset = Math.max(0, (window.innerWidth - shellWidth) * 0.5);
+
+  for (let i = 0; i < count; i += 1) {
+    const el = document.createElement("span");
+    const isGlyph = i % 4 === 0;
+    el.className = `confetti-piece ${isGlyph ? "is-glyph" : (i % 2 === 0 ? "is-circle" : "")}`;
+    if (isGlyph) {
+      el.textContent = glyphs[i % glyphs.length];
+      el.style.color = palette[i % palette.length];
+    } else {
+      const sz = 5 + Math.random() * 5;
+      el.style.width = `${sz.toFixed(1)}px`;
+      el.style.height = `${(i % 3 === 0 ? sz : sz * 0.58).toFixed(1)}px`;
+      el.style.background = palette[i % palette.length];
+    }
+    el.style.left = `${(leftOffset + 18 + Math.random() * (shellWidth - 36)).toFixed(1)}px`;
+    el.style.setProperty("--cf-dx", `${((Math.random() - 0.5) * 90).toFixed(1)}px`);
+    el.style.setProperty("--cf-dy", `${(window.innerHeight * (0.58 + Math.random() * 0.34)).toFixed(0)}px`);
+    el.style.setProperty("--cf-rot", `${((Math.random() > 0.5 ? 1 : -1) * (320 + Math.random() * 340)).toFixed(0)}deg`);
+    el.style.setProperty("--cf-dur", `${(1.85 + Math.random() * 0.9).toFixed(2)}s`);
+    el.style.setProperty("--cf-delay", `${(Math.random() * 0.35).toFixed(2)}s`);
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 3100);
+  }
+}
+
 function initScrollParallax() {
   if (PREFERS_REDUCED_MOTION) return;
 
-  const lilies = Array.from(document.querySelectorAll("[data-parallax-speed]"));
+  const progressBar = document.getElementById("scrollProgressBar");
+  const parallaxItems = Array.from(document.querySelectorAll("[data-parallax-speed]"));
+  const depthCards = Array.from(document.querySelectorAll(".scroll-depth-card"));
   const heroImg = document.querySelector(".location-hero-img");
   const heroBox = document.querySelector(".location-hero");
   const polaroidFrame = document.querySelector(".contact-photo-frame");
@@ -593,13 +699,27 @@ function initScrollParallax() {
 
   const update = () => {
     const vh = window.innerHeight || 800;
-    lilies.forEach((el) => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    if (progressBar) {
+      progressBar.style.setProperty("--scroll-progress", clamp(window.scrollY / maxScroll, 0, 1).toFixed(4));
+    }
+
+    parallaxItems.forEach((el) => {
       const r = el.getBoundingClientRect();
       const s = parseFloat(el.getAttribute("data-parallax-speed") || "0");
       const raw = (r.top + r.height * 0.5 - vh * 0.5) * s;
-      el.style.setProperty("--parallax-y", `${clamp(raw, -22, 22).toFixed(1)}px`);
+      el.style.setProperty("--parallax-y", `${clamp(raw, -26, 26).toFixed(1)}px`);
       el.style.setProperty("--lily-rot", `${clamp(raw * 0.16, -5, 5).toFixed(2)}deg`);
+      el.style.setProperty("--sticker-tilt", `${clamp(raw * 0.18, -4.5, 4.5).toFixed(2)}deg`);
     });
+
+    depthCards.forEach((card) => {
+      const r = card.getBoundingClientRect();
+      const p = clamp((r.top + r.height * 0.5 - vh * 0.5) / vh, -1, 1);
+      card.style.setProperty("--sp", p.toFixed(3));
+      card.style.setProperty("--sp-abs", Math.abs(p).toFixed(3));
+    });
+
     if (heroImg && heroBox) {
       const r = heroBox.getBoundingClientRect();
       const p = clamp((r.top + r.height * 0.5 - vh * 0.5) / vh, -1, 1);
@@ -624,6 +744,78 @@ function initScrollParallax() {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
   update();
+
+  // One-shot gentle champagne confetti at milestone sections
+  if ("IntersectionObserver" in window) {
+    const milestones = ["page2-invitation", "page7-board", "page8-diary"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const seen = new Set();
+    const mObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !seen.has(entry.target.id)) {
+            seen.add(entry.target.id);
+            spawnConfettiBurst(12);
+            mObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    milestones.forEach((el) => mObs.observe(el));
+  }
+}
+
+function initInteractiveStickers() {
+  const layer = document.getElementById("stickerBubbleLayer");
+  const stickers = document.querySelectorAll(".scrap-sticker");
+  if (!stickers.length) return;
+
+  stickers.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      btn.classList.remove("is-popped");
+      void btn.offsetWidth;
+      btn.classList.add("is-popped");
+      setTimeout(() => btn.classList.remove("is-popped"), 540);
+
+      if (!layer) return;
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width * 0.5;
+      const cy = r.top + r.height * 0.5;
+
+      // Mini sparkle burst around tapped sticker
+      const glyphs = ["✦", "♥", "✧", "⋆"];
+      for (let i = 0; i < 7; i += 1) {
+        const sp = document.createElement("span");
+        sp.className = "sticker-mini-burst";
+        sp.textContent = glyphs[i % glyphs.length];
+        const ang = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.35;
+        const dist = 28 + Math.random() * 26;
+        sp.style.left = `${cx.toFixed(1)}px`;
+        sp.style.top = `${cy.toFixed(1)}px`;
+        sp.style.fontSize = `${(11 + Math.random() * 5).toFixed(0)}px`;
+        sp.style.setProperty("--bx", `${(Math.cos(ang) * dist).toFixed(1)}px`);
+        sp.style.setProperty("--by", `${(Math.sin(ang) * dist - 14).toFixed(1)}px`);
+        layer.appendChild(sp);
+        setTimeout(() => sp.remove(), 900);
+      }
+
+      // Speech bubble clamped safely within viewport
+      const msg = btn.getAttribute("data-sticker-msg") || "Hẹn gặp bạn ngày 09/01 ♥";
+      layer.querySelectorAll(".sticker-speech-bubble").forEach((old) => old.remove());
+      const bubble = document.createElement("div");
+      bubble.className = "sticker-speech-bubble";
+      bubble.textContent = msg;
+      const clampedX = Math.max(108, Math.min(window.innerWidth - 108, cx));
+      const clampedY = Math.max(58, r.top - 6);
+      bubble.style.left = `${clampedX.toFixed(1)}px`;
+      bubble.style.top = `${clampedY.toFixed(1)}px`;
+      layer.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 2400);
+    });
+  });
 }
 
 /* ---------------------------------------------------------------------
@@ -1380,11 +1572,12 @@ document.addEventListener("DOMContentLoaded", () => {
   initEditorialTypography();
 
   const music = createMusicController();
-  music.tryAutoplayOnBoot();
+  initEntryCurtain(music);
   initGoldenDustCanvas();
   initEnvelope(music);
   initCalendarDownload();
   initScrollParallax();
+  initInteractiveStickers();
   initConfirmPage();
   initWishesAndPinboard();
   initLightbox();

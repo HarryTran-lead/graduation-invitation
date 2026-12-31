@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none">
+  <defs>
+    <linearGradient id="capTop" x1="15" y1="20" x2="105" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#31447A"/>
+      <stop offset="100%" stop-color="#1E2B4F"/>
+    </linearGradient>
+    <linearGradient id="capBand" x1="30" y1="52" x2="90" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#273766"/>
+      <stop offset="100%" stop-color="#182342"/>
+    </linearGradient>
+    <linearGradient id="tassel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2D28B"/>
+      <stop offset="100%" stop-color="#C89B49"/>
+    </linearGradient>
+  </defs>
+  <!-- Die-cut white vinyl outline -->
+  <g transform="rotate(-9 60 50)">
+    <path d="M12 40 L60 19 L108 40 L92 48 L92 67 C92 75 78 82 60 82 C42 82 28 75 28 67 L28 48 Z"
+          fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M98 44 L102 68 L99 81 L107 81 L105 68 Z"
+          fill="#FFFFFF" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+    <!-- Cap band -->
+    <path d="M30 48 L90 48 L90 66 C90 73.5 76.5 79.5 60 79.5 C43.5 79.5 30 73.5 30 66 Z" fill="url(#capBand)"/>
+    <path d="M30 60 C44 68 76 68 90 60" stroke="#425894" stroke-width="1.2" opacity="0.55"/>
+    <!-- Mortarboard top diamond -->
+    <path d="M12 40 L60 19 L108 40 L60 61 Z" fill="url(#capTop)"/>
+    <path d="M22 40 L60 23.5 L98 40 L60 56.5 Z" stroke="#5368A6" stroke-width="1" opacity="0.45"/>
+    <!-- Gold tassel cord -->
+    <path d="M60 40 L98 44 L101 66" stroke="url(#tassel)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="40" r="4.2" fill="#E8C272" stroke="#B78939" stroke-width="1"/>
+    <!-- Tassel brush -->
+    <path d="M98.5 66 L103.5 66 L106.5 80 C103 82 99 82 95.5 80 Z" fill="url(#tassel)"/>
+    <rect x="97.5" y="64.5" width="7" height="3.2" rx="1.6" fill="#C99944"/>
+  </g>
+</svg>

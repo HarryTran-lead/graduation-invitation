@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <defs>
+    <linearGradient id="bowPink" x1="20" y1="20" x2="100" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6DDE1"/>
+      <stop offset="55%" stop-color="#E8B9C1"/>
+      <stop offset="100%" stop-color="#D195A0"/>
+    </linearGradient>
+    <linearGradient id="bowTail" x1="60" y1="40" x2="60" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8BAC2"/>
+      <stop offset="100%" stop-color="#C98A96"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(8 60 46)">
+    <!-- White vinyl backing -->
+    <path d="M58 34 C38 14 14 20 18 42 C21 57 40 53 54 45 L32 82 L47 77 L58 51 L62 51 L73 77 L88 82 L66 45 C80 53 99 57 102 42 C106 20 82 14 62 34 Z"
+          fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"/>
+    <!-- Tails -->
+    <path d="M54 42 L34 80 L47 74 L52 82 L60 47 Z" fill="url(#bowTail)"/>
+    <path d="M66 42 L86 80 L73 74 L68 82 L60 47 Z" fill="url(#bowTail)"/>
+    <!-- Loops -->
+    <path d="M59 38 C39 14 14 21 19 42 C23 56 42 52 59 42 Z" fill="url(#bowPink)"/>
+    <path d="M61 38 C81 14 106 21 101 42 C97 56 78 52 61 42 Z" fill="url(#bowPink)"/>
+    <path d="M52 38 C40 28 28 31 28 39" stroke="#FFF7F8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M68 38 C80 28 92 31 92 39" stroke="#FFF7F8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+    <!-- Knot -->
+    <rect x="52" y="31" width="16" height="17" rx="6" fill="#D59AA5" stroke="#F8E6E9" stroke-width="1.2"/>
+  </g>
+</svg>
