@@ -40,10 +40,9 @@
     <!-- Fixed flying-envelope overlay layer for wish fold-and-fly choreography -->
     <div class="flying-letter-layer" id="flyingLetterLayer" aria-hidden="true"></div>
 
-    <!-- Scroll shimmer progress bar, champagne confetti & sticker speech bubble layers -->
+    <!-- Scroll shimmer progress bar & delicate champagne mote layer -->
     <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"><span></span></div>
     <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
-    <div class="sticker-bubble-layer" id="stickerBubbleLayer" aria-hidden="true"></div>
 
     <!-- Floating background music toggle (Hampstead — Ariana Grande) -->
     <button
@@ -94,14 +93,6 @@
         <img src="./assets/03_2.5d_elements_png_and_svg/sparkle_star_4point.svg" alt="" class="sparkle-star s6" aria-hidden="true" />
         <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="cover-bokeh b1" aria-hidden="true" />
         <img src="./assets/03_2.5d_elements_png_and_svg/bokeh_glow_orb.png" alt="" class="cover-bokeh b2" aria-hidden="true" />
-
-        <!-- Interactive graduation stickers (Page 1) -->
-        <button type="button" class="scrap-sticker st-p1-cap" data-parallax-speed="-0.12" data-sticker-msg="Tốt nghiệp rồi nè 🎓" aria-label="Sticker mũ tốt nghiệp">
-          <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_grad_cap.svg" alt="" draggable="false" />
-        </button>
-        <button type="button" class="scrap-sticker st-p1-bow" data-parallax-speed="0.1" data-sticker-msg="Mở phong bì ra xem nhé ✨" aria-label="Sticker nơ hồng">
-          <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_bow_ribbon.svg" alt="" draggable="false" />
-        </button>
 
         <header class="cover-header">
           <h1 class="cover-script" data-fx="ink">Graduation</h1>
@@ -245,7 +236,7 @@
         <span class="washi-bridge washi-blush washi-p12-right" data-parallax-speed="0.09"></span>
 
         <!-- Tilted torn cotton note slip bridging both pages -->
-        <span class="rip-note-bridge" data-parallax-speed="-0.05">✦ mở nhẹ lời mời • 09.01.2027 ✦</span>
+        <span class="rip-note-bridge" data-parallax-speed="-0.05">09 · January · 2027</span>
 
         <!-- Scroll-drawn champagne-gold calligraphy thread from Page 1 envelope to Page 2 binder clip -->
         <svg class="scroll-thread-svg" viewBox="0 0 390 174" preserveAspectRatio="none">
@@ -287,13 +278,10 @@
            ========================================================= -->
       <section class="page page-invitation reveal-section" id="page2-invitation" aria-label="Thiệp mời chính">
         <article class="ivory-paper-card scroll-depth-card" id="mainInvitationCard">
-          <!-- Face sticker (smile cloud) & diploma scroll sticker -->
-          <button type="button" class="scrap-sticker st-p2-face" data-parallax-speed="-0.14" data-sticker-msg="Hẹn gặp ở HUB nhé! ♥" aria-label="Sticker nụ cười Hồ Quỳnh Hương">
-            <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_face_smile_cloud.png" alt="Hồ Quỳnh Hương mỉm cười" draggable="false" />
-          </button>
-          <button type="button" class="scrap-sticker st-p2-diploma" data-parallax-speed="0.11" data-sticker-msg="09/01/2027 — Nhớ lưu lịch nha 📅" aria-label="Sticker bằng tốt nghiệp">
-            <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_diploma_ribbon.svg" alt="" draggable="false" />
-          </button>
+          <!-- Full-body editorial cutout: golden-hour champagne gown -->
+          <figure class="editorial-cutout cutout-p2" data-parallax-speed="-0.09" aria-hidden="true">
+            <img src="./assets/03_2.5d_elements_png_and_svg/cutouts/cutout_01_golden_gown.png" alt="" draggable="false" />
+          </figure>
           <img
             src="./assets/03_2.5d_elements_png_and_svg/binder_clip_antique_bronze_25d.png"
             alt=""
@@ -371,7 +359,7 @@
           </svg>
         </div>
         <span class="washi-bridge washi-sage washi-p23" aria-hidden="true"></span>
-        <div class="torn-collage-strip" aria-hidden="true">✦ 09.01.2027 • Save the moment ✦</div>
+        <div class="torn-collage-strip" aria-hidden="true">Save the Moment · HUB</div>
 
         <div class="location-hero">
           <img
@@ -395,13 +383,14 @@
 
         <div class="location-body">
           <div class="scallop-landscape-card scroll-depth-card">
-            <!-- Stamp & I love HUB stickers -->
-            <button type="button" class="scrap-sticker st-p3-stamp" data-parallax-speed="-0.11" data-sticker-msg="HUB — 56 Hoàng Diệu 2 📍" aria-label="Sticker tem kỷ niệm 2027">
-              <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_stamp_2027.svg" alt="" draggable="false" />
-            </button>
-            <button type="button" class="scrap-sticker st-p3-hub" data-parallax-speed="0.1" data-sticker-msg="I ♥ HUB — Kỷ niệm thanh xuân" aria-label="Sticker I love HUB">
-              <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_hub_heart.svg" alt="" draggable="false" />
-            </button>
+            <!-- Subtle embossed ink postmark watermark -->
+            <img
+              src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_stamp_2027.svg"
+              alt=""
+              class="editorial-postmark"
+              aria-hidden="true"
+              draggable="false"
+            />
             <!-- ONLY 1 lily blossom at top-left corner -->
             <img
               src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_single_25d.png"
@@ -472,13 +461,10 @@
         <span class="washi-bridge washi-blush washi-p34" aria-hidden="true"></span>
 
         <div class="scallop-portrait-card scroll-depth-card">
-          <!-- Face sticker (sunlit heart) & bow sticker -->
-          <button type="button" class="scrap-sticker st-p4-face" data-parallax-speed="-0.15" data-sticker-msg="Gọi Hương khi tới nha 📞" aria-label="Sticker trái tim Hồ Quỳnh Hương">
-            <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_face_sunlit_heart.png" alt="Hồ Quỳnh Hương dưới nắng" draggable="false" />
-          </button>
-          <button type="button" class="scrap-sticker st-p4-bow" data-parallax-speed="0.09" data-sticker-msg="Chụp thật nhiều hình cùng nhau nhé 💕" aria-label="Sticker nơ ribbon">
-            <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_bow_ribbon.svg" alt="" draggable="false" />
-          </button>
+          <!-- Full-body editorial cutout: holding Bachelor diploma -->
+          <figure class="editorial-cutout cutout-p4" data-parallax-speed="-0.09" aria-hidden="true">
+            <img src="./assets/03_2.5d_elements_png_and_svg/cutouts/cutout_02_corridor_diploma.png" alt="" draggable="false" />
+          </figure>
           <img
             src="./assets/03_2.5d_elements_png_and_svg/frame_scalloped_sage_portrait.svg"
             alt=""
@@ -553,16 +539,9 @@
           </svg>
         </div>
         <span class="washi-bridge washi-sage washi-p45" aria-hidden="true"></span>
-        <div class="torn-collage-strip strip-rsvp" aria-hidden="true">✦ RSVP • Hẹn gặp bạn tại HUB ✦</div>
+        <div class="torn-collage-strip strip-rsvp" aria-hidden="true">R.S.V.P · Confirmation</div>
 
         <div class="editorial-form-card scroll-depth-card">
-          <!-- Face sticker (corridor polaroid) & graduation cap sticker -->
-          <button type="button" class="scrap-sticker st-p5-face" data-parallax-speed="-0.13" data-sticker-msg="Nhớ đi chung vui nha! ✨" aria-label="Sticker ảnh Polaroid Hồ Quỳnh Hương">
-            <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_face_corridor_polaroid.png" alt="Ảnh Polaroid Hồ Quỳnh Hương" draggable="false" />
-          </button>
-          <button type="button" class="scrap-sticker st-p5-cap" data-parallax-speed="0.1" data-sticker-msg="Hương chờ bạn đó 🎓" aria-label="Sticker mũ cử nhân">
-            <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_grad_cap.svg" alt="" draggable="false" />
-          </button>
           <img
             src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_mini_25d.png"
             alt=""
@@ -651,9 +630,6 @@
         <span class="washi-bridge washi-blush washi-p56" aria-hidden="true"></span>
 
         <div class="wishes-letter-card scroll-depth-card">
-          <button type="button" class="scrap-sticker st-p6-diploma" data-parallax-speed="0.1" data-sticker-msg="Viết vài dòng bí mật cho Hương nha 💌" aria-label="Sticker bằng tốt nghiệp">
-            <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_diploma_ribbon.svg" alt="" draggable="false" />
-          </button>
           <img
             src="./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png"
             alt=""
@@ -737,7 +713,7 @@
             <path d="M0,29 L18,35 L37,25 L55,33 L74,22 L93,31 L112,24 L131,34 L149,23 L169,32 L188,22 L207,33 L226,23 L245,32 L264,22 L283,31 L302,24 L321,34 L340,23 L358,32 L377,22 L391,30 L400,27 L400,48 L0,48 Z" fill="#F1DFDD"/>
           </svg>
         </div>
-        <div class="torn-collage-strip strip-board" aria-hidden="true">↓ thư niêm phong sẽ bay xuống bảng bên dưới ↓</div>
+        <div class="torn-collage-strip strip-board" aria-hidden="true">Sealed with Love · Memory Board</div>
 
         <div class="board-header">
           <p class="form-eyebrow" data-fx="words">MEMORY PINBOARD</p>
@@ -747,15 +723,15 @@
           </p>
           <div class="board-status-row">
             <span class="board-count-pill" id="boardCountPill">0 lá thư đã ghim</span>
-            <span class="board-lock-badge" id="boardLockBadge">🔒 Đã niêm phong riêng tư</span>
+            <span class="board-lock-badge" id="boardLockBadge">Đã niêm phong riêng tư</span>
           </div>
         </div>
 
         <div class="memory-pinboard-frame scroll-depth-card" id="memoryPinboardFrame">
-          <!-- Face sticker (vintage golden-hour stamp) -->
-          <button type="button" class="scrap-sticker st-p7-face" data-parallax-speed="-0.12" data-sticker-msg="Hương sẽ mở đọc hết từng lá thư 💌" aria-label="Sticker tem ảnh Hồ Quỳnh Hương">
-            <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_face_golden_stamp.png" alt="Tem ảnh Hồ Quỳnh Hương" draggable="false" />
-          </button>
+          <!-- Full-body editorial cutout: graceful turning portrait -->
+          <figure class="editorial-cutout cutout-p7" data-parallax-speed="-0.08" aria-hidden="true">
+            <img src="./assets/03_2.5d_elements_png_and_svg/cutouts/cutout_03_corridor_turn.png" alt="" draggable="false" />
+          </figure>
           <img
             src="./assets/03_2.5d_elements_png_and_svg/binder_clip_antique_bronze_25d.png"
             alt=""
@@ -787,8 +763,8 @@
         </div>
 
         <div class="board-actions">
-          <a href="#page6-wishes" class="ghost-pill-btn board-write-btn">✍️ Viết thêm thư</a>
-          <button type="button" class="owner-unlock-btn" id="ownerUnlockBtn">🔑 Chủ thiệp đọc thư</button>
+          <a href="#page6-wishes" class="ghost-pill-btn board-write-btn">Viết thêm thư</a>
+          <button type="button" class="owner-unlock-btn" id="ownerUnlockBtn">Mở niêm phong · Chủ thiệp</button>
         </div>
       </section>
 
@@ -816,9 +792,6 @@
         </div>
 
         <div class="diary-masthead">
-          <button type="button" class="scrap-sticker st-p8-camera" data-parallax-speed="-0.11" data-sticker-msg="Say cheese! Chạm ảnh để xem full 11 tấm 📸" aria-label="Sticker máy ảnh">
-            <img src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_camera.svg" alt="" draggable="false" />
-          </button>
           <h2 class="diary-display" data-fx="words">PHOTO DIARY</h2>
           <p class="diary-script" data-config="graduateName" data-fx="ink">Hồ Quỳnh Hương</p>
           <p class="diary-sub" data-config="universityEn" data-fx="words">HO CHI MINH UNIVERSITY OF BANKING</p>
@@ -904,34 +877,26 @@
   </div>
 
   <!-- =========================================================
-       INSTANT-MUSIC WAX-SEAL WELCOME CURTAIN (iOS / ZALO SAFE)
+       INSTANT-MUSIC HERITAGE WAX-SEAL WELCOME CURTAIN
        ========================================================= -->
   <div class="entry-curtain" id="entryCurtain" role="dialog" aria-modal="true" aria-label="Mở thiệp và bật nhạc nền" hidden>
     <div class="entry-curtain-inner">
-      <div class="entry-avatar-wrap">
-        <img
-          src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_face_smile_cloud.png"
-          alt="Hồ Quỳnh Hương"
-          class="entry-face-sticker"
-        />
-        <img
-          src="./assets/03_2.5d_elements_png_and_svg/stickers/sticker_grad_cap.svg"
-          alt=""
-          class="entry-cap-sticker"
-          aria-hidden="true"
-        />
+      <div class="entry-monogram-crest" aria-hidden="true">
+        <span class="entry-crest-ring"></span>
+        <img src="./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png" alt="" class="entry-crest-seal" />
+        <span class="entry-crest-initials">H · Q · H</span>
       </div>
       <p class="entry-eyebrow">GRADUATION INVITATION</p>
       <p class="entry-guest-line" id="entryGuestLine">Thân mời bạn đến chung vui</p>
       <h2 class="entry-script-title">Hồ Quỳnh Hương</h2>
-      <p class="entry-date-line">09 . 01 . 2027 • ĐH Ngân hàng TP.HCM</p>
+      <p class="entry-date-line">09 · 01 · 2027 — ĐH Ngân hàng TP.HCM</p>
 
       <button type="button" class="entry-open-btn" id="entryOpenBtn">
         <span class="entry-btn-seal" aria-hidden="true">
           <img src="./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png" alt="" />
         </span>
         <span class="entry-btn-copy">
-          <strong>♪ Chạm mở thiệp &amp; Bật nhạc</strong>
+          <strong>Mở thiệp &amp; Bật nhạc nền</strong>
           <small>Hampstead — Ariana Grande</small>
         </span>
       </button>

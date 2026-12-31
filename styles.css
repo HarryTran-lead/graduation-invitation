@@ -2260,27 +2260,43 @@ button { font-family: inherit; color: inherit; }
   text-align: center;
 }
 
-.entry-avatar-wrap {
+.entry-monogram-crest {
   position: relative;
-  width: 120px;
-  height: 116px;
+  width: 98px;
+  height: 112px;
   margin: 0 auto 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
 }
-.entry-face-sticker {
-  width: 116px;
-  height: 116px;
-  object-fit: contain;
-  animation: stickerBob 4.2s ease-in-out infinite;
-  filter: drop-shadow(0 12px 20px rgba(74, 60, 56, 0.18));
-}
-.entry-cap-sticker {
+.entry-crest-ring {
   position: absolute;
-  top: -12px;
-  right: -18px;
-  width: 56px;
-  transform: rotate(10deg);
-  animation: stickerBob 3.6s ease-in-out infinite reverse;
-  filter: drop-shadow(0 6px 12px rgba(35, 50, 91, 0.22));
+  top: 0;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1px solid rgba(183, 150, 98, 0.58);
+  outline: 1px solid rgba(183, 150, 98, 0.28);
+  outline-offset: 5px;
+  background: radial-gradient(circle, rgba(255, 253, 249, 0.9) 0%, rgba(247, 236, 232, 0.6) 100%);
+}
+.entry-crest-seal {
+  position: relative;
+  top: 15px;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(74, 60, 56, 0.2));
+}
+.entry-crest-initials {
+  position: relative;
+  top: 38px;
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--text-rose);
 }
 
 .entry-eyebrow {
@@ -2483,18 +2499,18 @@ button { font-family: inherit; color: inherit; }
 }
 .washi-sage {
   background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 8px),
-    rgba(176, 192, 164, 0.72);
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 4px, transparent 4px 8px),
+    rgba(168, 178, 158, 0.56);
 }
 .washi-blush {
   background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 8px),
-    rgba(232, 189, 197, 0.74);
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 4px, transparent 4px 8px),
+    rgba(216, 186, 186, 0.58);
 }
 .washi-cream {
   background:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.2) 0 4px, transparent 4px 8px),
-    rgba(229, 214, 196, 0.76);
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 4px, transparent 4px 8px),
+    rgba(220, 206, 186, 0.62);
 }
 
 .washi-p12-left { top: 24px; left: 26px; width: 62px; transform: rotate(-15deg) translate3d(0, var(--parallax-y, 0px), 0); }
@@ -2574,107 +2590,46 @@ button { font-family: inherit; color: inherit; }
   transform: perspective(1000px) translate3d(0, calc(var(--sp, 0) * -12px), 0) rotateX(calc(var(--sp, 0) * 3.4deg)) scale(calc(1 - var(--sp-abs, 0) * 0.02));
 }
 
-/* Interactive Die-Cut Face & Graduation Stickers */
-.scrap-sticker {
+/* Classic Luxury Full-Body Editorial Cutouts (No White Sticker Border) */
+.editorial-cutout {
   position: absolute;
+  margin: 0;
+  pointer-events: none;
   z-index: 12;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
   opacity: 0;
-  transform: translate3d(0, calc(24px + var(--parallax-y, 0px)), 0) rotate(calc(var(--s-rot, 0deg) - 14deg)) scale(0.42);
+  transform: translate3d(0, calc(26px + var(--parallax-y, 0px)), 0) scale(0.95);
   transition:
-    opacity 0.6s ease var(--s-delay, 0.28s),
-    transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--s-delay, 0.28s);
+    opacity 1.15s var(--ease-editorial) 0.32s,
+    transform 1.25s var(--ease-editorial) 0.32s;
 }
-.reveal-section.in-view .scrap-sticker {
+.reveal-section.in-view .editorial-cutout {
   opacity: 1;
-  transform: translate3d(0, var(--parallax-y, 0px), 0) rotate(calc(var(--s-rot, 0deg) + var(--sticker-tilt, 0deg))) scale(1);
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1);
 }
-.scrap-sticker img {
+.editorial-cutout img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 8px 14px rgba(74, 60, 56, 0.2));
-  animation: stickerBob var(--s-bob, 4.4s) ease-in-out var(--s-delay, 0s) infinite;
-}
-.scrap-sticker.is-popped img {
-  animation: stickerJellyPop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@keyframes stickerBob {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-3.5px) rotate(1.8deg); }
-}
-@keyframes stickerJellyPop {
-  0% { transform: scale(1) rotate(0deg); }
-  30% { transform: scale(1.24, 0.84) rotate(-6deg); }
-  62% { transform: scale(0.92, 1.12) rotate(5deg); }
-  100% { transform: scale(1) rotate(0deg); }
+  filter: drop-shadow(0 14px 22px rgba(58, 42, 36, 0.26));
 }
 
-/* Careful Sticker Coordinates — Frame Edges, Zero Text Overlap */
-.st-p1-cap { top: 44px; left: 16px; width: 62px; --s-rot: -10deg; --s-delay: 0.22s; --s-bob: 4.1s; }
-.st-p1-bow { bottom: 68px; right: 16px; width: 56px; --s-rot: 10deg; --s-delay: 0.42s; --s-bob: 4.8s; }
+.cutout-p2 { width: 76px; right: -32px; bottom: -18px; }
+.cutout-p4 { width: 78px; right: -18px; bottom: -64px; }
+.cutout-p7 { width: 82px; right: -16px; bottom: -14px; }
 
-.st-p2-face { top: -32px; right: -16px; width: 82px; --s-rot: 9deg; --s-delay: 0.34s; --s-bob: 4.2s; }
-.st-p2-diploma { bottom: -18px; left: -14px; width: 66px; --s-rot: -12deg; --s-delay: 0.52s; --s-bob: 4.9s; }
-
-.st-p3-stamp { top: -28px; right: -8px; width: 68px; --s-rot: 11deg; --s-delay: 0.3s; --s-bob: 5.2s; }
-.st-p3-hub { bottom: -22px; left: -6px; width: 76px; --s-rot: -7deg; --s-delay: 0.48s; --s-bob: 4.5s; }
-
-.st-p4-face { top: -34px; right: -12px; width: 84px; --s-rot: 8deg; --s-delay: 0.32s; --s-bob: 4s; }
-.st-p4-bow { bottom: -18px; right: -8px; width: 58px; --s-rot: -9deg; --s-delay: 0.5s; --s-bob: 4.7s; }
-
-.st-p5-face { top: -38px; left: -14px; width: 76px; --s-rot: -9deg; --s-delay: 0.32s; --s-bob: 4.4s; }
-.st-p5-cap { bottom: -20px; left: -12px; width: 58px; --s-rot: -8deg; --s-delay: 0.48s; --s-bob: 4.1s; }
-
-.st-p6-diploma { bottom: -20px; right: -12px; width: 62px; --s-rot: 12deg; --s-delay: 0.36s; --s-bob: 4.6s; }
-
-.st-p7-face { top: -22px; right: -12px; width: 68px; --s-rot: 8deg; --s-delay: 0.34s; --s-bob: 4.3s; }
+/* Subtle Embossed Postmark Watermark (Page 3 Location Guide) */
+.editorial-postmark {
+  position: absolute;
+  top: -18px;
+  right: -10px;
+  width: 64px;
+  opacity: 0.72;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 6;
+}
 
 .diary-masthead { position: relative; }
-.st-p8-camera { top: 44px; right: -6px; width: 52px; --s-rot: 11deg; --s-delay: 0.35s; --s-bob: 4.5s; }
-
-/* Speech Bubble on Sticker Tap */
-.sticker-speech-bubble {
-  position: fixed;
-  max-width: 210px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(255, 253, 249, 0.96);
-  border: 1px solid rgba(216, 182, 118, 0.65);
-  color: var(--text-rose);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-align: center;
-  white-space: nowrap;
-  box-shadow: 0 10px 24px rgba(74, 60, 56, 0.22);
-  transform: translate(-50%, -100%) scale(0.7);
-  opacity: 0;
-  animation: bubblePopFade 2.35s var(--ease-editorial) forwards;
-}
-@keyframes bubblePopFade {
-  0% { opacity: 0; transform: translate(-50%, -84%) scale(0.65); }
-  12% { opacity: 1; transform: translate(-50%, -108%) scale(1.04); }
-  20% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
-  82% { opacity: 1; transform: translate(-50%, -102%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -120%) scale(0.9); }
-}
-
-.sticker-mini-burst {
-  position: fixed;
-  color: #D8A955;
-  text-shadow: 0 0 8px rgba(255, 224, 152, 0.85);
-  transform: translate(-50%, -50%);
-  animation: miniBurstFly 0.85s var(--ease-editorial) forwards;
-}
-@keyframes miniBurstFly {
-  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -36px))) scale(1.1); }
-}
 
 /* =====================================================================
    ACCESSIBILITY: REDUCED MOTION
@@ -2685,7 +2640,7 @@ button { font-family: inherit; color: inherit; }
   .fx-word { opacity: 1; transform: none; filter: none; }
   [data-fx="ink"] { opacity: 1; -webkit-mask-image: none; mask-image: none; }
   .ivory-paper-card, .editorial-form-card, .wishes-letter-card, .memory-pinboard-frame, .scroll-depth-card { opacity: 1; transform: none; }
-  .scrap-sticker { opacity: 1; transform: rotate(var(--s-rot, 0deg)); }
+  .editorial-cutout { opacity: 1; transform: none; }
   .p1-p2-rip-seam { --rip-open: 0.5; }
   .scroll-thread-path { stroke-dashoffset: 0 !important; }
   .diary-photo-btn { clip-path: inset(0 0 0 0); }

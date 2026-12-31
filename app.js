@@ -651,32 +651,33 @@ function spawnConfettiBurst(count = 14) {
   if (PREFERS_REDUCED_MOTION) return;
   const layer = document.getElementById("confettiLayer");
   if (!layer) return;
-  const palette = ["#D8B676", "#EBC7CD", "#C4CFBC", "#8E5663", "#FFF6E6"];
-  const glyphs = ["✦", "♥", "✧"];
+  const palette = ["#D8B676", "#EFE2CE", "#C9A875", "#FFF8EC"];
+  const glyphs = ["✦", "✧"];
   const shellWidth = Math.min(window.innerWidth, 460);
   const leftOffset = Math.max(0, (window.innerWidth - shellWidth) * 0.5);
 
   for (let i = 0; i < count; i += 1) {
     const el = document.createElement("span");
-    const isGlyph = i % 4 === 0;
-    el.className = `confetti-piece ${isGlyph ? "is-glyph" : (i % 2 === 0 ? "is-circle" : "")}`;
+    const isGlyph = i % 3 === 0;
+    el.className = `confetti-piece ${isGlyph ? "is-glyph" : "is-circle"}`;
     if (isGlyph) {
       el.textContent = glyphs[i % glyphs.length];
       el.style.color = palette[i % palette.length];
+      el.style.fontSize = `${(9 + Math.random() * 4).toFixed(0)}px`;
     } else {
-      const sz = 5 + Math.random() * 5;
+      const sz = 3.5 + Math.random() * 3.5;
       el.style.width = `${sz.toFixed(1)}px`;
-      el.style.height = `${(i % 3 === 0 ? sz : sz * 0.58).toFixed(1)}px`;
+      el.style.height = `${sz.toFixed(1)}px`;
       el.style.background = palette[i % palette.length];
     }
     el.style.left = `${(leftOffset + 18 + Math.random() * (shellWidth - 36)).toFixed(1)}px`;
-    el.style.setProperty("--cf-dx", `${((Math.random() - 0.5) * 90).toFixed(1)}px`);
-    el.style.setProperty("--cf-dy", `${(window.innerHeight * (0.58 + Math.random() * 0.34)).toFixed(0)}px`);
-    el.style.setProperty("--cf-rot", `${((Math.random() > 0.5 ? 1 : -1) * (320 + Math.random() * 340)).toFixed(0)}deg`);
-    el.style.setProperty("--cf-dur", `${(1.85 + Math.random() * 0.9).toFixed(2)}s`);
+    el.style.setProperty("--cf-dx", `${((Math.random() - 0.5) * 76).toFixed(1)}px`);
+    el.style.setProperty("--cf-dy", `${(window.innerHeight * (0.55 + Math.random() * 0.35)).toFixed(0)}px`);
+    el.style.setProperty("--cf-rot", `${((Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 240)).toFixed(0)}deg`);
+    el.style.setProperty("--cf-dur", `${(2.0 + Math.random() * 0.9).toFixed(2)}s`);
     el.style.setProperty("--cf-delay", `${(Math.random() * 0.35).toFixed(2)}s`);
     layer.appendChild(el);
-    setTimeout(() => el.remove(), 3100);
+    setTimeout(() => el.remove(), 3200);
   }
 }
 
@@ -815,57 +816,6 @@ function initScrollParallax() {
     );
     milestones.forEach((el) => mObs.observe(el));
   }
-}
-
-function initInteractiveStickers() {
-  const layer = document.getElementById("stickerBubbleLayer");
-  const stickers = document.querySelectorAll(".scrap-sticker");
-  if (!stickers.length) return;
-
-  stickers.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      btn.classList.remove("is-popped");
-      void btn.offsetWidth;
-      btn.classList.add("is-popped");
-      setTimeout(() => btn.classList.remove("is-popped"), 540);
-
-      if (!layer) return;
-      const r = btn.getBoundingClientRect();
-      const cx = r.left + r.width * 0.5;
-      const cy = r.top + r.height * 0.5;
-
-      // Mini sparkle burst around tapped sticker
-      const glyphs = ["✦", "♥", "✧", "⋆"];
-      for (let i = 0; i < 7; i += 1) {
-        const sp = document.createElement("span");
-        sp.className = "sticker-mini-burst";
-        sp.textContent = glyphs[i % glyphs.length];
-        const ang = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.35;
-        const dist = 28 + Math.random() * 26;
-        sp.style.left = `${cx.toFixed(1)}px`;
-        sp.style.top = `${cy.toFixed(1)}px`;
-        sp.style.fontSize = `${(11 + Math.random() * 5).toFixed(0)}px`;
-        sp.style.setProperty("--bx", `${(Math.cos(ang) * dist).toFixed(1)}px`);
-        sp.style.setProperty("--by", `${(Math.sin(ang) * dist - 14).toFixed(1)}px`);
-        layer.appendChild(sp);
-        setTimeout(() => sp.remove(), 900);
-      }
-
-      // Speech bubble clamped safely within viewport
-      const msg = btn.getAttribute("data-sticker-msg") || "Hẹn gặp bạn ngày 09/01 ♥";
-      layer.querySelectorAll(".sticker-speech-bubble").forEach((old) => old.remove());
-      const bubble = document.createElement("div");
-      bubble.className = "sticker-speech-bubble";
-      bubble.textContent = msg;
-      const clampedX = Math.max(108, Math.min(window.innerWidth - 108, cx));
-      const clampedY = Math.max(58, r.top - 6);
-      bubble.style.left = `${clampedX.toFixed(1)}px`;
-      bubble.style.top = `${clampedY.toFixed(1)}px`;
-      layer.appendChild(bubble);
-      setTimeout(() => bubble.remove(), 2400);
-    });
-  });
 }
 
 /* ---------------------------------------------------------------------
@@ -1188,11 +1138,11 @@ function initWishesAndPinboard() {
     if (boardCountPill) boardCountPill.textContent = `${items.length} lá thư đã ghim`;
     if (boardLockBadge) {
       boardLockBadge.textContent = unlocked
-        ? "🔓 Chế độ chủ thiệp (đã mở niêm phong)"
-        : "🔒 Đã niêm phong riêng tư";
+        ? "Chế độ chủ thiệp · Đã mở niêm phong"
+        : "Đã niêm phong riêng tư";
     }
     if (ownerUnlockBtn) {
-      ownerUnlockBtn.textContent = unlocked ? "🔒 Khóa lại bảng thư" : "🔑 Chủ thiệp đọc thư";
+      ownerUnlockBtn.textContent = unlocked ? "Khóa lại bảng thư" : "Mở niêm phong · Chủ thiệp";
     }
     pinboardFrame?.classList.toggle("is-unlocked", unlocked);
     if (pinboardEmpty) pinboardEmpty.hidden = items.length > 0;
@@ -1223,7 +1173,7 @@ function initWishesAndPinboard() {
 
       const statusEl = document.createElement("span");
       statusEl.className = "pinned-env-status";
-      statusEl.textContent = unlocked ? "💌 Chạm để đọc" : "🔒 Đã niêm phong";
+      statusEl.textContent = unlocked ? "Chạm để đọc" : "Đã niêm phong";
 
       btn.append(pinEl, sealImg, senderEl, statusEl);
       btn.addEventListener("click", () => handleCardTap(item.id, btn));
@@ -1627,7 +1577,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initEnvelope(music);
   initCalendarDownload();
   initScrollParallax();
-  initInteractiveStickers();
   initConfirmPage();
   initWishesAndPinboard();
   initLightbox();
