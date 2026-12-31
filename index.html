@@ -542,6 +542,11 @@
         <div class="torn-collage-strip strip-rsvp" aria-hidden="true">R.S.V.P · Confirmation</div>
 
         <div class="editorial-form-card scroll-depth-card">
+          <div class="letter-watermark" aria-hidden="true">H·Q·H</div>
+          <svg class="heritage-corners" viewBox="0 0 360 520" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2,24 L2,2 L24,2 M336,2 L358,2 L358,24 M2,496 L2,518 L24,518 M336,518 L358,518 L358,496" stroke="#C5A777" stroke-width="1.2" fill="none" opacity="0.82"/>
+            <path d="M8,16 L8,8 L16,8 M344,8 L352,8 L352,16 M8,504 L8,512 L16,512 M344,512 L352,512 L352,504" stroke="#8E5663" stroke-width="0.7" fill="none" opacity="0.45"/>
+          </svg>
           <img
             src="./assets/03_2.5d_elements_png_and_svg/lily_blossom_mini_25d.png"
             alt=""
@@ -550,14 +555,15 @@
             aria-hidden="true"
           />
 
-          <p class="form-eyebrow" data-fx="words">CONFIRM ATTENDANCE</p>
+          <p class="form-eyebrow" data-fx="words">R · S · V · P</p>
           <h2 class="form-script-title" data-fx="ink">Sự hiện diện của bạn</h2>
+          <div class="heritage-divider" aria-hidden="true"><span></span><i>◆</i><span></span></div>
           <p class="form-poetic-intro" data-fx="words">
             Hương rất mong được đón tiếp và chụp cùng bạn một tấm hình kỷ niệm thật đẹp trong ngày lễ tốt nghiệp 09.01.2027.
           </p>
 
           <form id="confirmForm" novalidate>
-            <label class="field-label" for="confirmName">Tên của bạn</label>
+            <label class="field-label" for="confirmName">Danh xưng / Tên của bạn</label>
             <input
               type="text"
               id="confirmName"
@@ -567,22 +573,22 @@
               required
             />
 
-            <span class="field-label">Bạn có tham dự được không?</span>
+            <span class="field-label">Xác nhận tham dự</span>
             <div class="attendance-grid">
               <label class="choice-card">
                 <input type="radio" name="attendance" value="yes" checked />
-                <strong>Mình sẽ đến chung vui!</strong>
-                <small>Hẹn gặp Hương ngày 09/01</small>
+                <strong>Trân trọng tham dự</strong>
+                <small>Hẹn gặp ngày 09/01</small>
               </label>
               <label class="choice-card">
                 <input type="radio" name="attendance" value="no" />
-                <strong>Tiếc quá mình bận rồi</strong>
-                <small>Mình gửi lời chúc từ xa</small>
+                <strong>Tiếc là chưa thể đến</strong>
+                <small>Gửi lời chúc từ xa</small>
               </label>
             </div>
 
             <div id="confirmCountWrap">
-              <span class="field-label">Số người đi cùng</span>
+              <span class="field-label">Số khách tham dự</span>
               <div class="count-pills" role="radiogroup" aria-label="Số người đi cùng">
                 <label class="count-pill"><input type="radio" name="guestCount" value="1" checked /><span>1 người</span></label>
                 <label class="count-pill"><input type="radio" name="guestCount" value="2" /><span>2 người</span></label>
@@ -590,7 +596,7 @@
               </div>
             </div>
 
-            <label class="field-label" for="confirmNote">SĐT hoặc khung giờ bạn ghé (tuỳ chọn)</label>
+            <label class="field-label" for="confirmNote">Lời nhắn hoặc khung giờ ghé (tuỳ chọn)</label>
             <input
               type="text"
               id="confirmNote"
@@ -630,6 +636,12 @@
         <span class="washi-bridge washi-blush washi-p56" aria-hidden="true"></span>
 
         <div class="wishes-letter-card scroll-depth-card">
+          <div class="letter-watermark" aria-hidden="true">H·Q·H</div>
+          <svg class="heritage-corners" viewBox="0 0 360 520" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2,24 L2,2 L24,2 M336,2 L358,2 L358,24 M2,496 L2,518 L24,518 M336,518 L358,518 L358,496" stroke="#C5A777" stroke-width="1.2" fill="none" opacity="0.82"/>
+            <path d="M8,16 L8,8 L16,8 M344,8 L352,8 L352,16 M8,504 L8,512 L16,512 M344,512 L352,512 L352,504" stroke="#8E5663" stroke-width="0.7" fill="none" opacity="0.45"/>
+          </svg>
+          <div class="seal-crest-rule" aria-hidden="true"><span></span><span></span></div>
           <img
             src="./assets/03_2.5d_elements_png_and_svg/wax_seal_champagne_lily_25d.png"
             alt=""
@@ -639,12 +651,13 @@
 
           <p class="form-eyebrow" data-fx="words">GRADUATION GUESTBOOK</p>
           <h2 class="form-script-title" data-fx="ink">Gửi lời chúc</h2>
+          <div class="heritage-divider" aria-hidden="true"><span></span><i>◆</i><span></span></div>
           <p class="form-poetic-intro" data-fx="words">
             Mỗi lời chúc sẽ được gấp gọn, niêm phong riêng tư và ghim xuống bảng lưu bút bên dưới dành riêng cho Hương.
           </p>
 
           <form id="wishForm" novalidate>
-            <label class="field-label" for="wishSenderName">Tên người gửi</label>
+            <label class="field-label" for="wishSenderName">Người gửi thư</label>
             <input
               type="text"
               id="wishSenderName"
@@ -654,14 +667,15 @@
               required
             />
 
-            <span class="field-label">Gợi ý nhanh (chạm để chèn)</span>
+            <span class="field-label">Gợi ý lời chúc</span>
             <div class="wish-chips">
               <button type="button" class="wish-chip" data-wish="Chúc Quỳnh Hương luôn rạng rỡ, tự tin và thành công rực rỡ trên chặng đường mới!">Rạng rỡ thành công</button>
               <button type="button" class="wish-chip" data-wish="Mừng ngày tốt nghiệp thật nhiều niềm vui, hoa đẹp và kỷ niệm đáng nhớ nhé!">Nhiều hoa &amp; niềm vui</button>
               <button type="button" class="wish-chip" data-wish="Tốt nghiệp rồi, chúc Hương công việc hanh thông và mãi hạnh phúc như nụ cười hôm nay!">Hanh thông hạnh phúc</button>
             </div>
 
-            <label class="field-label" for="wishMessage">Lời chúc gửi tới Quỳnh Hương</label>
+            <p class="letter-salutation">Thân gửi Hồ Quỳnh Hương,</p>
+            <label class="field-label" for="wishMessage">Nội dung lá thư</label>
             <textarea
               id="wishMessage"
               name="wishMessage"
@@ -674,7 +688,7 @@
             <p class="form-error" id="wishError" role="alert"></p>
 
             <button type="submit" class="editorial-submit-btn wish-submit-btn" id="wishSubmitBtn">
-              Niêm phong &amp; Ghim lời chúc ♥
+              Niêm phong &amp; Ghim lá thư
             </button>
           </form>
 

@@ -1382,11 +1382,11 @@ function initWishesAndPinboard() {
       postToWebhook({ type: "wish_sealed", ...newItem });
 
       submitBtn.disabled = false;
-      submitBtn.textContent = "Niêm phong & Ghim lời chúc ♥";
+      submitBtn.textContent = "Niêm phong & Ghim lá thư";
       await runFoldAndFlySequence(newItem);
     } catch (err) {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Niêm phong & Ghim lời chúc ♥";
+      submitBtn.textContent = "Niêm phong & Ghim lá thư";
       errorEl.textContent = err?.message || "Chưa thể niêm phong lời chúc, bạn thử lại nhé!";
     }
   });
