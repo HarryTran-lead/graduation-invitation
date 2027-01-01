@@ -12,9 +12,9 @@ const INVITATION_CONFIG = {
   dateDay: "9",
   dateMonth: "January",
   dateYear: "2027",
-  isoStart: "20270109T020000Z", // 09:00 AM GMT+7
-  isoEnd: "20270109T043000Z",   // 11:30 AM GMT+7
-  timeRange: "09:00 AM - 11:30 AM",
+  isoStart: "20270109T030000Z", // 10:00 AM GMT+7
+  isoEnd: "20270109T050000Z",   // 12:00 PM GMT+7
+  timeRange: "10:00 AM - 12:00 PM",
 
   addressShort: "56 HOÀNG DIỆU 2, TP. THỦ ĐỨC",
   addressFull: "56 Hoàng Diệu 2, Linh Chiểu, TP. Thủ Đức",
