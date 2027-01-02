@@ -110,8 +110,20 @@ function resolveGuestName() {
   if (!guest && params.get("g")) {
     try {
       const b64 = params.get("g").replace(/-/g, "+").replace(/_/g, "/");
-      guest = decodeURIComponent(escape(atob(b64))).trim();
+      const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+      const bytes = Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
+      guest = new TextDecoder().decode(bytes).trim();
     } catch { /* ignore invalid base64 */ }
+  }
+
+  // Strip accidental pasted invite text swallowed into URLs by Zalo / Excel
+  if (guest) {
+    guest = guest
+      .split(/\s*(?:con\s+kính\s+mời|thân\s+mời|https?:\/\/|\(?\s*09[./-]01[./-]2027|\|\s*10:00|xem\s+thiệp\s+mời)/i)[0]
+      .replace(/\s+/g, " ")
+      .replace(/[\s,.;:|]+$/, "")
+      .trim();
+    if (guest.length > 48) guest = guest.slice(0, 48).trim();
   }
 
   const coverNameEl = document.getElementById("coverGuestName");
